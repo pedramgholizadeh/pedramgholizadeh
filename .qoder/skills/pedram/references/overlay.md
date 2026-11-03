@@ -241,10 +241,50 @@ renderer silently drops clips without one) and its own track index:
        data-volume="0.45" data-track-index="40" src="assets/audio/whoosh-fast.mp3"></audio>
 ```
 
-Levels: overlay SFX sits under the user's voice — keep peaks around **−6 dBFS**
-(`data-volume` 0.3–0.45), never above −3. The editor will duck them further.
-Set `data-duration` slightly under the file length (e.g. 1.85 s for a 1.85 s
-clip) to silence `clip_media_fit`.
+Levels: set `data-duration` slightly under the file length (e.g. 1.85 s for a
+1.85 s clip) to silence `clip_media_fit`.
+
+**"Under the voice" is not a level — measure it.** A cue is only present if it
+raises the mix at its own timestamp: sample the RMS of the delivered audio across
+a hit window and compare it with the voice alone. Anything under **+6 dB** of
+delta is inaudible, however correctly placed the clip is. This is what a whole
+sound design of `data-volume` 0.3–0.45 clips looked like in practice — 31 cues,
+zero of them heard, and the render reported no problem at all.
+
+### When the graphics carry audio: build one offline mix
+
+Per-cue `<audio>` clips are fine when an editor takes the layer and mixes it.
+When the render is the final product, mix offline and mount the result as **one**
+clip, with the footage `<video>` muted:
+
+```html
+<audio id="mix" class="clip" data-start="0" data-duration="122.8" data-volume="1"
+       data-track-index="40" data-has-audio="true" src="assets/audio/full_mix.wav">
+</audio>
+```
+
+The graph that reaches a broadcast-legal −14 LUFS without pumping:
+
+1. `ebur128` every source once → a `LEVEL` table of measured LUFS.
+2. Per event `volume = 10**((target − measured) / 20)`, then `adelay=ms|ms`. The
+   target is a level **above the voice** for hits, not below it.
+3. Music bed: `volume=0.34` with `afade in` / `afade out`.
+4. `amix=inputs=N:normalize=0` — without `normalize=0` amix divides by the input
+   count and the whole design disappears again.
+5. Duck the bed with `sidechaincompress` against the voice, then a second `amix`
+   to add the voice back.
+6. Two passes: measure the mix, apply the correction as one static `volume` gain,
+   finish with `alimiter=limit=0.89`.
+
+Two traps that cost hours:
+- `sidechaincompress` truncates the output to its shorter input. `apad=pad_dur=6`
+  the sidechain copy and force the length with `-t <duration>`, or the final beats
+  and the whole end card go silent.
+- `ebur128` prints per-frame `I: … LUFS` progress lines *and* a `Summary` block.
+  Parse `Input Integrated:`, or the first progress line reads as −70 LUFS and the
+  mix is "measured" into silence.
+- `execFileSync` returns stdout only; ffmpeg logs to stderr. Use `spawnSync` and
+  read `stderr + stdout`.
 
 ## 8. Render and verify
 

@@ -15,6 +15,7 @@ Everything is authored in HTML and rendered frame-by-frame by HyperFrames. The S
 |---|---|---|---|
 | **1 — Standalone film** | Full-frame 2:1 video from the SRT: title, captions, end card, H.264 MP4. | `templates/video-2x1/` | this file + `references/srt-workflow.md` |
 | **2 — Overlay layer** | Transparent 1920 × 960 graphic layer composited **above the user's own footage**: liquid-glass cards, Material icons, typing, counters, SFX. WebM VP9 + alpha (ProRes 4444 blows the 200 MB budget). | `templates/overlay-2x1/` | `references/overlay.md` |
+| **3 — Vertical reel** | 1080 × 1920 over the user's own talking-head footage: platform safe zones, reframe instead of caption push-down, measured sound design, beat-visible motion. | `templates/video-2x1/` retargeted | `references/vertical-reel.md` |
 
 Type 2 never shifts the SRT and never paints a background. Every box is liquid
 glass with **5 px radius**, every beat is animated, and SFX are CC0 recordings
@@ -148,6 +149,7 @@ and the fonts licence note.
 | `references/hyperframes-contract.md` | Attributes, timeline rules, 2:1 quirks, lint fixes |
 | `references/spec-template.md` | Write `SPEC.md` before the first scene |
 | `references/overlay.md` | Type 2: transparent layer, liquid glass, icons, typing, SFX, alpha render |
+| `references/vertical-reel.md` | Type 3: 9:16 safe zones, reframe vs caption push-down, measured mix, beat-visible motion |
 | `assets/hypermotion.js` | Motion helper used inside compositions |
 | `templates/video-2x1/` | Working starter project (title, captions, end card) |
 | `templates/overlay-2x1/` | Working transparent overlay starter (glass chip + typing terminal) |
