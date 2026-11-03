@@ -150,6 +150,7 @@ and the fonts licence note.
 | `references/spec-template.md` | Write `SPEC.md` before the first scene |
 | `references/overlay.md` | Type 2: transparent layer, liquid glass, icons, typing, SFX, alpha render |
 | `references/vertical-reel.md` | Type 3: 9:16 safe zones, reframe vs caption push-down, measured mix, beat-visible motion |
+| `scripts/measure-onsets.mjs` | Print the accent time of each SFX one-shot, for beat alignment |
 | `assets/hypermotion.js` | Motion helper used inside compositions |
 | `templates/video-2x1/` | Working starter project (title, captions, end card) |
 | `templates/overlay-2x1/` | Working transparent overlay starter (glass chip + typing terminal) |

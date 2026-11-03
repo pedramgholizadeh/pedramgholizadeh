@@ -81,9 +81,11 @@ pumping):
 3. Music: `volume=0.34` plus `afade in`/`afade out`.
 4. `amix=inputs=N:normalize=0` — `normalize` must be 0 or amix divides by the
    input count and everything disappears.
-5. `sidechaincompress` for the ducked bed, then a second `amix` for the voice.
+5. Duck **only the music** with `sidechaincompress`, then sum the hits and the
+   voice after it. Ducking the whole bed pushes every cue that lands on a spoken
+   word straight back down again — which is what made the first mix flat.
 6. Two-pass loudness: measure the mix with `ebur128`, apply the correction as one
-   static `volume` gain, finish with `alimiter=limit=0.89` → ≈ −14 LUFS.
+   static `volume` gain, finish with `alimiter=limit=0.89:level=false`.
 
 Two traps that cost hours:
 - `sidechaincompress` truncates to the shorter input — `apad=pad_dur=6` the
@@ -92,6 +94,41 @@ Two traps that cost hours:
 - `ebur128` prints per-frame `I: … LUFS` progress lines *and* a `Summary` block;
   parse `Input Integrated:` or you read the first progress line and "measure"
   −70 LUFS.
+
+### Three more, found by measuring the second mix
+
+1. **A one-shot's accent is not at its start.** `whoosh-fast.mp3` is 1.76 s long
+   and its sound sits at 0.66 s; `impact-cine-big.mp3` hides its hit behind
+   2.16 s of dead air. Delaying by the beat alone fires every cue a fraction of a
+   second early, into silence. Measure the accent — the loudest 60 ms,
+   `scripts/measure-onsets.mjs` — and schedule `adelay = beat − onset`.
+2. **`alimiter` auto-levels by default.** Its `level` option is *true*, so the
+   limiter re-maximises the output and silently undoes the static gain you spent
+   two passes choosing: the mix jumped from −15 to −13 LUFS and its peaks landed
+   on full scale. Write `alimiter=limit=…:level=false`.
+3. **AAC costs about 1 dB of overshoot.** A WAV limited to −1 dBFS decodes back to
+   −0.0 dBFS. Encode a lossy delivery from material peaking near −2 dBFS
+   (`volume=-1dB` before `-c:a aac`) or the player clips.
+
+When only the audio changes, do not re-render: `-c:v copy` with the new WAV
+remuxes in seconds and leaves the video packets bit-identical.
+
+### Verifying a design you cannot hear
+
+The honest number is what the design *adds*. Render the graph twice — once with
+bed and cues, once voice-only through the identical gain and limiter — and
+subtract them sample-for-sample:
+
+```bash
+ffmpeg -i full_mix.wav -i bare_voice.wav -filter_complex \
+  "[0:a][1:a]amerge=inputs=2,pan=stereo|c0=c0-c2|c1=c1-c3" -t 122.8 design_only.wav
+```
+
+Compare each cue window against the median of control windows elsewhere in the
+film: a cue is a beat when it clears that floor by ≥ 4 dB, texture when it does
+not. Do **not** compare a hit with the raw voice track — two adjacent 100 ms of
+speech differ by ±10 dB on their own, and that proxy scored pauses as +27 dB
+"hits" and loud syllables as −23 dB ones.
 
 ## 4. Rhythm: the frame must show it
 

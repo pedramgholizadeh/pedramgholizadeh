@@ -271,10 +271,11 @@ The graph that reaches a broadcast-legal −14 LUFS without pumping:
 3. Music bed: `volume=0.34` with `afade in` / `afade out`.
 4. `amix=inputs=N:normalize=0` — without `normalize=0` amix divides by the input
    count and the whole design disappears again.
-5. Duck the bed with `sidechaincompress` against the voice, then a second `amix`
-   to add the voice back.
+5. Duck **only the music** with `sidechaincompress`, then sum the hits and the
+   voice after it. Ducking the whole bed pushes every cue that lands on a spoken
+   word straight back down again.
 6. Two passes: measure the mix, apply the correction as one static `volume` gain,
-   finish with `alimiter=limit=0.89`.
+   finish with `alimiter=limit=0.89:level=false`.
 
 Two traps that cost hours:
 - `sidechaincompress` truncates the output to its shorter input. `apad=pad_dur=6`
