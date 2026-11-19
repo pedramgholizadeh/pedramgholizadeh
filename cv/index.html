@@ -97,16 +97,22 @@
   .summary p{font-size:10.5px;line-height:1.65;color:#374151}
 
   /* Skills */
-  .skills{display:flex;flex-wrap:wrap;gap:5px}
+  .skill-groups{display:flex;flex-direction:column;gap:9px}
+  .skill-group-label{
+    font-size:8px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:4px;display:flex;align-items:center;gap:6px;
+  }
+  .skill-group-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .skills{display:flex;flex-wrap:wrap;gap:4px}
   .skill{
-    font-size:9.5px;padding:4px 9px;border-radius:8px;
+    font-size:9.5px;padding:3.5px 9px;border-radius:8px;
     background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.6));
     border:1px solid var(--line);color:var(--text);font-weight:500;
     box-shadow:0 2px 6px -4px rgba(31,41,55,.15);
   }
   .skill.accent{
     background:linear-gradient(180deg, rgba(85,230,165,.18), rgba(85,230,165,.08));
-    border-color:rgba(85,230,165,.4);color:#0e7a4e;
+    border-color:rgba(85,230,165,.4);color:#0e7a4e;font-weight:600;
   }
 
   /* Grid layout */
@@ -156,10 +162,20 @@
 
   @page{size:A4;margin:0}
   @media print{
-    body{background:#fff;padding:0}
+    /* Print at 80% zoom with compensated page dimensions, so the full glass
+       design (background gradient + rounded card) fits one A4 sheet without
+       clipping: layout width 250mm × .8 = 200mm physical inside 5mm margins. */
+    html,body{
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #d6fbe8 0%, transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, #e6f0ff 0%, transparent 55%),
+        linear-gradient(180deg,#f7f9fc,#eef2f7);
+    }
+    body{padding:5mm}
     .page{
-      width:210mm;height:297mm;min-height:297mm;border-radius:0;box-shadow:none;border:none;
-      padding:10mm 11mm;page-break-after:avoid;page-break-inside:avoid;break-inside:avoid;
+      zoom:.8;width:250mm;height:358.7mm;
+      border-radius:14px;box-shadow:none;
+      page-break-after:avoid;page-break-inside:avoid;break-inside:avoid;
     }
     section, .exp, header.top{break-inside:avoid;page-break-inside:avoid}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -195,7 +211,7 @@
         </div>
       </div>
       <div class="avatar">
-        <img src="../assets/imgs/pedram.jpg" alt="Pedram" style="width:100px; height:100px; border-radius:10px; object-fit:cover;">
+        <img src="../assets/imgs/pedram.webp" alt="Pedram" style="width:100px; height:100px; border-radius:10px; object-fit:cover;">
       </div>
     </header>
 
@@ -332,25 +348,70 @@
       <aside style="display:flex;flex-direction:column;gap:10px">
         <section class="card">
           <h2 class="section-title">Core Skills</h2>
-          <div class="skills">
-            <span class="skill accent">Backend Architecture</span>
-            <span class="skill accent">System Design</span>
-            <span class="skill accent">Scalable Systems</span>
-            <span class="skill">PHP</span>
-            <span class="skill">Laravel</span>
-            <span class="skill">MySQL</span>
-            <span class="skill">Redis</span>
-            <span class="skill">REST APIs</span>
-            <span class="skill">Authentication</span>
-            <span class="skill">SSO</span>
-            <span class="skill">Performance Optimization</span>
-            <span class="skill">WordPress Engineering</span>
-            <span class="skill">Linux</span>
-            <span class="skill">Docker</span>
-            <span class="skill">Git</span>
-            <span class="skill">CI/CD</span>
-            <span class="skill accent">Team Leadership</span>
-            <span class="skill accent">Product Ownership</span>
+          <div class="skill-groups">
+
+            <div class="skill-group">
+              <div class="skill-group-label">Languages &amp; Frameworks</div>
+              <div class="skills">
+                <span class="skill accent">PHP 8</span>
+                <span class="skill accent">Laravel</span>
+                <span class="skill">Symfony</span>
+                <span class="skill">CodeIgniter</span>
+                <span class="skill">Livewire</span>
+                <span class="skill">Composer</span>
+                <span class="skill">PHPUnit</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-label">Architecture &amp; APIs</div>
+              <div class="skills">
+                <span class="skill accent">Backend Architecture</span>
+                <span class="skill accent">System Design</span>
+                <span class="skill">REST API Design</span>
+                <span class="skill">SSO &amp; Authentication</span>
+                <span class="skill">Queues &amp; Caching</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-label">Databases &amp; Performance</div>
+              <div class="skills">
+                <span class="skill">MySQL / MariaDB</span>
+                <span class="skill">Redis</span>
+                <span class="skill">Performance Optimization</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-label">DevOps &amp; Infrastructure</div>
+              <div class="skills">
+                <span class="skill">Docker</span>
+                <span class="skill">Kubernetes</span>
+                <span class="skill">CI/CD</span>
+                <span class="skill">Linux</span>
+                <span class="skill">Nginx</span>
+                <span class="skill">Cloudflare</span>
+                <span class="skill">Git</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-label">CMS &amp; E-commerce</div>
+              <div class="skills">
+                <span class="skill">WordPress Engineering</span>
+                <span class="skill">WooCommerce</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-label">Leadership &amp; Delivery</div>
+              <div class="skills">
+                <span class="skill accent">Team Leadership</span>
+                <span class="skill accent">Product Ownership</span>
+              </div>
+            </div>
+
           </div>
         </section>
 
