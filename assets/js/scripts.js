@@ -1,178 +1,139 @@
-$(function () {
+(function () {
+  'use strict';
 
-    "use strict";
+  function qs(sel, root) { return (root || document).querySelector(sel); }
+  function qsa(sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
 
-    var wind = $(window);
-
-    /* ========== Smooth scroll nav ========== */
-
-    $.scrollIt({
-        easing: 'swing',
-        scrollTime: 600,
-        activeClass: 'active',
-        topOffset: -80
-    });
-
-    /* ========== Navbar ========== */
-
-    $(".navbar").on("click", ".navbar-toggler", function () {
-        $(".navbar .navbar-collapse").toggleClass("show");
-    });
-
-    wind.on("scroll", function () {
-        $(".navbar").toggleClass("nav-scroll", wind.scrollTop() > 300);
-    });
-
-    /* ========== Sticky author card ========== */
-
-    $("#sticky_item").stick_in_parent();
-
-    /* ========== Cursor, hover parallax and rolling text ========== */
-
-    (function () {
-        const link = document.querySelectorAll('.hover-this');
-        const cursor = document.querySelector('.cursor');
-        const animateit = function (e) {
-            const hoverAnim = this.querySelector('.hover-anim');
-            const { offsetX: x, offsetY: y } = e,
-                { offsetWidth: width, offsetHeight: height } = this,
-                move = 25,
-                xMove = x / width * (move * 2) - move,
-                yMove = y / height * (move * 2) - move;
-            hoverAnim.style.transform = `translate(${xMove}px, ${yMove}px)`;
-            if (e.type === 'mouseleave') hoverAnim.style.transform = '';
-        };
-        const editCursor = e => {
-            const { clientX: x, clientY: y } = e;
-            cursor.style.left = x + 'px';
-            cursor.style.top = y + 'px';
-        };
-        link.forEach(b => b.addEventListener('mousemove', animateit));
-        link.forEach(b => b.addEventListener('mouseleave', animateit));
-        window.addEventListener('mousemove', editCursor);
-
-        $("a, .cursor-pointer").hover(
-            function () {
-                $(".cursor").addClass("cursor-active");
-            }, function () {
-                $(".cursor").removeClass("cursor-active");
-            }
-        );
-
-        let elements = document.querySelectorAll(".rolling-text");
-
-        elements.forEach((element) => {
-            let innerText = element.innerText;
-            element.innerHTML = "";
-
-            let textContainer = document.createElement("div");
-            textContainer.classList.add("block");
-
-            for (let letter of innerText) {
-                let span = document.createElement("span");
-                span.innerText = letter.trim() === "" ? "\xa0" : letter;
-                span.classList.add("letter");
-                textContainer.appendChild(span);
-            }
-
-            element.appendChild(textContainer);
-            element.appendChild(textContainer.cloneNode(true));
-        });
-
-        elements.forEach((element) => {
-            element.addEventListener("mouseover", () => {
-                element.classList.remove("play");
-            });
-        });
-    })();
-});
-
-
-$(window).on("load", function () {
-
-    var body = $('body');
-    body.addClass('loaded');
-    setTimeout(function () {
-        body.removeClass('loaded');
-    }, 1500);
-
-});
-
-
-/* ========== Scroll progress button ========== */
-
-$(document).ready(function () {
-
-    "use strict";
-
-    var progressPath = document.querySelector('.progress-wrap path');
-    var pathLength = progressPath.getTotalLength();
-    progressPath.style.transition = progressPath.style.WebkitTransition = 'none';
-    progressPath.style.strokeDasharray = pathLength + ' ' + pathLength;
-    progressPath.style.strokeDashoffset = pathLength;
-    progressPath.getBoundingClientRect();
-    progressPath.style.transition = progressPath.style.WebkitTransition = 'stroke-dashoffset 10ms linear';
-    var updateProgress = function () {
-        var scroll = $(window).scrollTop();
-        var height = $(document).height() - $(window).height();
-        var progress = pathLength - (scroll * pathLength / height);
-        progressPath.style.strokeDashoffset = progress;
-    }
-    updateProgress();
-    $(window).scroll(updateProgress);
-    var offset = 150;
-    var duration = 550;
-    jQuery(window).on('scroll', function () {
-        if (jQuery(this).scrollTop() > offset) {
-            jQuery('.progress-wrap').addClass('active-progress');
-        } else {
-            jQuery('.progress-wrap').removeClass('active-progress');
+  function initNavbar() {
+    var toggler = qs('.navbar .navbar-toggler');
+    var collapse = qs('.navbar .navbar-collapse');
+    var navbar = qs('.navbar');
+    if (toggler && collapse) {
+      toggler.addEventListener('click', function () {
+        var open = collapse.classList.toggle('show');
+        toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      collapse.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('a.nav-link')) {
+          collapse.classList.remove('show');
+          toggler.setAttribute('aria-expanded', 'false');
         }
-    });
-    jQuery('.progress-wrap').on('click', function (event) {
-        event.preventDefault();
-        jQuery('html, body').animate({ scrollTop: 0 }, duration);
-        return false;
-    })
-
-});
-
-
-/* ========== Preloader ========== */
-
-$(function () {
-
-    "use strict";
-
-    const svg = document.getElementById("svg");
-    const tl = gsap.timeline();
-    const curve = "M0 502S175 272 500 272s500 230 500 230V0H0Z";
-    const flat = "M0 2S175 1 500 1s500 1 500 1V0H0Z";
-
-    tl.to(".loader-wrap-heading .load-text , .loader-wrap-heading .cont", {
-        delay: 1.5,
-        y: -100,
-        opacity: 0,
-    });
-    tl.to(svg, {
-        duration: 0.5,
-        attr: { d: curve },
-        ease: "power2.easeIn",
-    }).to(svg, {
-        duration: 0.5,
-        attr: { d: flat },
-        ease: "power2.easeOut",
-    });
-    tl.to(".loader-wrap", {
-        y: -1500,
-    });
-    tl.to(".loader-wrap", {
-        zIndex: -1,
-        display: "none",
-    });
-    if (document.querySelector("header")) {
-        tl.from("header", { y: 200 }, "-=1.5");
-        tl.from("header .container", { y: 40, opacity: 0, delay: 0.3 }, "-=1.5");
+      });
     }
+    function onScrollNav() {
+      if (navbar) navbar.classList.toggle('nav-scroll', window.scrollY > 300);
+    }
+    window.addEventListener('scroll', onScrollNav, { passive: true });
+    onScrollNav();
+  }
 
-});
+  function initSmoothScroll() {
+    qsa('a[data-scroll-nav]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var idx = link.getAttribute('data-scroll-nav');
+        var target = qs('[data-scroll-index="' + idx + '"]');
+        if (!target) return;
+        e.preventDefault();
+        var top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      });
+    });
+  }
+
+  function initScrollSpy() {
+    var sections = qsa('[data-scroll-index]');
+    var links = qsa('[data-scroll-nav]');
+    if (!sections.length || !links.length) return;
+    function update() {
+      var current = sections[0].getAttribute('data-scroll-index');
+      var y = window.scrollY + 100;
+      sections.forEach(function (sec) {
+        var top = sec.offsetTop;
+        if (y >= top) current = sec.getAttribute('data-scroll-index');
+      });
+      links.forEach(function (link) {
+        var active = link.getAttribute('data-scroll-nav') === current;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  function initProgress() {
+    var wrap = qs('.progress-wrap');
+    var path = qs('.progress-wrap path');
+    if (!wrap || !path || !path.getTotalLength) return;
+    var len = path.getTotalLength();
+    path.style.strokeDasharray = len + ' ' + len;
+    path.style.strokeDashoffset = String(len);
+    function update() {
+      var scroll = window.scrollY || document.documentElement.scrollTop || 0;
+      var height = (document.documentElement.scrollHeight - window.innerHeight) || 1;
+      var progress = len - (scroll * len / height);
+      path.style.strokeDashoffset = String(Math.max(0, Math.min(len, progress)));
+      wrap.classList.toggle('active-progress', scroll > 150);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    wrap.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  function initCursorAndHover() {
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!canHover) return;
+    var cursor = qs('.cursor');
+    if (cursor) {
+      window.addEventListener('mousemove', function (e) {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+      }, { passive: true });
+    }
+    qsa('a, .cursor-pointer').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { if (cursor) cursor.classList.add('cursor-active'); });
+      el.addEventListener('mouseleave', function () { if (cursor) cursor.classList.remove('cursor-active'); });
+    });
+    // Lightweight hover parallax for elements that opted in
+    qsa('.hover-this').forEach(function (el) {
+      var anim = el.querySelector('.hover-anim');
+      if (!anim) return;
+      el.addEventListener('mousemove', function (e) {
+        var rect = el.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width;
+        var y = (e.clientY - rect.top) / rect.height;
+        var move = 25;
+        anim.style.transform = 'translate(' + ((x * move * 2) - move) + 'px,' + ((y * move * 2) - move) + 'px)';
+      });
+      el.addEventListener('mouseleave', function () { anim.style.transform = ''; });
+    });
+  }
+
+  function cleanupServiceWorkers() {
+    try {
+      if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (r) { r.unregister(); });
+        }).catch(function () {});
+      }
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (keys) { keys.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function init() {
+    cleanupServiceWorkers();
+    initNavbar();
+    initSmoothScroll();
+    initScrollSpy();
+    initProgress();
+    initCursorAndHover();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

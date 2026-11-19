@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-10-29",
-  "source": "Edited by hand. One entry per service I own: its url, its name in three languages, and a one-line description in three languages.",
+  "generatedAt": "2026-11-20",
+  "source": "Edited by hand. One entry per service I own: its url, its name in three languages, and a one-line description in three languages. The \"type\" field controls which group it renders under on the site — \"business\" or \"hobby\"; anything missing the field counts as a business.",
   "services": [
     {
+      "type": "business",
       "nameEn": "WEBIRO Creativity Agency",
       "nameFa": "آژانس خلاقیت وبیرو",
       "nameAr": "وكالة WEBIRO للإبداع",
@@ -12,6 +13,7 @@
       "descriptionAr": "استوديو للتصميم والتطوير والتسويق الرقمي."
     },
     {
+      "type": "hobby",
       "nameEn": "Lahze!",
       "nameFa": "لحظه!",
       "nameAr": "لحظة!",
@@ -21,6 +23,7 @@
       "descriptionAr": "منصة لحفظ أجمل ذكرياتك."
     },
     {
+      "type": "business",
       "nameEn": "WebiroX",
       "nameFa": "وبیرو اکسترا",
       "nameAr": "WebiroX",
@@ -30,6 +33,7 @@
       "descriptionAr": "مساعد ذكي لأعمالك."
     },
     {
+      "type": "business",
       "nameEn": "Hamkar",
       "nameFa": "همکار",
       "nameAr": "هامكار",
@@ -39,6 +43,7 @@
       "descriptionAr": "إضافة كروم لإدارة الفرق والمشاريع والمحادثة."
     },
     {
+      "type": "business",
       "nameEn": "ShabDiz",
       "nameFa": "شب‌دیز",
       "nameAr": "شبديز",
@@ -48,6 +53,7 @@
       "descriptionAr": "منصة بث الأفلام والمسلسلات أونلاين."
     },
     {
+      "type": "business",
       "nameEn": "JARVIS",
       "nameFa": "جارویس",
       "nameAr": "جارفس",
@@ -57,6 +63,7 @@
       "descriptionAr": "مساعد صوتي بالذكاء الاصطناعي."
     },
     {
+      "type": "business",
       "nameEn": "Tisa",
       "nameFa": "تیسا",
       "nameAr": "تيسا",
@@ -66,6 +73,7 @@
       "descriptionAr": "منصة الحمية والتغذية."
     },
     {
+      "type": "business",
       "nameEn": "Mizban",
       "nameFa": "میزبان",
       "nameAr": "ميزبان",
@@ -75,6 +83,7 @@
       "descriptionAr": "منصة إدارة المقاهي والمطاعم والحجوزات."
     },
     {
+      "type": "business",
       "nameEn": "Tabib",
       "nameFa": "طبیب",
       "nameAr": "طبيب",
@@ -84,6 +93,7 @@
       "descriptionAr": "منصة مخصصة للأطباء والمتخصصين."
     },
     {
+      "type": "business",
       "nameEn": "VarizUp",
       "nameFa": "واریزآپ",
       "nameAr": "VarizUp",
@@ -93,6 +103,7 @@
       "descriptionAr": "منصة تحويل ذكي من بطاقة إلى بطاقة."
     },
     {
+      "type": "hobby",
       "nameEn": "Nava Podcast",
       "nameFa": "نوا",
       "nameAr": "نوا",
@@ -102,6 +113,7 @@
       "descriptionAr": "نشر البودكاست الفارسي والاستماع إليه."
     },
     {
+      "type": "hobby",
       "nameEn": "Altabir",
       "nameFa": "التعبیر",
       "nameAr": "التعبير",
@@ -111,6 +123,7 @@
       "descriptionAr": "خدمة تفسير الأحلام."
     },
     {
+      "type": "business",
       "nameEn": "Payviro",
       "nameFa": "پی‌ویرو",
       "nameAr": "Payviro",

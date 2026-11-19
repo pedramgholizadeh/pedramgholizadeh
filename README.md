@@ -1,7 +1,7 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient:8B5CF6,06B6D4&height=230&section=header&text=Pedram%20Gholizadeh&fontSize=45&fontColor=ffffff&animation=fadeIn&desc=Back-end%20%E2%80%A2%20WordPress%20%E2%80%A2%20SEO%20%E2%80%A2%20Open-Source&descSize=17&descAlignY=66" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient:8B5CF6,06B6D4&height=230&section=header&text=Pedram%20Gholizadeh&fontSize=45&fontColor=ffffff&animation=fadeIn&desc=PHP%20%E2%80%A2%20Laravel%20%E2%80%A2%20DevOps%20%E2%80%A2%20Open-Source&descSize=17&descAlignY=66" width="100%" />
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=700&size=24&duration=3000&pause=1000&color=A855F7&center=true&vCenter=true&width=780&height=40&lines=Back-end+Developer;WordPress+Rockstar+%F0%9F%8E%B8;SEO+Specialist;Open-Source+Believer+%F0%9F%90%A7;Learning+Everything+%3AD" alt="typing" />
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=700&size=24&duration=3000&pause=1000&color=A855F7&center=true&vCenter=true&width=780&height=40&lines=Back-end+Developer;PHP+%26+Laravel+%F0%9F%90%98;Open-Source+Believer+%F0%9F%90%A7;DevOps+Curious+%E2%98%B8%EF%B8%8F;Learning+Everything+%3AD" alt="typing" />
 
   <!-- ⚡ visitor counter — untouchable, it just lives here nicely -->
   <p> <img src="https://komarev.com/ghpvc/?username=pedramgholizadeh&label=Profile%20views&color=0e75b6&style=flat" alt="pedramgholizadeh" /> </p>
@@ -28,7 +28,7 @@
 | | |
 | --- | --- |
 | 🔭 | **Project Manager** at [WEBIRO Creativity Agency](https://webiro.ir) — design, development & digital marketing studio |
-| 💻 | **Back-end Developer** — PHP, Laravel, WordPress & "a Simple Developer" :) |
+| 💻 | **Back-end Developer** — PHP & its frameworks: Laravel, Symfony, CodeIgniter & friends |
 | 🌍 | Based in **IRAN** · 10+ years of experience · clients worldwide |
 | 🦾 | Big believer in **open-source**, dedicated to **internet freedom** & **free expression** |
 | 🌱 | Currently learning **Everything :D** |
@@ -50,9 +50,9 @@
 | --- | --- |
 | 🈯 **Trilingual** | فارسی · English · العربية — one-click switcher that remembers your choice, fully RTL-aware |
 | 📄 **Résumé** | Work experience since 2015: WEBIRO, TEHRANSITE, Varzesh3, Anten, Alibaba & more |
-| 🧰 **Skills & Services** | WordPress · PHP · SEO — with the full tag list baked into the page |
-| 🏢 **Businesses** | WEBIRO, Lahze!, WebiroX, Hamkar, ShabDiz, JARVIS, Tisa & friends — curated by hand |
-| 🦾 **Open Source** | Live repo list with stars, pulled straight from the GitHub API |
+| 🧰 **Skills** | PHP & its frameworks lead the page; WordPress, SEO & DevOps (Docker, Kubernetes, CI/CD) live in an "Other Skills" card |
+| 🏢 **Businesses** | WEBIRO, WebiroX, Hamkar, ShabDiz, JARVIS, Tisa & friends — curated by hand, grouped into businesses vs hobbies |
+| 🦾 **Open Source** | Snapshot of my top repos with stars, refreshed from the GitHub API via `tools/refresh-data.mjs` |
 | 🧱 **Craft** | Plain HTML/CSS/JS — no CDNs, no Google Fonts, no trackers; self-hosted webfonts |
 | ⚡ **Engineering** | Service-worker caching, versioned deploys (`?v=SHA`), GitHub Pages behind Cloudflare |
 | 🔗 **Link-in-bio** | A sibling page under [`/linkinbio`](https://pedramgholizadeh.ir/linkinbio/) sharing the same assets |
@@ -67,18 +67,21 @@
 
 <a href="https://www.php.net"><img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" /></a>
 <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel" /></a>
-<a href="https://wordpress.org"><img src="https://img.shields.io/badge/WordPress-21759B?style=for-the-badge&logo=wordpress&logoColor=white" alt="WordPress" /></a>
+<a href="https://symfony.com"><img src="https://img.shields.io/badge/Symfony-000000?style=for-the-badge&logo=symfony&logoColor=white" alt="Symfony" /></a>
+<a href="https://codeigniter.com"><img src="https://img.shields.io/badge/CodeIgniter-EE4623?style=for-the-badge&logo=codeigniter&logoColor=white" alt="CodeIgniter" /></a>
 <br>
-<a href="https://woocommerce.com"><img src="https://img.shields.io/badge/WooCommerce-96588A?style=for-the-badge&logo=woocommerce&logoColor=white" alt="WooCommerce" /></a>
+<a href="https://www.docker.com"><img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" /></a>
+<a href="https://kubernetes.io"><img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes" /></a>
+<a href="https://www.cloudflare.com"><img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare" /></a>
+<br>
 <a href="https://developer.mozilla.org/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" /></a>
 <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" /></a>
-<br>
 <a href="https://astro.build"><img src="https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white" alt="Astro" /></a>
-<a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind" /></a>
 <a href="https://www.mysql.com"><img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" /></a>
 <br>
 <a href="https://git-scm.com"><img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" /></a>
 <a href="https://core.telegram.org/bots"><img src="https://img.shields.io/badge/Telegram_Bots-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Bots" /></a>
+<a href="https://wordpress.org"><img src="https://img.shields.io/badge/WordPress-21759B?style=for-the-badge&logo=wordpress&logoColor=white" alt="WordPress" /></a>
 <a href="https://ahrefs.com"><img src="https://img.shields.io/badge/SEO-Ahrefs_%7C_SEMRush_%7C MOZ-06B6D4?style=for-the-badge&logo=google&logoColor=white" alt="SEO" /></a>
 
 </div>
@@ -124,13 +127,13 @@
 
 | Repository | About | ⭐ |
 | --- | --- | :-: |
+| [curated-skills](https://github.com/pedramgholizadeh/curated-skills) | AI agent skills, tools & workflows I actually use | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/curated-skills?style=social) |
 | [PersianNationalCodeGenerator](https://github.com/pedramgholizadeh/PersianNationalCodeGenerator) | Validate / generate Iranian national codes | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/PersianNationalCodeGenerator?style=social) |
 | [ToshiMoshi-Bot](https://github.com/pedramgholizadeh/ToshiMoshi-Bot) | Notcoin-style Telegram tap-to-earn bot | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/ToshiMoshi-Bot?style=social) |
+| [borogame-macos](https://github.com/pedramgholizadeh/borogame-macos) | Native Apple Silicon macOS client for Borogame game streaming | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/borogame-macos?style=social) |
+| [ai-agentic-video-studio](https://github.com/pedramgholizadeh/ai-agentic-video-studio) | Local AI video-editing studio with word-by-word Persian subtitles | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/ai-agentic-video-studio?style=social) |
 | [PayViro](https://github.com/pedramgholizadeh/PayViro) | Payment gateway service | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/PayViro?style=social) |
-| [curated-skills](https://github.com/pedramgholizadeh/curated-skills) | AI agent skills, tools & workflows I actually use | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/curated-skills?style=social) |
-| [ShabDiz-app](https://github.com/pedramgholizadeh/shabdiz-app) | Flutter app for the ShabDiz streaming platform | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/shabdiz-app?style=social) |
-| [chat-deepseek-rtl-fixer-chrome](https://github.com/pedramgholizadeh/chat-deepseek-rtl-fixer-chrome) | Chrome extension: RTL layout fixer | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/chat-deepseek-rtl-fixer-chrome?style=social) |
-| [WordPress-AutoLogin-Service](https://github.com/pedramgholizadeh/WordPress-AutoLogin-Service) | Auto-login entry point for WordPress | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/WordPress-AutoLogin-Service?style=social) |
+| [webiro-laravel](https://github.com/pedramgholizadeh/webiro-laravel) | Webiro services built on Laravel | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/webiro-laravel?style=social) |
 | [himym-rewatch](https://github.com/pedramgholizadeh/himym-rewatch) | How I Met Your Mother rewatch episode guide | ![stars](https://img.shields.io/github/stars/pedramgholizadeh/himym-rewatch?style=social) |
 
 **→ [All repositories on GitHub](https://github.com/pedramgholizadeh?tab=repositories)**
@@ -162,9 +165,11 @@
 
 The site is plain HTML/CSS/JS served by GitHub Pages, and it loads nothing from another host — no Google Fonts, no CDNs, no analytics.
 
-- `services.json` — the services I own, shown under "Businesses". Maintained by hand, one entry per service: `url` (a full `https://` address, a path is fine), `nameEn`, `nameFa`, `nameAr`, `descriptionEn`, `descriptionFa`, `descriptionAr`. No screenshots: the list is text only, and any language without its own field falls back to English.
+- `services.json` — the services I own, shown under "Businesses". Maintained by hand, one entry per service: `type` (`"business"` or `"hobby"` — the site groups them under those two headings; anything missing the field counts as a business), `url` (a full `https://` address, a path is fine), `nameEn`, `nameFa`, `nameAr`, `descriptionEn`, `descriptionFa`, `descriptionAr`. No screenshots: the list is text only, and any language without its own field falls back to English.
 - `i18n/en.json`, `i18n/fa.json`, `i18n/ar.json` — every string on the page, including the skill tag lists (which are arrays) and the `aria-label`s; the header switcher picks one and remembers it. English is the default and the copy baked into `index.html`.
 - `data/open-source.json` — the repository list, with `descriptionFa` / `descriptionAr` kept by name across refreshes.
+- `assets/js/site-data.js` — the single data file the page actually loads: all three i18n dictionaries plus both lists, inlined at build time so the site never fetches JSON at runtime.
+- `node tools/build-site-data.mjs` — rebuilds `assets/js/site-data.js` from `i18n/*.json`, `services.json` and `data/open-source.json`. Run it after editing any of those sources, then commit the output.
 - `node tools/refresh-data.mjs` — snapshots my GitHub repos and cross-checks `services.json` against apps.webiro.ir (run before a push when I want fresh stars/descriptions).
 - `node tools/fetch-fonts.mjs` — re-vendors the webfonts into `assets/fonts/web` after changing `assets/css/fonts.css` needs.
 - `sw.js` — caches what a visitor downloads; translations and JSON go to the network first, code and styles revalidate in the background, images and fonts come from cache. Bump `CACHE` there when a rename must land immediately.

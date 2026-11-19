@@ -9,14 +9,14 @@
     <meta name="keywords" content="Pedram Gholizadeh پدرام قلی زاده قلی‌زاده">
     <meta name="title" content="پدرام قلی زاده | Pedram Gholizadeh 🌐">
     <meta name="description"
-        content="Pedram Gholizadeh, a skilled developer & SEO enthusiast, crafts custom websites & boosts rankings with clean code & smart strategies.">
+        content="Pedram Gholizadeh, a PHP developer crafting fast, scalable web apps with Laravel and modern frameworks — clean code, from CRMs and CMSs to APIs and bots.">
     <meta name="author" content="Pedram Gholizadeh">
     <!-- Title  -->
     <title>Pedram Gholizadeh - پدرام قلی زاده</title>
     <link rel="icon" href="assets/imgs/favicon.ico" type="image/x-icon">
     <!-- Rewritten with the commit SHA by the Pages workflow. HTML itself is never
          edge-cached, so this is the one value a deploy can use to version everything
-         else below and every JSON fetch. -->
+         else below. -->
     <script>
         window.SITE_VERSION = '__SITE_VERSION__';
         // Unsubstituted when the site is opened straight from disk or a preview,
@@ -25,15 +25,14 @@
     </script>
     <!-- Webfonts (self-hosted) -->
     <link rel="preload" href="assets/fonts/web/sora-latin-100-800.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/fonts.css">
-    <!-- Plugins -->
-    <link rel="stylesheet" href="assets/css/plugins.css">
-    <!-- Core Style Css -->
+    <link rel="stylesheet" href="assets/css/fonts.css?v=__SITE_VERSION__">
+    <!-- Core styles -->
+    <link rel="stylesheet" href="assets/css/plugins/bootstrap.min.css?v=__SITE_VERSION__">
     <link rel="stylesheet" href="assets/css/style.css?v=__SITE_VERSION__">
     <link rel="stylesheet" href="assets/css/site.css?v=__SITE_VERSION__">
 </head>
 
-<body class="dots-waves">
+<body>
     <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
         <symbol id="i-arrow" viewBox="0 0 34.2 32.3">
@@ -71,24 +70,6 @@
             <circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"></circle>
         </symbol>
     </svg>
-    <!-- ==================== Start Loading ==================== -->
-    <div class="loader-wrap">
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
-            <path id="svg" d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"></path>
-        </svg>
-        <div class="loader-wrap-heading">
-            <div class="load-text" data-i18n="loader.text">
-                <span>L</span>
-                <span>o</span>
-                <span>a</span>
-                <span>d</span>
-                <span>i</span>
-                <span>n</span>
-                <span>g</span>
-            </div>
-        </div>
-    </div>
-    <!-- ==================== End Loading ==================== -->
     <div class="cursor"></div>
     <!-- ==================== Start progress-scroll-button ==================== -->
     <div class="progress-wrap cursor-pointer">
@@ -97,14 +78,11 @@
         </svg>
     </div>
     <!-- ==================== End progress-scroll-button ==================== -->
-    <div id="home_wave"></div>
     <!-- ==================== Start Navbar ==================== -->
     <nav class="navbar navbar-expand-lg static">
         <div class="container">
-            <!-- Logo -->
-            <a class="logo icon-img-100" href="https://pedramgholizadeh.ir">
-                <img src="assets/imgs/logo-light.png" alt="logo" width="263" height="47">
-            </a>
+            <!-- Wordmark -->
+            <a class="logo" href="https://pedramgholizadeh.ir" data-i18n="brand.name">Pedram Gholizadeh</a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"
                 data-i18n-aria="a11y.menu">
@@ -198,8 +176,8 @@
                                         <span
                                         data-i18n="hero.and">a</span>
                                         <span class="bord">
-                                            <span
-                                            data-i18n="hero.wordpress">Simple Developer</span><i></i></span> <span
+                                        <span
+                                        data-i18n="hero.role">a PHP Developer</span><i></i></span> <span
                                         data-i18n="hero.based">Based in IRAN.</span></h1>
                             </div>
                             <div class="stauts mt-80">
@@ -386,76 +364,63 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-lg-4 col-md-6">
-                        <div class="item md-mb30">
-                            <h3 class="letr" aria-hidden="true">W</h3>
-                            <h6 data-i18n="services.wp.title">WordPress!</h6>
-                            <p data-i18n="services.wp.desc">I’m a total WordPress rockstar, whipping up custom solutions
-                                like nobody’s business. Whether it’s coding bespoke plugins to add killer features or
-                                designing sleek, responsive themes from the ground up, I’ve got the skills to make it
-                                happen. I can dive into the nitty-gritty of WordPress to optimize performance, integrate
-                                APIs, or build complex functionality that makes sites stand out. My code is clean,
-                                efficient, and ready to bring any vision to life with a professional edge.</p>
-                            <div class="tags" data-i18n-list="services.wp.tags">
-                                <a href="#0">Custom Plugin</a>
-                                <a href="#0">Theme Development</a>
-                                <a href="#0">API</a>
-                                <a href="#0">Caching</a>
-                                <a href="#0">WooCommerce</a>
-                                <a href="#0">Elementor</a>
-                                <a href="#0">WPBakery</a>
-                                <a href="#0">AI Studio</a>
-                                <a href="#0">Security Check-up</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
+                    <div class="col-lg-6 col-md-6">
                         <div class="item md-mb30">
                             <h3 class="letr" aria-hidden="true">P</h3>
-                            <h6 data-i18n="services.php.title">PHP</h6>
-                            <p data-i18n="services.php.desc">I’m a PHP pro who can spin up robust, scalable solutions
-                                like it’s a walk in the park. From crafting custom applications to building dynamic,
-                                database-driven websites, I know my way around PHP like the back of my hand. Whether
-                                it’s coding complex backend logic, integrating APIs, or optimizing performance for
-                                high-traffic sites, I deliver clean, secure, and efficient code that gets the job done.
-                                My knack for problem-solving means I can tackle any challenge and make your project
-                                shine.</p>
+                            <h6 data-i18n="services.php.title">PHP &amp; Frameworks</h6>
+                            <p data-i18n="services.php.desc">PHP is my home turf. I build fast, scalable back-ends with
+                                pure PHP and modern frameworks — Laravel, Symfony, CodeIgniter and friends — from
+                                custom web apps, CRMs and CMSs to payment gateways, APIs and Telegram bots. Clean
+                                architecture, secure code, queues, caching and integrations that hold up under real
+                                traffic. If it speaks PHP, I can build it, scale it, and make it fast.</p>
                             <div class="tags" data-i18n-list="services.php.tags">
-                                <a href="#0">Pure PHP</a>
+                                <a href="#0">Pure PHP 8</a>
                                 <a href="#0">Laravel</a>
+                                <a href="#0">Symfony</a>
                                 <a href="#0">CodeIgniter</a>
+                                <a href="#0">Yii</a>
+                                <a href="#0">Slim</a>
+                                <a href="#0">Laminas</a>
+                                <a href="#0">Livewire</a>
+                                <a href="#0">Filament</a>
+                                <a href="#0">Laravel Octane</a>
+                                <a href="#0">Composer</a>
+                                <a href="#0">PHPUnit</a>
+                                <a href="#0">REST APIs</a>
+                                <a href="#0">MySQL / MariaDB</a>
+                                <a href="#0">Redis</a>
+                                <a href="#0">Telegram Bots</a>
                                 <a href="#0">CRM Design</a>
                                 <a href="#0">CMS Development</a>
-                                <a href="#0">Telegram Bots</a>
-                                <a href="#0">(+) Javascript Libraries</a>
-                                <a href="#0">(+) Tailwind</a>
-                                <a href="#0">(+) Bootstrap</a>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6">
+                    <div class="col-lg-6 col-md-6">
                         <div class="item sm-mb30">
-                            <h3 class="letr" aria-hidden="true">S</h3>
-                            <h6 data-i18n="services.seo.title">SEO</h6>
-                            <p data-i18n="services.seo.desc">I’m an SEO rockstar who knows how to skyrocket websites to
-                                the top of search results. From nailing on-page optimization to crafting killer content
-                                strategies, I’ve got the skills to boost rankings and drive organic traffic like
-                                nobody’s business. I dive deep into keyword research, technical SEO, and link-building
-                                to make sure sites perform at their peak. My data-driven approach means I can fine-tune
-                                every detail to get your website seen and keep it ahead of the game.</p>
-                            <div class="tags" data-i18n-list="services.seo.tags">
+                            <h3 class="letr" aria-hidden="true">+</h3>
+                            <h6 data-i18n="services.other.title">Other Skills</h6>
+                            <p data-i18n="services.other.desc">The toolbox around the code. Years of WordPress — custom
+                                plugins, themes, WooCommerce and performance tuning — plus the SEO instincts that come
+                                from a decade of content-driven sites. On the ops side: Docker and Kubernetes, CI/CD
+                                pipelines, Linux servers, Nginx and Cloudflare — the stuff that keeps everything
+                                online, fast and deployable.</p>
+                            <div class="tags" data-i18n-list="services.other.tags">
+                                <a href="#0">WordPress</a>
+                                <a href="#0">WooCommerce</a>
+                                <a href="#0">Plugin Development</a>
+                                <a href="#0">Theme Development</a>
                                 <a href="#0">Technical SEO</a>
-                                <a href="#0">Link Building</a>
-                                <a href="#0">On-Page SEO</a>
-                                <a href="#0">Off-Page SEO</a>
-                                <a href="#0">Content Structure</a>
-                                <a href="#0">Sitemap Optimizing</a>
-                                <a href="#0">Copy Writening</a>
-                                <a href="#0">Reportage</a>
-                                <a href="#0">Google Ads</a>
-                                <a href="#0">MOZ</a>
-                                <a href="#0">SEMRush</a>
-                                <a href="#0">ahrefs</a>
+                                <a href="#0">Content Strategy</a>
+                                <a href="#0">Docker</a>
+                                <a href="#0">Kubernetes</a>
+                                <a href="#0">CI/CD</a>
+                                <a href="#0">Linux</a>
+                                <a href="#0">Nginx</a>
+                                <a href="#0">Cloudflare</a>
+                                <a href="#0">Git</a>
+                                <a href="#0">Tailwind</a>
+                                <a href="#0">Bootstrap</a>
+                                <a href="#0">JavaScript Libraries</a>
                             </div>
                         </div>
                     </div>
@@ -564,17 +529,11 @@
         </div>
     </footer>
     <!-- ==================== End Footer ==================== -->
-    <!-- jQuery -->
-    <script src="assets/js/jquery-3.6.0.min.js" defer></script>
-    <script src="assets/js/jquery-migrate-3.4.0.min.js" defer></script>
-    <!-- plugins -->
-    <script src="assets/js/plugins.js" defer></script>
-    <!-- custom scripts -->
-    <script src="assets/js/scripts.js?v=__SITE_VERSION__" defer></script>
-    <script src="assets/js/i18n.js?v=__SITE_VERSION__" defer></script>
-    <script src="assets/js/lists.js?v=__SITE_VERSION__" defer></script>
-    <script src="assets/js/sw-register.js?v=__SITE_VERSION__" defer></script>
-    <script src="assets/js/wave.js" defer></script>
+    <!-- Site data + scripts (no external/runtime JSON fetches) -->
+    <script src="assets/js/site-data.js?v=__SITE_VERSION__"></script>
+    <script src="assets/js/i18n.js?v=__SITE_VERSION__"></script>
+    <script src="assets/js/lists.js?v=__SITE_VERSION__"></script>
+    <script src="assets/js/scripts.js?v=__SITE_VERSION__"></script>
 </body>
 
 </html>

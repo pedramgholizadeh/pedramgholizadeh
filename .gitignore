@@ -2,3 +2,8 @@
 Thumbs.db
 .vscode/
 .idea/
+
+# Video Studio panel: machine config holds model-provider API keys, and the
+# job directory holds renders. Neither belongs in the repo.
+.qoder-studio/
+videos/studio/

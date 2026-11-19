@@ -53,6 +53,38 @@
   }
 }
 
+/* ---------- navbar wordmark (replaces the PNG logo) ---------- */
+.navbar .logo {
+  display: inline-flex;
+  align-items: center;
+  max-width: none !important;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+@media (max-width: 991px) {
+  .navbar .logo {
+    max-width: none !important;
+    font-size: 15px;
+  }
+
+  [dir="rtl"] .navbar .logo {
+    margin-left: 0 !important;
+    margin-right: 30px !important;
+  }
+}
+
+/* ---------- sticky profile card (desktop only) ---------- */
+@media screen and (min-width: 993px) {
+  #sticky_item {
+    position: sticky;
+    top: 20px;
+  }
+}
+
 /* ---------- skip link ---------- */
 .skip-link {
   position: absolute;
@@ -140,6 +172,16 @@
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+/* Group heading inside a data list ("Businesses" / "Hobbies & Fun"). */
+.data-group {
+  padding: 18px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--maincolor);
+  opacity: 0.85;
 }
 
 .data-row {
