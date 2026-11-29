@@ -42,6 +42,8 @@ export interface Copy {
     roleTwo: string;
     intro: string;
     explore: string;
+    cv: string;
+    cvAria: string;
     githubAria: string;
     atAGlance: string;
     coordinates: string;

@@ -10,6 +10,7 @@ interface MagneticLinkProps {
   className?: string;
   ariaLabel?: string;
   external?: boolean;
+  download?: string;
 }
 
 /** Subtle magnetic pull, enabled only for fine pointers without reduced motion. */
@@ -19,6 +20,7 @@ export function MagneticLink({
   className,
   ariaLabel,
   external = false,
+  download,
 }: MagneticLinkProps) {
   const reduced = useReducedMotion();
   const x = useMotionValue(0);
@@ -42,6 +44,7 @@ export function MagneticLink({
     <motion.a
       href={href}
       aria-label={ariaLabel}
+      download={download}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
       onMouseMove={onMove}

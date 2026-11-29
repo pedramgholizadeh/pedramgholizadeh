@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowDown, ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { MagneticLink } from '@/components/interactions/MagneticLink';
 import { useI18n } from '@/i18n/LanguageProvider';
@@ -66,6 +66,15 @@ export function Hero() {
               >
                 {t.hero.explore}
                 <ArrowDownRight size={15} className="text-gold transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </MagneticLink>
+              <MagneticLink
+                href="/cv.pdf"
+                download="pedram-gholizadeh-cv.pdf"
+                ariaLabel={t.hero.cvAria}
+                className="group gap-3 border border-ivory/15 px-7 py-4 text-[11px] uppercase tracking-[0.16em] text-ivory/75 transition-colors duration-300 hover:border-gold/50 hover:text-gold"
+              >
+                {t.hero.cv}
+                <Download size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" />
               </MagneticLink>
               <MagneticLink
                 href={profile.githubUrl}
