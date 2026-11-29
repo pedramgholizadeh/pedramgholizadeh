@@ -8,7 +8,7 @@ import { SkipLink } from '@/components/navigation/SkipLink';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://pedramgholizadeh.ir';
 const title = 'Pedram Gholizadeh | Creative Developer & Backend Architect';
 const description =
-  'Pedram Gholizadeh — Creative Developer, Backend Architect, Technical Lead, and Founder building scalable software, digital products, and creative technology.';
+  'Pedram Gholizadeh — Creative Developer, Backend Architect, and Technical Lead building scalable software, digital products, and creative technology.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -61,7 +61,7 @@ const personSchema = {
   alternateName: profile.nameFa,
   url: siteUrl,
   birthDate: '1997-12-04',
-  jobTitle: ['Creative Developer', 'Technical Lead', 'Backend Architect', 'Founder'],
+  jobTitle: ['Creative Developer', 'Technical Lead', 'Backend Architect'],
   description,
   address: { '@type': 'PostalAddress', addressCountry: 'IR' },
   sameAs: socialLinks.map((link) => link.url),

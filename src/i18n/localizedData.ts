@@ -64,7 +64,6 @@ const profileTexts: Record<
       'Creative Developer': 'توسعهدهنده خلاق',
       'Backend Architect': 'معمار بکاند',
       'Technical Lead': 'سرپرست فنی',
-      Founder: 'بنیانگذار',
     },
     introduction:
       'من سیستم‌ها، محصولات و ایده‌هایی می‌سازم که مسائل پیچیده را به تجربه‌های معنادار تبدیل می‌کنند.',
@@ -85,7 +84,6 @@ const profileTexts: Record<
       'Creative Developer': 'مطوّر إبداعي',
       'Backend Architect': 'مهندس معماري النظم الخلفية',
       'Technical Lead': 'قائد تقني',
-      Founder: 'مؤسّس',
     },
     introduction: 'أبني أنظمةً ومنتجاتٍ وأفكارًا تحوّل المشكلات المعقّدة إلى تجارب ذات معنى.',
     about: [
@@ -105,7 +103,6 @@ const profileTexts: Record<
       'Creative Developer': 'Yaratıcı Geliştirici',
       'Backend Architect': 'Arka Uç Mimarı',
       'Technical Lead': 'Teknik Lider',
-      Founder: 'Kurucu',
     },
     introduction:
       'Karmaşık problemleri anlamlı deneyimlere dönüştüren sistemler, ürünler ve fikirler inşa ediyorum.',

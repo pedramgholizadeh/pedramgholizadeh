@@ -2,17 +2,32 @@
 
 import { useEffect, useRef } from 'react';
 import { useMotionPreference } from '@/hooks/useMotionPreference';
+import { useI18n } from '@/i18n/LanguageProvider';
 
-/** Two-layer cursor with damping. Desktop fine pointers only. */
+/** Two-layer cursor halo. The native pointer stays visible, including after locale swaps. */
 export function CustomCursor() {
   const { finePointer, reducedMotion } = useMotionPreference();
+  const { locale } = useI18n();
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
+  const lastPointer = useRef({ x: 0, y: 0, seen: false });
+
+  useEffect(() => {
+    if (!locale || !lastPointer.current.seen) return;
+    const { x, y } = lastPointer.current;
+    if (dot.current) {
+      dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      dot.current.style.opacity = '1';
+    }
+    if (ring.current) {
+      ring.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      ring.current.style.opacity = '1';
+    }
+  }, [locale]);
 
   useEffect(() => {
     if (!finePointer || reducedMotion) return;
 
-    document.body.classList.add('cursor-none');
     const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     const ringPos = { ...target };
     let frame = 0;
@@ -21,21 +36,21 @@ export function CustomCursor() {
       if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
       target.x = event.clientX;
       target.y = event.clientY;
+      lastPointer.current = { x: target.x, y: target.y, seen: true };
+      ringPos.x = target.x;
+      ringPos.y = target.y;
       if (dot.current) {
         dot.current.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
         dot.current.style.opacity = '1';
       }
       if (ring.current) ring.current.style.opacity = '1';
 
-      const interactive = (event.target as HTMLElement | null)?.closest(
-        'a, button, [data-cursor="interactive"]',
-      );
+      const eventTarget = event.target;
+      const interactive =
+        eventTarget instanceof Element
+          ? eventTarget.closest('a, button, [data-cursor="interactive"]')
+          : null;
       ring.current?.classList.toggle('is-interactive', Boolean(interactive));
-    };
-
-    const onLeave = () => {
-      if (dot.current) dot.current.style.opacity = '0';
-      if (ring.current) ring.current.style.opacity = '0';
     };
 
     const tick = () => {
@@ -49,13 +64,10 @@ export function CustomCursor() {
 
     frame = requestAnimationFrame(tick);
     window.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerleave', onLeave);
 
     return () => {
       cancelAnimationFrame(frame);
-      document.body.classList.remove('cursor-none');
       window.removeEventListener('pointermove', onMove);
-      document.removeEventListener('pointerleave', onLeave);
     };
   }, [finePointer, reducedMotion]);
 

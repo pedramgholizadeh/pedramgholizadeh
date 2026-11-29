@@ -4,8 +4,8 @@ export const profile = {
   birthDate: '4 December 1997',
   location: 'Iran',
   siteUrl: 'https://pedramgholizadeh.ir',
-  roles: ['Creative Developer', 'Backend Architect', 'Technical Lead', 'Founder'],
-  headline: 'Creative developer. Backend architect. Founder.',
+  roles: ['Creative Developer', 'Backend Architect', 'Technical Lead'],
+  headline: 'Creative developer. Backend architect.',
   introduction:
     'I build systems, products, and ideas that turn complex problems into meaningful experiences.',
   about: [

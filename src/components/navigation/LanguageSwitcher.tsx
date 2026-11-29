@@ -25,7 +25,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       role="group"
       aria-label={t.nav.language}
       className={cn(
-        'inline-flex shrink-0 items-center gap-px border border-ivory/15 bg-ink-deep/70 p-[3px] backdrop-blur-sm',
+        'inline-flex shrink-0 items-center gap-px border border-ivory/15 bg-ink-deep/85 p-[3px]',
         className,
       )}
     >

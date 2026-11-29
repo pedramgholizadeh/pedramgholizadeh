@@ -57,6 +57,9 @@ export interface Copy {
     titleOne: string;
     titleTwo: string;
     philosophy: string;
+    portraitsTitle: string;
+    portraitsNote: string;
+    portraitAlt: string;
     toolkit: string;
     toolkitTitle: string;
     toolkitNote: string;

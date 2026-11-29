@@ -74,7 +74,7 @@ export function createFogTexture(seed = 7): THREE.CanvasTexture {
     const x = random() * 512;
     const y = random() * 512;
     const radius = 70 + random() * 170;
-    const alpha = 0.035 + random() * 0.06;
+    const alpha = 0.06 + random() * 0.09;
     const warm = i % 6 === 0;
     const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
     gradient.addColorStop(0, warm ? `rgba(181,154,114,${alpha})` : `rgba(119,118,114,${alpha * 0.72})`);
@@ -90,7 +90,7 @@ export function createFogTexture(seed = 7): THREE.CanvasTexture {
     const y = random() * 512;
     const radius = 50 + random() * 130;
     const voidGradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-    voidGradient.addColorStop(0, 'rgba(7,8,9,0.34)');
+    voidGradient.addColorStop(0, 'rgba(7,8,9,0.5)');
     voidGradient.addColorStop(1, 'rgba(7,8,9,0)');
     ctx.fillStyle = voidGradient;
     ctx.fillRect(0, 0, 512, 512);

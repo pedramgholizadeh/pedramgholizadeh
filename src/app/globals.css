@@ -2,6 +2,16 @@
 @font-face{font-family:'Sora';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/sora-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face{font-family:'Vazirmatn';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/vazirmatn-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
 @font-face{font-family:'Vazirmatn';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/vazirmatn-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Peyda';font-style:normal;font-weight:100;font-display:swap;src:url('/fonts/peyda/PeydaFaNumWeb-Thin.woff2') format('woff2');}
+@font-face{font-family:'Peyda';font-style:normal;font-weight:200;font-display:swap;src:url('/fonts/peyda/PeydaFaNumWeb-ExtraLight.woff2') format('woff2');}
+@font-face{font-family:'Peyda';font-style:normal;font-weight:300;font-display:swap;src:url('/fonts/peyda/PeydaFaNumWeb-Light.woff2') format('woff2');}
+@font-face{font-family:'Peyda';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/peyda/PeydaFaNumWeb-Regular.woff2') format('woff2');}
+@font-face{font-family:'Peyda';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/peyda/PeydaFaNumWeb-Medium.woff2') format('woff2');}
+@font-face{font-family:'Peyda';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/peyda/PeydaFaNumWeb-SemiBold.woff2') format('woff2');}
+@font-face{font-family:'Peyda';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/peyda/PeydaFaNumWeb-Bold.woff2') format('woff2');}
+@font-face{font-family:'Peyda';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/peyda/PeydaFaNumWeb-ExtraBold.woff2') format('woff2');}
+@font-face{font-family:'Peyda';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/peyda/PeydaFaNumWeb-Black.woff2') format('woff2');}
+@font-face{font-family:'Peyda';font-style:normal;font-weight:950;font-display:swap;src:url('/fonts/peyda/PeydaFaNumWeb-ExtraBlack.woff2') format('woff2');}
 
 @tailwind base;
 @tailwind components;
@@ -66,6 +76,15 @@
     font-family: Sora, Vazirmatn, sans-serif;
     font-weight: 400;
     text-wrap: balance;
+  }
+
+  [dir='rtl'] body,
+  [dir='rtl'] .display,
+  [dir='rtl'] h1,
+  [dir='rtl'] h2,
+  [dir='rtl'] h3,
+  [dir='rtl'] h4 {
+    font-family: Peyda, sans-serif;
   }
 
   p {
@@ -160,11 +179,18 @@
     border: 0;
   }
 
+  .site-nav-scrolled {
+    background: rgba(8, 9, 11, 0.74);
+    border-bottom: 1px solid rgba(234, 231, 223, 0.08);
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.26);
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
+    backdrop-filter: blur(18px) saturate(125%);
+  }
+
   .panel {
     position: relative;
     border: 1px solid rgba(234, 231, 223, 0.1);
-    background: linear-gradient(155deg, rgba(26, 27, 29, 0.84), rgba(8, 9, 11, 0.88));
-    backdrop-filter: blur(14px);
+    background: linear-gradient(155deg, rgba(26, 27, 29, 0.92), rgba(8, 9, 11, 0.94));
   }
 
   .panel::before {
@@ -187,7 +213,7 @@
   }
 
   .scene-canvas {
-    filter: blur(1.2px) saturate(0.88);
+    filter: none;
   }
 
   .scene-scrim {
@@ -221,10 +247,10 @@
     position: absolute;
     inset: -12%;
     background:
-      radial-gradient(42% 52% at 82% 34%, rgba(185, 162, 125, 0.1), transparent 72%),
+      radial-gradient(42% 52% at 82% 34%, rgba(185, 162, 125, 0.14), transparent 72%),
       radial-gradient(34% 48% at 64% 58%, rgba(52, 55, 58, 0.2), transparent 74%),
       radial-gradient(58% 46% at 22% 86%, transparent 18%, rgba(5, 6, 7, 0.62) 100%);
-    filter: blur(34px);
+    filter: blur(18px);
     animation: atmosphere-breathe 30s ease-in-out infinite alternate;
   }
 
@@ -242,7 +268,7 @@
     right: 23%;
     background: linear-gradient(
       178deg,
-      rgba(185, 162, 125, 0.075),
+      rgba(185, 162, 125, 0.11),
       rgba(181, 154, 114, 0.018) 48%,
       transparent 88%
     );
@@ -254,7 +280,7 @@
     width: 13%;
     background: linear-gradient(
       174deg,
-      rgba(213, 211, 205, 0.05),
+      rgba(213, 211, 205, 0.075),
       rgba(52, 55, 58, 0.012) 52%,
       transparent 88%
     );
@@ -267,7 +293,7 @@
     opacity: 0.3;
     background: linear-gradient(
       183deg,
-      rgba(198, 160, 74, 0.045),
+      rgba(198, 160, 74, 0.07),
       rgba(52, 55, 58, 0.01) 54%,
       transparent 90%
     );
@@ -278,8 +304,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(108% 92% at 76% 42%, transparent 32%, rgba(5, 6, 7, 0.42) 100%),
-      linear-gradient(90deg, rgba(5, 6, 7, 0.74), transparent 60%);
+      radial-gradient(108% 92% at 76% 42%, transparent 34%, rgba(5, 6, 7, 0.26) 100%),
+      linear-gradient(90deg, rgba(5, 6, 7, 0.66), transparent 58%);
   }
 
   /* CSS fallback: a right-side atmospheric suggestion, never a flat icon. */
@@ -346,7 +372,7 @@
     background:
       radial-gradient(46% 38% at 58% 22%, rgba(185, 162, 125, 0.18), transparent 76%),
       radial-gradient(42% 52% at 72% 64%, rgba(52, 55, 58, 0.28), transparent 78%);
-    filter: blur(30px);
+    filter: blur(18px);
     opacity: 0.82;
     animation: atmosphere-breathe 32s ease-in-out infinite alternate;
   }
@@ -372,8 +398,8 @@
   .fallback-smoke {
     position: absolute;
     pointer-events: none;
-    filter: blur(46px);
-    opacity: 0.42;
+    filter: blur(22px);
+    opacity: 0.62;
     background:
       radial-gradient(40% 32% at 62% 40%, rgba(52, 55, 58, 0.5), transparent 76%),
       radial-gradient(34% 44% at 84% 64%, rgba(185, 162, 125, 0.12), transparent 78%);

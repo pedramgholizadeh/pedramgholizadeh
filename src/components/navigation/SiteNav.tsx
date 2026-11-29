@@ -13,6 +13,7 @@ export function SiteNav() {
   const [active, setActive] = useState<string>('hero');
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -32,6 +33,7 @@ export function SiteNav() {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? window.scrollY / max : 0);
+      setScrolled(window.scrollY > 24);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -56,7 +58,12 @@ export function SiteNav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50">
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300',
+          scrolled && 'site-nav-scrolled',
+        )}
+      >
         <div className="shell flex h-[72px] items-center justify-between md:h-[84px]">
           <button
             type="button"

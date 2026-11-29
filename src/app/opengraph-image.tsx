@@ -30,7 +30,7 @@ export default function OpengraphImage() {
             GHOLIZADEH<span style={{ color: '#D4AF37' }}>.</span>
           </div>
           <div style={{ fontSize: 28, opacity: 0.6, marginTop: 16 }}>
-            Creative Developer · Backend Architect · Founder
+            Creative Developer · Backend Architect · Technical Lead
           </div>
         </div>
         <div style={{ display: 'flex', width: '100%', height: 1, background: '#D4AF37', opacity: 0.5 }} />

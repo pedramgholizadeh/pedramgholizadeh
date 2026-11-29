@@ -24,8 +24,8 @@ export function Hero() {
 
             <h1
               className={cn(
-                'display mt-8 text-[clamp(3.4rem,10.2vw,9.25rem)] uppercase',
-                locale === 'fa' && 'text-[clamp(2.9rem,8.4vw,7.5rem)] leading-[1.08]',
+                'display mt-8 text-[clamp(2.9rem,7.4vw,6.75rem)] uppercase',
+                locale === 'fa' && 'text-[clamp(2.5rem,6.2vw,5.5rem)] leading-[1.12]',
               )}
             >
               {locale === 'fa' ? (

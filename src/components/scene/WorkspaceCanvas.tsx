@@ -1,7 +1,7 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useMotionPreference } from '@/hooks/useMotionPreference';
 import { useWebGLSupport } from '@/hooks/useWebGLSupport';
@@ -16,6 +16,8 @@ export default function WorkspaceCanvas() {
   const { reducedMotion, finePointer } = useMotionPreference();
   const [mobile, setMobile] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
+  const [degraded, setDegraded] = useState(false);
+  const onDegrade = useCallback(() => setDegraded(true), []);
 
   useSceneInput(finePointer && !reducedMotion, !reducedMotion);
 
@@ -34,7 +36,7 @@ export default function WorkspaceCanvas() {
     };
   }, []);
 
-  if (webgl !== true) return <SceneFallback />;
+  if (webgl !== true || degraded) return <SceneFallback />;
 
   return (
     <div className="scene-root fixed inset-0 z-0" aria-hidden="true">
@@ -42,10 +44,10 @@ export default function WorkspaceCanvas() {
         className="scene-canvas"
         // Reduced motion renders a single static frame; hidden tabs stop rendering.
         frameloop={reducedMotion || !tabVisible ? 'demand' : 'always'}
-        dpr={mobile ? 1 : [1, 1.5]}
+        dpr={1}
         shadows={false}
         camera={{ position: [0, 1.65, 6.2], fov: 45, near: 0.1, far: 60 }}
-        gl={{ antialias: !mobile, powerPreference: 'high-performance', alpha: false }}
+        gl={{ antialias: false, powerPreference: 'high-performance', alpha: false }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 0.72;
@@ -55,6 +57,7 @@ export default function WorkspaceCanvas() {
         <fog attach="fog" args={['#050607', 10, 28]} />
         <Suspense fallback={null}>
           <SceneDynamics reducedMotion={reducedMotion} />
+          <FrameBudget mobile={mobile} onDegrade={onDegrade} />
           <CameraRig reducedMotion={reducedMotion} finePointer={finePointer} mobile={mobile} />
           <Room mobile={mobile} reducedMotion={reducedMotion} />
         </Suspense>
@@ -72,4 +75,27 @@ export default function WorkspaceCanvas() {
       <div className="scene-scrim" />
     </div>
   );
+}
+
+/** Swaps to the CSS atmosphere if the GPU cannot keep a usable frame pace. */
+function FrameBudget({
+  mobile,
+  onDegrade,
+}: {
+  mobile: boolean;
+  onDegrade: () => void;
+}) {
+  const frames = useRef(0);
+  const slow = useRef(0);
+
+  useFrame((_, delta) => {
+    frames.current += 1;
+    if (frames.current < 90) return;
+    if (delta > 1 / 30) slow.current += 1;
+    else slow.current = Math.max(0, slow.current - 2);
+
+    if (slow.current > (mobile ? 45 : 80)) onDegrade();
+  });
+
+  return null;
 }
