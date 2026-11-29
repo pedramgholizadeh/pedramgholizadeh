@@ -7,3 +7,14 @@ Thumbs.db
 # job directory holds renders. Neither belongs in the repo.
 .qoder-studio/
 videos/studio/
+
+# Next.js build output and local secrets.
+node_modules/
+.next/
+out/
+*.log
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts

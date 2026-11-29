@@ -1,0 +1,55 @@
+import type { SkillGroup } from '@/types';
+
+export const skillGroups: SkillGroup[] = [
+  {
+    id: 'backend',
+    title: 'Backend & Architecture',
+    description:
+      'PHP is home turf. Frameworks, APIs, data stores, and the architecture underneath it all.',
+    skills: [
+      'PHP 8',
+      'Laravel',
+      'Symfony',
+      'CodeIgniter',
+      'Yii',
+      'Slim',
+      'Laminas',
+      'Livewire',
+      'Filament',
+      'Laravel Octane',
+      'Composer',
+      'PHPUnit',
+      'REST APIs',
+      'MySQL',
+      'MariaDB',
+      'Redis',
+      'Telegram Bots',
+      'CRM Architecture',
+      'CMS Development',
+    ],
+  },
+  {
+    id: 'toolbox',
+    title: 'The Wider Toolbox',
+    description:
+      'Content, deployment, and infrastructure — the things that keep a product alive after launch.',
+    skills: [
+      'WordPress',
+      'WooCommerce',
+      'WordPress Plugin Development',
+      'WordPress Theme Development',
+      'Technical SEO',
+      'Content Strategy',
+      'Docker',
+      'Kubernetes',
+      'CI/CD',
+      'Linux',
+      'Nginx',
+      'Cloudflare',
+      'Git',
+      'Tailwind CSS',
+      'Bootstrap',
+      'JavaScript Libraries',
+    ],
+  },
+];
