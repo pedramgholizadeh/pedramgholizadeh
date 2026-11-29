@@ -1,289 +1,286 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useI18n } from '@/i18n/LanguageProvider';
-import { socialLinks } from '@/data/social';
+import type { ReactNode } from 'react';
+import Link from 'next/link';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  CalendarDays,
+  Github,
+  Globe,
+  Instagram,
+  Linkedin,
+  Mail,
+  Phone,
+  Send,
+  Youtube,
+} from 'lucide-react';
+import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher';
+import { MagneticLink } from '@/components/interactions/MagneticLink';
 import { profile } from '@/data/profile';
+import { useI18n } from '@/i18n/LanguageProvider';
+import type { SocialIcon } from '@/types';
+import { cn } from '@/lib/utils';
+
+function XMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className="h-5 w-5">
+      <path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.25l-4.9-6.4L6.44 22H3.33l7.24-8.28L2.8 2h6.41l4.43 5.86L18.9 2Zm-1.1 18h1.73L7.38 3.89H5.53L17.8 20Z" />
+    </svg>
+  );
+}
+
+const socialGlyphs: Record<SocialIcon, ReactNode> = {
+  globe: <Globe aria-hidden="true" strokeWidth={1.4} className="h-5 w-5" />,
+  telegram: <Send aria-hidden="true" strokeWidth={1.4} className="h-5 w-5" />,
+  x: <XMark />,
+  linkedin: <Linkedin aria-hidden="true" strokeWidth={1.4} className="h-5 w-5" />,
+  instagram: <Instagram aria-hidden="true" strokeWidth={1.4} className="h-5 w-5" />,
+  github: <Github aria-hidden="true" strokeWidth={1.4} className="h-5 w-5" />,
+  youtube: <Youtube aria-hidden="true" strokeWidth={1.4} className="h-5 w-5" />,
+  phone: <Phone aria-hidden="true" strokeWidth={1.4} className="h-5 w-5" />,
+  mail: <Mail aria-hidden="true" strokeWidth={1.4} className="h-5 w-5" />,
+};
+
+const linkinbioSections = {
+  fa: {
+    kicker: 'لینک‌این‌بیو',
+    back: 'بازگشت به وب‌سایت',
+    phoneLabel: 'تماس تلفنی',
+    consultLabel: 'رزرو مشاوره',
+  },
+  ar: {
+    kicker: 'روابط التواصل',
+    back: 'العودة إلى الموقع',
+    phoneLabel: 'هاتف',
+    consultLabel: 'حجز استشارة',
+  },
+  tr: {
+    kicker: 'Link in bio',
+    back: 'Siteye dön',
+    phoneLabel: 'Telefon',
+    consultLabel: 'Danışma randevusu',
+  },
+  en: {
+    kicker: 'Link in bio',
+    back: 'Back to website',
+    phoneLabel: 'Phone',
+    consultLabel: 'Schedule consultation',
+  },
+};
 
 export default function LinkinBio() {
-  const { t, locale, setLocale } = useI18n();
-
-  useEffect(() => {
-    // Set direction based on locale
-    const dir = locale === 'fa' || locale === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.dir = dir;
-    document.documentElement.lang = locale;
-  }, [locale]);
-
-  // Define the linkinbio sections content multilingually
-  const linkinbioSections = {
-    fa: {
-      title: 'پربینگی من',
-      intro: 'پیوندها و راه‌های ارتباطی',
-      phoneLabel: 'تماس تلفنی',
-      consultLabel: 'رزوی مشاوره',
-      websiteLabel: 'وب‌سایت',
-      convLabel: 'کانال ارتباطی',
-      social: {
-        instagram: 'اینستاگرام',
-        linkedin: 'linkedin',
-        twitter: 'X',
-        telegram: ' تلگرام',
-        youtube: 'یوتیوب',
-        github: 'گیت‌هاب',
-      },
-    },
-    ar: {
-      title: 'نبذة عني',
-      intro: 'روابطي و وسائل التواصل',
-      phoneLabel: 'هاتف',
-      consultLabel: 'حجز استشاره',
-      websiteLabel: 'موقع ويب',
-      convLabel: 'قنوات الاتصال',
-      social: {
-        instagram: 'إنستجرام',
-        linkedin: 'linkedin',
-        twitter: 'تويتر',
-        telegram: 'تلغرام',
-        youtube: 'يوتيوب',
-        github: 'جيثب',
-      },
-    },
-    tr: {
-      title: 'Benim Linkim',
-      intro: 'Bağlantılarım ve iletişim yolları',
-      phoneLabel: 'Telefon',
-      consultLabel: 'Danışma randevusu',
-      websiteLabel: 'Web sitesi',
-      convLabel: 'İletişim kanalları',
-      social: {
-        instagram: 'Instagram',
-        linkedin: 'linkedin',
-        twitter: 'X',
-        telegram: 'Telegram',
-        youtube: 'YouTube',
-        github: 'GitHub',
-      },
-    },
-    en: {
-      title: 'My LinkinBio',
-      intro: 'Links and contact',
-      phoneLabel: 'Phone',
-      consultLabel: 'Schedule Consultation',
-      websiteLabel: 'Website',
-      convLabel: 'Communication channels',
-      social: {
-        instagram: 'Instagram',
-        linkedin: 'LinkedIn',
-        twitter: 'X',
-        telegram: 'Telegram',
-        youtube: 'YouTube',
-        github: 'GitHub',
-      },
-    },
-  };
-
-  const section = linkinbioSections[locale] || linkinbioSections.en;
+  const { t, data, locale, dir } = useI18n();
+  const section = linkinbioSections[locale];
 
   return (
     <div
-      style={{
-        minHeight: '100vh',
-        backgroundColor: '#08090b',
-        color: '#ea e7 df',
-        fontFamily: `'Inter', 'Vazirmatn', sans-serif`,
-        direction: locale === 'fa' || locale === 'ar' ? 'rtl' : 'ltr',
-      }}
+      dir={dir}
+      className="relative min-h-[100svh] overflow-hidden bg-ink-deep text-ivory"
     >
-      <div className="min-h-screen px-4 py-12 md:px-6">
-        <div className="max-w-3xl mx-auto">
-          {/* Header with back button and title */}
-          <div className="mb-8 text-center">
-            <a
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgba(185,162,125,0.16),transparent_70%),radial-gradient(ellipse_55%_40%_at_90%_65%,rgba(212,175,55,0.06),transparent_72%)]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+      </div>
+
+      <header className="absolute inset-x-0 top-0 z-20 border-b border-ivory/10 bg-ink-deep/75 backdrop-blur-xl">
+        <div className="shell flex h-[76px] items-center justify-between gap-3">
+          <Link
+            href="/"
+            aria-label={section.back}
+            className="group inline-flex min-h-11 min-w-11 items-baseline justify-center font-display text-lg font-medium tracking-tight text-ivory"
+          >
+            PG<span className="text-gold transition-colors group-hover:text-ivory">.</span>
+          </Link>
+
+          <div className="flex items-center gap-2 sm:gap-4">
+            <LanguageSwitcher className="[&_button]:flex [&_button]:h-11 [&_button]:min-w-10 [&_button]:items-center [&_button]:justify-center [&_button]:px-1.5" />
+            <Link
               href="/"
-              className="inline-flex items-center gap-2 text-[0.875rem] font-medium tracking-wider text-[var(--gold)] hover:text-[var(--ivory)] transition-colors"
-              style={{ color: '#d4af37' }}
+              aria-label={section.back}
+              className="group inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border-s border-ivory/15 ps-3 text-[10px] uppercase tracking-[0.14em] text-ivory/55 transition-colors hover:text-gold sm:min-w-0 sm:justify-start"
             >
-              ← {t.nav.home}
-            </a>
-            <h1 className="mt-4 text-2xl md:text-3xl font-bold tracking-tight">
-              {section.title}
-            </h1>
-          </div>
-
-          {/* Introduction */}
-          <p className="mb-8 text-lg md:text-xl text-[var(--ivory]/70 leading-relaxed">
-            {section.intro}
-          </p>
-
-          {/* Profile section */}
-          <div className="mb-8 text-center border-2 border-[rgba(212,175,55,0.1)] backdrop-blur-lg border-yellow-500/5 bg-black/30 rounded-lg p-6 md:p-8">
-            <img
-              src="/assets/imgs/header/profile.webp"
-              alt={profile.name}
-              className="w-24 h-24 object-cover rounded-full mx-auto mb-4"
-              style={{ width: '100%', height: '200px', borderRadius: '50%' }}
-            />
-            <h2 className="text-[var(--gold)] text-xl md:text-2xl font-bold tracking-tight">
-              {profile.name}
-            </h2>
-            <p className="mt-2 text-[var(--ivory]/60 text-base md:text-lg">
-              {profile.headline}
-            </p>
-          </div>
-
-          {/* Language Switcher */}
-          <div className="mb-8 flex justify-center gap-4">
-            <div>
-              <label className="text-[var(--ivory]/50 text-xs uppercase tracking-wider mb-1 block display">
-                {t.nav.language}
-              </label>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setLocale('en')}
-                  className={`px-3 py-1 rounded text-sm font-medium ${locale === 'en' ? 'bg-gold text-[var(--ink)]' : 'text-[var(--ivory]/50 hover:text-[var(--gold)] transition-colors'}`}
-                  style={{ background: locale === 'en' ? '#d4af37' : 'transparent', color: locale === 'en' ? '#101113' : '#ea e7 df' }}
-                >
-                  EN
-                </button>
-                <button
-                  onClick={() => setLocale('fa')}
-                  className={`px-3 py-1 rounded text-sm font-medium ${locale === 'fa' ? 'bg-gold text-[var(--ink)]' : 'text-[var(--ivory]/50 hover:text-[var(--gold)] transition-colors'}`}
-                  style={{ background: locale === 'fa' ? '#d4af37' : 'transparent', color: locale === 'fa' ? '#101113' : '#ea e7 df' }}
-                >
-                  FA
-                </button>
-                <button
-                  onClick={() => setLocale('ar')}
-                  className={`px-3 py-1 rounded text-sm font-medium ${locale === 'ar' ? 'bg-gold text-[var(--ink)]' : 'text-[var(--ivory]/50 hover:text-[var(--gold)] transition-colors'}`}
-                  style={{ background: locale === 'ar' ? '#d4af37' : 'transparent', color: locale === 'ar' ? '#101113' : '#ea e7 df' }}
-                >
-                  AR
-                </button>
-                <button
-                  onClick={() => setLocale('tr')}
-                  className={`px-3 py-1 rounded text-sm font-medium ${locale === 'tr' ? 'bg-gold text-[var(--ink)]' : 'text-[var(--ivory]/50 hover:text-[var(--gold)] transition-colors'}`}
-                  style={{ background: locale === 'tr' ? '#d4af37' : 'transparent', color: locale === 'tr' ? '#101113' : '#ea e7 df' }}
-                >
-                  TR
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Social Links */}
-          <div className="mb-8">
-            <h3 className="text-[var(--gold)] text-base font-medium mb-6 uppercase tracking-wider">
-              {section.social.instagram}
-            </h3>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              {socialLinks.map((link) => {
-                const iconMap: any = {
-                  instagram: 'Instagram',
-                  linkedin: 'LinkedIn',
-                  twitter: 'X',
-                  telegram: 'Telegram',
-                  youtube: 'YouTube',
-                  github: 'GitHub',
-                };
-                const iconKey = Object.keys(iconMap).find((k) => iconMap[k] === link.id);
-                if (iconKey) {
-                  return (
-                    <a
-                      key={link.id}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-col items-center py-3 rounded-lg border border-[rgba(212,175,55,0.1)] backdrop-blur hover:bg-[var(--gold)] transition-colors"
-                      style={{ color: '#d4af37' }}
-                    >
-                      <div className="text-2xl mb-1">
-                        {link.id === 'instagram'
-                          ? '📷'
-                          : link.id === 'linkedin'
-                          ? '💼'
-                          : link.id === 'twitter'
-                          ? '🐦'
-                          : link.id === 'telegram'
-                          ? '✈️'
-                          : link.id === 'youtube'
-                          ? '▶️'
-                          : ' oct '}
-                      </div>
-                      <span className="text-[var(--ivory]/60 text-xs">{link.label}</span>
-                    </a>
-                  );
-                }
-                return null;
-              })}
-            </div>
-          </div>
-
-          {/* Contact & CTA Section */}
-          <div className="mb-8 pt-8 border-t border-[rgba(212,175,55,0.1)]">
-            <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
-              {/* Phone */}
-              <div>
-                <h4 className="text-[var(--gold)] text-sm font-medium uppercase tracking-wider mb-2">
-                  {section.phoneLabel}
-                </h4>
-                <p className="text-[var(--ivory]/70 text-base">
-                  <a
-                    href={profile.phoneHref}
-                    className="underline underline-offset-2 hover:text-[var(--gold)] transition-colors"
-                  >
-                    {profile.phone}
-                  </a>
-                </p>
-              </div>
-
-              {/* Consultation */}
-              <div>
-                <h4 className="text-[var(--gold)] text-sm font-medium uppercase tracking-wider mb-2">
-                  {section.consultLabel}
-                </h4>
-                <p className="text-[var(--ivory]/70 text-base">
-                  <a
-                    href="https://webiro.ir/request"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2 hover:text-[var(--gold)] transition-colors"
-                  >
-                    {t.contact.startConversation}
-                  </a>
-                </p>
-              </div>
-
-              {/* Website */}
-              <div>
-                <h4 className="text-[var(--gold)] text-sm font-medium uppercase tracking-wider mb-2">
-                  {section.websiteLabel}
-                </h4>
-                <p className="text-[var(--ivory]/70 text-base">
-                  <a
-                    href="https://pedramgholizadeh.ir"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2 hover:text-[var(--gold)] transition-colors"
-                  >
-                    pedramgholizadeh.ir
-                  </a>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Footer */}
-          <div className="mt-8 pt-8 border-t border-[rgba(212,175,55,0.1)] text-center">
-            <p className="text-[var(--ivory]/50 text-xs uppercase tracking-wider">
-              © {new Date().getFullYear()} Pedram Gholizadeh
-            </p>
-            <p className="mt-1 text-[var(--ivory]/40 text-xs">
-              {t.nav.contact}
-            </p>
+              <ArrowLeft
+                aria-hidden="true"
+                strokeWidth={1.4}
+                className={cn(
+                  'h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5',
+                  dir === 'rtl' && 'rotate-180 group-hover:translate-x-0.5',
+                )}
+              />
+              <span className="hidden sm:inline">{section.back}</span>
+            </Link>
           </div>
         </div>
-      </div>
+      </header>
+
+      <main
+        id="main"
+        className="relative mx-auto w-full max-w-[620px] px-5 pb-10 pt-32 sm:px-8 md:pt-36"
+      >
+        <section aria-labelledby="profile-heading" className="text-center">
+          <div className="mx-auto mb-7 w-fit">
+            <div className="relative rounded-full border border-gold/30 p-1.5">
+              <div className="absolute inset-[-7px] rounded-full border border-ivory/[0.06]" />
+              <img
+                src="/images/pedram.webp"
+                alt={t.about.portraitAlt}
+                width={800}
+                height={800}
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-square w-36 rounded-full object-cover sm:w-40"
+              />
+            </div>
+          </div>
+
+          <div className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.26em] text-gold">
+            <span aria-hidden="true" className="h-px w-7 bg-gold/50" />
+            {section.kicker}
+            <span aria-hidden="true" className="h-px w-7 bg-gold/50" />
+          </div>
+
+          <h1
+            id="profile-heading"
+            className="display hero-name mx-auto mt-6 max-w-[560px] text-[clamp(2.75rem,11vw,4.75rem)] uppercase"
+          >
+            {t.hero.name}
+            <span className="text-gold">.</span>
+          </h1>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.16em] text-ivory/55 sm:text-[11px]">
+            {data.profile.roles.map((role, index) => (
+              <span key={role} className="inline-flex items-center gap-3">
+                {index > 0 ? <span aria-hidden="true" className="text-gold/60">/</span> : null}
+                {role}
+              </span>
+            ))}
+          </div>
+
+          <p className="mx-auto mt-6 max-w-[480px] text-sm leading-7 text-ivory/60 sm:text-base">
+            {data.profile.introduction}
+          </p>
+        </section>
+
+        <section aria-labelledby="social-heading" className="panel mt-12 p-4 sm:mt-14 sm:p-6">
+          <div className="flex items-end justify-between gap-4 border-b border-ivory/10 pb-5">
+            <div>
+              <p className="label-mono text-ivory/55">{section.kicker}</p>
+              <h2 id="social-heading" className="mt-2 font-display text-xl font-light tracking-tight sm:text-2xl">
+                {t.contact.elsewhere}
+              </h2>
+            </div>
+            <span className="font-mono text-[10px] tracking-[0.16em] text-gold/70">
+              {String(data.social.length).padStart(2, '0')}
+            </span>
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            {data.social.map((link, index) => (
+              <a
+                key={link.id}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  'group flex min-h-[116px] min-w-0 flex-col justify-between border border-ivory/10 bg-ink-deep/60 p-4 transition-[background-color,border-color,transform] duration-300 ease-silk hover:-translate-y-0.5 hover:border-gold/45 hover:bg-ink-warm/70 active:translate-y-0 sm:p-5',
+                  index === 0 && 'col-span-2 min-h-[94px] flex-row items-center gap-4',
+                )}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span className="text-ivory/55 transition-colors duration-300 group-hover:text-gold">
+                    {socialGlyphs[link.icon]}
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    strokeWidth={1.3}
+                    className="h-4 w-4 shrink-0 text-ivory/20 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <span className="block font-display text-sm font-light text-ivory transition-colors duration-300 group-hover:text-gold sm:text-base">
+                    {link.label}
+                  </span>
+                  {link.note ? (
+                    <span className="mt-1 block break-words font-mono text-[10px] leading-4 tracking-[0.02em] text-ivory/55">
+                      {link.note}
+                    </span>
+                  ) : null}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="contact-heading" className="mt-10">
+          <div className="flex items-center gap-4">
+            <h2 id="contact-heading" className="label-mono shrink-0 text-ivory/55">
+              {t.contact.directLines}
+            </h2>
+            <span aria-hidden="true" className="h-px flex-1 bg-ivory/10" />
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <a
+              href={profile.phoneHref}
+              className="group flex min-h-[108px] min-w-0 flex-col justify-between border border-ivory/10 bg-ink-deep/45 p-5 transition-[background-color,border-color,transform] duration-300 ease-silk hover:-translate-y-0.5 hover:border-gold/40 hover:bg-ink-warm/60 active:translate-y-0"
+            >
+              <div className="flex items-center justify-between gap-3 text-gold-muted transition-colors group-hover:text-gold">
+                <Phone aria-hidden="true" strokeWidth={1.4} className="h-5 w-5" />
+                <ArrowUpRight
+                  aria-hidden="true"
+                  strokeWidth={1.3}
+                  className="h-4 w-4 text-ivory/25 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
+                />
+              </div>
+              <div className="mt-5 min-w-0">
+                <span className="label-mono block text-ivory/55">{section.phoneLabel}</span>
+                <span dir="ltr" className="mt-1 block font-display text-base font-light tracking-tight text-ivory sm:text-lg">
+                  {profile.phone}
+                </span>
+              </div>
+            </a>
+
+            <MagneticLink
+              href="https://webiro.ir/request"
+              external
+              className="group min-h-[108px] min-w-0 flex-col items-start justify-between border border-gold/45 bg-gold/[0.07] p-5 text-ivory transition-[background-color,border-color] duration-300 ease-silk hover:border-gold/75 hover:bg-gold/[0.12] sm:flex"
+            >
+              <div className="flex w-full items-center justify-between gap-3 text-gold">
+                <CalendarDays aria-hidden="true" strokeWidth={1.4} className="h-5 w-5" />
+                <ArrowUpRight
+                  aria-hidden="true"
+                  strokeWidth={1.3}
+                  className="h-4 w-4 text-gold/55 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
+                />
+              </div>
+              <div className="mt-5 min-w-0">
+                <span className="label-mono block text-ivory/55">{section.consultLabel}</span>
+                <span className="mt-1 block font-display text-base font-light leading-snug tracking-tight text-ivory sm:text-lg">
+                  {t.contact.startConversation}
+                </span>
+              </div>
+            </MagneticLink>
+          </div>
+        </section>
+
+        <footer className="mt-12 flex flex-col items-center gap-3 border-t border-ivory/10 py-8 text-center">
+          <p className="font-mono text-[10px] tracking-[0.1em] text-ivory/55">{t.footer.rights}</p>
+          <a
+            href="https://webiro.ir"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-[10px] tracking-[0.1em] text-ivory/55 transition-colors hover:text-gold"
+          >
+            {t.footer.hostedBy}
+            <ArrowUpRight
+              aria-hidden="true"
+              strokeWidth={1.3}
+              className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+        </footer>
+      </main>
     </div>
   );
 }
