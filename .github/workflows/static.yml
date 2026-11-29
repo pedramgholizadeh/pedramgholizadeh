@@ -42,7 +42,7 @@ jobs:
       - name: Keep legacy static routes
         run: |
           cp -a assets out/assets
-          cp -a cv out/cv
+          cp -a cv/. out/cv/
           cp -a data out/data
           cp -a i18n out/i18n
           cp -a linkinbio out/linkinbio

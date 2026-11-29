@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/generate-portraits.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/generate-portraits.mjs",
+    "prebuild": "node scripts/generate-portraits.mjs && node scripts/copy-cv.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit"
