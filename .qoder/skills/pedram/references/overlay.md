@@ -196,6 +196,12 @@ Layout anchors (1920 × 960): `right:96 top:72`, `left:96 top:232`,
 `left:96 bottom:84`, `right:96 top:232`, `left:96 right:96 bottom:72`
 (wide waveform strip). Vary sides between consecutive beats.
 
+**On a portrait overlay the subject owns the middle band.** Between 0.30 and
+0.62 of the frame height nothing may sit, and a bottom card must be anchored by
+its **top** edge (`padding-top: 0.70 × H`, `align-items: flex-start`) rather
+than by its bottom: bottom-anchored cards grow *upward* and land on the chin —
+the one place a talking-head video cannot be covered.
+
 **Stat cards size to their content.** A fixed 456 px card holding one number
 leaves half the glass empty, which reads as an unfinished component. Use
 `width:auto` on the glass (absolute `right` anchor + `text-align:right` sizes it
@@ -312,18 +318,27 @@ say so and ask — do not render it by default.
 Verify alpha and sync:
 
 ```bash
+# the alpha signal is the CONTAINER TAG, not pix_fmt: VP9 stores alpha as
+# block-additional content, so ffprobe keeps reporting the base plane yuv420p.
 ffprobe -v error -show_entries format=duration,size \
-  -show_entries stream=codec_name,pix_fmt,nb_frames,r_frame_rate \
+  -show_entries stream=codec_name,pix_fmt,nb_frames,r_frame_rate:stream_tags=ALPHA_MODE \
   -of default=noprint_wrappers=1 renders/<slug>_2x1_alpha.webm
-# VP9 must report yuva420p and r_frame_rate=30/1; size must be < 200 MB
+# need ALPHA_MODE=1 and r_frame_rate=30/1; size must be < 200 MB
 
-# a frame at a beat must decode to RGBA, not RGB
-ffmpeg -v error -ss 11.5 -i renders/<slug>_2x1_alpha.webm -frames:v 1 review/check.png
-ffprobe -v error -show_entries stream=pix_fmt -of csv=p=0 review/check.png
+# a frame must be decoded with libvpx-vp9: ffmpeg's *native* vp9 decoder throws
+# the alpha plane away and returns rgb24 — a black box that looks like an
+# encoder bug. With the right decoder the frame is rgba.
+ffmpeg -v error -c:v libvpx-vp9 -ss 11.5 -i renders/<slug>_2x1_alpha.webm -frames:v 1 review/check.png
+ffprobe -v error -show_entries stream=pix_fmt -of csv=p=0 review/check.png   # → rgba
 
 # alpha really is transparent where the footage must show through
 python3 -c "from PIL import Image; a=Image.open('review/check.png').getchannel('A'); \
 p=list(a.getdata()); print('transparent %', 100*sum(v<8 for v in p)/len(p))"
+
+# the same rule applies to every composite: -c:v libvpx-vp9 goes BEFORE -i
+ffmpeg -v error -i master.mp4 -c:v libvpx-vp9 -i renders/<slug>_2x1_alpha.webm \
+  -filter_complex "[1:v]format=yuva420p[ov];[0:v][ov]overlay=0:0" -c:v libx264 review/collage.mp4
+```
 
 # audio is present and not clipping
 ffmpeg -hide_banner -i renders/<slug>_2x1_alpha.webm -af volumedetect -f null - 2>&1 \

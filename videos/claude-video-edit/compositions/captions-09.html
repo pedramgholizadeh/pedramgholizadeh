@@ -1,0 +1,177 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .cap {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 88px;
+      padding-inline: 220px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .cap-line {
+      display: block;
+      max-width: 1480px;
+      margin-inline: auto;
+      color: var(--color-ink);
+      font-size: var(--cap-size, 76px);
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      text-wrap: balance;
+      overflow: visible;
+      text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      will-change: opacity, transform, filter;
+    }
+
+    .cap-row {
+      display: block;
+    }
+
+    .cap-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .cap-word.hot {
+      color: var(--color-accent);
+    }
+
+    .cap-word.uline {
+      color: var(--color-accent);
+      border-bottom: 4px solid var(--color-accent);
+      padding-bottom: 3px;
+    }
+
+    .cap-latin {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-09" data-width="1920" data-height="960">
+      <div id="cap-049" class="clip cap" data-start="97.911" data-duration="2.139" data-track-index="20" data-hold>
+        <div id="cap-049-line" class="cap-line">
+          <span class="cap-row"><span class="cap-word">رو</span>
+            <span class="cap-word">مشخص</span>
+            <span class="cap-word">می‌کنه،</span>
+            <span class="cap-word">ابزار</span>
+            <span class="cap-word">تشخیص</span>
+            <span class="cap-word">می‌ده</span>
+            <span class="cap-word">که</span></span>
+        </div>
+      </div>
+      <div id="cap-050" class="clip cap" data-start="100.11" data-duration="2.296" data-track-index="20" data-hold>
+        <div id="cap-050-line" class="cap-line">
+          <span class="cap-row"><span class="cap-word">باید</span>
+            <span class="cap-word">از</span>
+            <span class="cap-word">یک</span>
+            <span class="cap-word">سری</span></span>
+          <span class="cap-row"><span class="cap-word">ابزارهای</span>
+            <span class="cap-word">دیگه</span>
+            <span class="cap-word">استفاده</span></span>
+        </div>
+      </div>
+      <div id="cap-051" class="clip cap" data-start="102.466" data-duration="2.325" data-track-index="20" data-hold>
+        <div id="cap-051-line" class="cap-line">
+          <span class="cap-row"><span class="cap-word">کنه.</span>
+            <span class="cap-word">برای</span>
+            <span class="cap-word">مثال</span></span>
+          <span class="cap-row"><span class="cap-word"><span class="cap-latin">HyperMotion</span></span>
+            <span class="cap-word">رو</span>
+            <span class="cap-word">داریم</span>
+            <span class="cap-word">و</span></span>
+        </div>
+      </div>
+      <div id="cap-052" class="clip cap" data-start="104.851" data-duration="1.857" data-track-index="20" data-hold>
+        <div id="cap-052-line" class="cap-line">
+          <span class="cap-row"><span class="cap-word">یک</span>
+            <span class="cap-word">سری</span>
+            <span class="cap-word">ابزارهای</span>
+            <span class="cap-word">دیگه</span>
+            <span class="cap-word">که</span>
+            <span class="cap-word">در</span>
+            <span class="cap-word">واقع</span></span>
+        </div>
+      </div>
+      <div id="cap-053" class="clip cap" data-start="106.768" data-duration="2.318" data-track-index="20" data-hold>
+        <div id="cap-053-line" class="cap-line">
+          <span class="cap-row"><span class="cap-word">اونا</span>
+            <span class="cap-word">کدنویسی</span>
+            <span class="cap-word">می‌شن</span></span>
+          <span class="cap-row"><span class="cap-word">با</span>
+            <span class="cap-word">توجه</span>
+            <span class="cap-word">به</span>
+            <span class="cap-word">تایم‌لاین</span></span>
+        </div>
+      </div>
+      <div id="cap-054" class="clip cap" data-start="109.146" data-duration="2.701" data-track-index="20" data-hold>
+        <div id="cap-054-line" class="cap-line">
+          <span class="cap-row"><span class="cap-word">ویدیو؛</span>
+            <span class="cap-word">یعنی</span>
+            <span class="cap-word">انیمیت</span></span>
+          <span class="cap-row"><span class="cap-word">کردنش</span>
+            <span class="cap-word">توی</span>
+            <span class="cap-word">بک‌گراند</span>
+            <span class="cap-word">انجام</span></span>
+        </div>
+      </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#cap-049-line",
+      { opacity: 0, y: 8, filter: "blur(5px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.18, ease: "power3.out" },
+      97.911
+    );
+    tl.to("#cap-049-line", { opacity: 0, duration: 0.12, ease: "power2.in" }, 99.93);
+    tl.fromTo(
+      "#cap-050-line",
+      { opacity: 0, y: 8, filter: "blur(5px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.18, ease: "power3.out" },
+      100.11
+    );
+    tl.to("#cap-050-line", { opacity: 0, duration: 0.12, ease: "power2.in" }, 102.286);
+    tl.fromTo(
+      "#cap-051-line",
+      { opacity: 0, y: 8, filter: "blur(5px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.18, ease: "power3.out" },
+      102.466
+    );
+    tl.to("#cap-051-line", { opacity: 0, duration: 0.12, ease: "power2.in" }, 104.671);
+    tl.fromTo(
+      "#cap-052-line",
+      { opacity: 0, y: 8, filter: "blur(5px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.18, ease: "power3.out" },
+      104.851
+    );
+    tl.to("#cap-052-line", { opacity: 0, duration: 0.12, ease: "power2.in" }, 106.588);
+    tl.fromTo(
+      "#cap-053-line",
+      { opacity: 0, y: 8, filter: "blur(5px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.18, ease: "power3.out" },
+      106.768
+    );
+    tl.to("#cap-053-line", { opacity: 0, duration: 0.12, ease: "power2.in" }, 108.966);
+    tl.fromTo(
+      "#cap-054-line",
+      { opacity: 0, y: 8, filter: "blur(5px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.18, ease: "power3.out" },
+      109.146
+    );
+    tl.to("#cap-054-line", { opacity: 0, duration: 0.12, ease: "power2.in" }, 111.727);
+
+    window.__timelines["captions-09"] = tl;
+    tl.seek(0);
+  </script>
+</template>

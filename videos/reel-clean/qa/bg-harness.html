@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>bg harness — exact site background at panel size</title>
+<style>
+  /* replica of the site's own background stack (style.css body rules), 1080x640 */
+  :root { --maincolor: #55e6a5; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { overflow:hidden; }
+  body { background:#1d1d1d; overflow:hidden; width:1080px; height:640px; position:relative; }
+  /* body:before — accent glow, top right */
+  #glow-tr {
+    position:fixed; top:0; right:0; width:150px; height:150px; border-radius:50%;
+    background:var(--maincolor); filter:blur(200px); z-index:-1; pointer-events:none;
+  }
+  /* body:after — accent glow, bottom left */
+  #glow-bl {
+    position:fixed; bottom:0; left:0; width:150px; height:150px; border-radius:50%;
+    background:var(--maincolor); filter:blur(200px); z-index:-1; pointer-events:none;
+  }
+  /* #home_wave — the three.js dot-wave canvas at 15% opacity */
+  #home_wave { position:fixed; top:0; left:0; width:1080px; height:640px; opacity:.15; overflow:hidden; z-index:-2; }
+  #tag { position:absolute; left:20px; top:20px; color:#55e6a5; font:600 22px monospace; z-index:5; }
+</style>
+</head>
+<body>
+<div id="glow-tr"></div>
+<div id="glow-bl"></div>
+<div id="home_wave"></div>
+<div id="tag">bg-harness</div>
+<script>window.$ = (s) => document.querySelector(s);</script>
+<script src="file:///Users/pedram/Developer/pedramgholizadeh/assets/js/three.min.js"></script>
+<script src="file:///Users/pedram/Developer/pedramgholizadeh/assets/js/cdemo.js"></script>
+</body>
+</html>

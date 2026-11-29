@@ -1,0 +1,1096 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 493 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/pedram/Developer/pedramgholizadeh/videos/overlay-claude/compositions/overlays.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "composition_heavy_overlay_count_high",
+        "severity": "warning",
+        "message": "This composition has 31 elements carrying \"heavy overlay\" CSS (filter:blur, radial-gradient, or clip-path). Field signal: a composition with ~40 such elements (including opacity:0 / visibility:hidden ones) captures solid-black for the first ~half of the render, recovering near the end. Reproduces identically via drawElement, forced screenshot capture, and snapshot, so the capture layer itself is the offender (not encoder/mux). Independent of duration. Presence alone matters; only display:none elements are excluded here.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/pedram/Developer/pedramgholizadeh/videos/overlay-claude/compositions/overlays.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into per-transition mini-compositions and concat the pieces (FFmpeg or the runtime's slideshow) so each capture only sees a small subset of heavy overlays at once. Even hidden overlays (opacity:0 / visibility:hidden) contribute: either remove truly unused ones from the source or scope them into their own per-transition sub-composition. If an overlay is genuinely inert for the whole clip, use display:none so it never enters the render tree. Field ref ts=1784040753 (#hyperframes-cli-feedback)."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-50\" is 1.85s but its slot (data-duration) is 2.00s — the slot is shortened to the media length when rendered. Set data-duration to ~1.85s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "143.58",
+          "data-width": "1920",
+          "data-height": "960",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 960
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 19,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 39.883,
+        "selector": "#beat-5 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1388.43,
+          "top": 210.81,
+          "right": 1942.02,
+          "bottom": 329.19,
+          "width": 553.59,
+          "height": 118.38
+        },
+        "containerSelector": "#beat-5 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1476,
+          "top": 232,
+          "right": 1824,
+          "bottom": 308,
+          "width": 348,
+          "height": 76
+        },
+        "overflow": {
+          "left": 87.57,
+          "right": 118.02,
+          "top": 21.19,
+          "bottom": 21.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1388.43,
+          "y": 210.81,
+          "width": 553.59,
+          "height": 118.38
+        },
+        "firstSeen": 39.883,
+        "lastSeen": 39.883,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.883
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 39.883,
+        "selector": "#beat-5 > div:nth-of-type(1) > div:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1656.77,
+          "top": 210.81,
+          "right": 1817.76,
+          "bottom": 329.19,
+          "width": 160.98,
+          "height": 118.38
+        },
+        "containerSelector": "#beat-5 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1476,
+          "top": 232,
+          "right": 1824,
+          "bottom": 308,
+          "width": 348,
+          "height": 76
+        },
+        "overflow": {
+          "top": 21.19,
+          "bottom": 21.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1656.77,
+          "y": 210.81,
+          "width": 160.98,
+          "height": 118.38
+        },
+        "firstSeen": 39.883,
+        "lastSeen": 39.883,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.883
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 39.883,
+        "selector": "#beat-5 > div:nth-of-type(2) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1385.14,
+          "top": 300.81,
+          "right": 1938.74,
+          "bottom": 419.19,
+          "width": 553.59,
+          "height": 118.38
+        },
+        "containerSelector": "#beat-5 > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1476,
+          "top": 322,
+          "right": 1824,
+          "bottom": 398,
+          "width": 348,
+          "height": 76
+        },
+        "overflow": {
+          "left": 90.86,
+          "right": 114.74,
+          "top": 21.19,
+          "bottom": 21.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1385.14,
+          "y": 300.81,
+          "width": 553.59,
+          "height": 118.38
+        },
+        "firstSeen": 39.883,
+        "lastSeen": 39.883,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.883
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 39.883,
+        "selector": "#beat-5 > div:nth-of-type(2) > div:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1656.77,
+          "top": 300.81,
+          "right": 1817.76,
+          "bottom": 419.19,
+          "width": 160.98,
+          "height": 118.38
+        },
+        "containerSelector": "#beat-5 > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1476,
+          "top": 322,
+          "right": 1824,
+          "bottom": 398,
+          "width": 348,
+          "height": 76
+        },
+        "overflow": {
+          "top": 21.19,
+          "bottom": 21.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1656.77,
+          "y": 300.81,
+          "width": 160.98,
+          "height": 118.38
+        },
+        "firstSeen": 39.883,
+        "lastSeen": 39.883,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.883
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 39.883,
+        "selector": "#beat-5 > div:nth-of-type(3) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1380.91,
+          "top": 390.81,
+          "right": 1934.5,
+          "bottom": 509.19,
+          "width": 553.59,
+          "height": 118.38
+        },
+        "containerSelector": "#beat-5 > div:nth-of-type(3)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1476,
+          "top": 412,
+          "right": 1824,
+          "bottom": 488,
+          "width": 348,
+          "height": 76
+        },
+        "overflow": {
+          "left": 95.09,
+          "right": 110.5,
+          "top": 21.19,
+          "bottom": 21.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1380.91,
+          "y": 390.81,
+          "width": 553.59,
+          "height": 118.38
+        },
+        "firstSeen": 39.883,
+        "lastSeen": 39.883,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.883
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 39.883,
+        "selector": "#beat-5 > div:nth-of-type(3) > div:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1656.77,
+          "top": 390.81,
+          "right": 1817.76,
+          "bottom": 509.19,
+          "width": 160.98,
+          "height": 118.38
+        },
+        "containerSelector": "#beat-5 > div:nth-of-type(3)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1476,
+          "top": 412,
+          "right": 1824,
+          "bottom": 488,
+          "width": 348,
+          "height": 76
+        },
+        "overflow": {
+          "top": 21.19,
+          "bottom": 21.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1656.77,
+          "y": 390.81,
+          "width": 160.98,
+          "height": 118.38
+        },
+        "firstSeen": 39.883,
+        "lastSeen": 39.883,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.883
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 39.883,
+        "selector": "#beat-5 > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1376.07,
+          "top": 480.81,
+          "right": 1929.66,
+          "bottom": 599.19,
+          "width": 553.59,
+          "height": 118.38
+        },
+        "containerSelector": "#beat-5 > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1476,
+          "top": 502,
+          "right": 1824,
+          "bottom": 578,
+          "width": 348,
+          "height": 76
+        },
+        "overflow": {
+          "left": 99.93,
+          "right": 105.66,
+          "top": 21.19,
+          "bottom": 21.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1376.07,
+          "y": 480.81,
+          "width": 553.59,
+          "height": 118.38
+        },
+        "firstSeen": 39.883,
+        "lastSeen": 39.883,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.883
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 39.883,
+        "selector": "#beat-5 > div:nth-of-type(4) > div:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1656.77,
+          "top": 480.81,
+          "right": 1817.76,
+          "bottom": 599.19,
+          "width": 160.98,
+          "height": 118.38
+        },
+        "containerSelector": "#beat-5 > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1476,
+          "top": 502,
+          "right": 1824,
+          "bottom": 578,
+          "width": 348,
+          "height": 76
+        },
+        "overflow": {
+          "top": 21.19,
+          "bottom": 21.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1656.77,
+          "y": 480.81,
+          "width": 160.98,
+          "height": 118.38
+        },
+        "firstSeen": 39.883,
+        "lastSeen": 39.883,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.883
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 55.837,
+        "selector": "#beat-7 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1232.81,
+          "top": 141.5,
+          "right": 1959.19,
+          "bottom": 629.5,
+          "width": 726.38,
+          "height": 488
+        },
+        "containerSelector": "#beat-7 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1368,
+          "top": 232,
+          "right": 1824,
+          "bottom": 539,
+          "width": 456,
+          "height": 307
+        },
+        "overflow": {
+          "left": 135.19,
+          "right": 135.19,
+          "top": 90.5,
+          "bottom": 90.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1232.81,
+          "y": 141.5,
+          "width": 726.38,
+          "height": 488
+        },
+        "firstSeen": 55.837,
+        "lastSeen": 55.837,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          55.837
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 71.79,
+        "selector": "div.wave > span:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 731.86,
+          "top": 704,
+          "right": 800.69,
+          "bottom": 745,
+          "width": 68.83,
+          "height": 41
+        },
+        "containerSelector": "div.wave > span:nth-of-type(2)",
+        "text": "سکوت",
+        "fixHint": "Text is 69px x 41px inside 184px x 128px and overflows by up to 37px; increase the container height to at least ~165px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 626,
+          "top": 741,
+          "right": 809.69,
+          "bottom": 869,
+          "width": 183.69,
+          "height": 128
+        },
+        "overflow": {
+          "top": 37
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 731.86,
+          "y": 704,
+          "width": 68.83,
+          "height": 41
+        },
+        "firstSeen": 71.79,
+        "lastSeen": 71.79,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          71.79
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 71.79,
+        "selector": "div.wave > span:nth-of-type(3) > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1249.56,
+          "top": 704,
+          "right": 1318.39,
+          "bottom": 745,
+          "width": 68.83,
+          "height": 41
+        },
+        "containerSelector": "div.wave > span:nth-of-type(3)",
+        "text": "سکوت",
+        "fixHint": "Text is 69px x 41px inside 134px x 128px and overflows by up to 37px; increase the container height to at least ~165px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 1193.8,
+          "top": 741,
+          "right": 1327.39,
+          "bottom": 869,
+          "width": 133.59,
+          "height": 128
+        },
+        "overflow": {
+          "top": 37
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1249.56,
+          "y": 704,
+          "width": 68.83,
+          "height": 41
+        },
+        "firstSeen": 71.79,
+        "lastSeen": 71.79,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          71.79
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 71.79,
+        "selector": "#beat-9 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -420.8,
+          "top": 590.61,
+          "right": 2340.8,
+          "bottom": 955.39,
+          "width": 2761.59,
+          "height": 364.78
+        },
+        "containerSelector": "#beat-9 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 96,
+          "top": 658,
+          "right": 1824,
+          "bottom": 888,
+          "width": 1728,
+          "height": 230
+        },
+        "overflow": {
+          "left": 516.8,
+          "right": 516.8,
+          "top": 67.39,
+          "bottom": 67.39
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": -420.8,
+          "y": 590.61,
+          "width": 2761.59,
+          "height": 364.78
+        },
+        "firstSeen": 71.79,
+        "lastSeen": 71.79,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          71.79
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 71.79,
+        "selector": "div.wave > span:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 731.86,
+          "top": 704,
+          "right": 800.69,
+          "bottom": 745,
+          "width": 68.83,
+          "height": 41
+        },
+        "containerSelector": "div.wave > span:nth-of-type(2)",
+        "text": "سکوت",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 626,
+          "top": 741,
+          "right": 809.69,
+          "bottom": 869,
+          "width": 183.69,
+          "height": 128
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 731.86,
+          "y": 704,
+          "width": 68.83,
+          "height": 41
+        },
+        "firstSeen": 71.79,
+        "lastSeen": 71.79,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          71.79
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 71.79,
+        "selector": "div.wave > span:nth-of-type(3) > span:nth-of-type(1)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1249.56,
+          "top": 704,
+          "right": 1318.39,
+          "bottom": 745,
+          "width": 68.83,
+          "height": 41
+        },
+        "containerSelector": "div.wave > span:nth-of-type(3)",
+        "text": "سکوت",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1193.8,
+          "top": 741,
+          "right": 1327.39,
+          "bottom": 869,
+          "width": 133.59,
+          "height": 128
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1249.56,
+          "y": 704,
+          "width": 68.83,
+          "height": 41
+        },
+        "firstSeen": 71.79,
+        "lastSeen": 71.79,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          71.79
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 87.743,
+        "selector": "#beat-11 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 822.39,
+          "top": 114.74,
+          "right": 2035.17,
+          "bottom": 577.12,
+          "width": 1212.78,
+          "height": 462.38
+        },
+        "containerSelector": "#beat-11 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1064,
+          "top": 210,
+          "right": 1824,
+          "bottom": 501,
+          "width": 760,
+          "height": 291
+        },
+        "overflow": {
+          "left": 241.61,
+          "right": 211.17,
+          "top": 95.26,
+          "bottom": 76.12
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 822.39,
+          "y": 114.74,
+          "width": 1212.78,
+          "height": 462.38
+        },
+        "firstSeen": 87.743,
+        "lastSeen": 87.743,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          87.743
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 87.743,
+        "selector": "#beat-11 > div:nth-of-type(1) > div:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1968.19,
+          "top": 124.31,
+          "right": 2371.51,
+          "bottom": 586.69,
+          "width": 403.32,
+          "height": 462.38
+        },
+        "containerSelector": "#beat-11 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1064,
+          "top": 210,
+          "right": 1824,
+          "bottom": 501,
+          "width": 760,
+          "height": 291
+        },
+        "overflow": {
+          "right": 547.51,
+          "top": 85.69,
+          "bottom": 85.69
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1968.19,
+          "y": 124.31,
+          "width": 403.32,
+          "height": 462.38
+        },
+        "firstSeen": 87.743,
+        "lastSeen": 87.743,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          87.743
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 103.697,
+        "selector": "#beat-12 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1013.3,
+          "top": 558.79,
+          "right": 2002.08,
+          "bottom": 897.98,
+          "width": 988.78,
+          "height": 339.19
+        },
+        "containerSelector": "#beat-12 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1204,
+          "top": 626,
+          "right": 1824,
+          "bottom": 840,
+          "width": 620,
+          "height": 214
+        },
+        "overflow": {
+          "left": 190.7,
+          "right": 178.08,
+          "top": 67.21,
+          "bottom": 57.98
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1013.3,
+          "y": 558.79,
+          "width": 988.78,
+          "height": 339.19
+        },
+        "firstSeen": 103.697,
+        "lastSeen": 103.697,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          103.697
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 103.697,
+        "selector": "#beat-12 > div:nth-of-type(1) > div:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 2275.89,
+          "top": 563.41,
+          "right": 2595.28,
+          "bottom": 902.59,
+          "width": 319.4,
+          "height": 339.19
+        },
+        "containerSelector": "#beat-12 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1204,
+          "top": 626,
+          "right": 1824,
+          "bottom": 840,
+          "width": 620,
+          "height": 214
+        },
+        "overflow": {
+          "right": 771.28,
+          "top": 62.59,
+          "bottom": 62.59
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 2275.89,
+          "y": 563.41,
+          "width": 319.4,
+          "height": 339.19
+        },
+        "firstSeen": 103.697,
+        "lastSeen": 103.697,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          103.697
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 103.697,
+        "selector": "#beat-12 > div:nth-of-type(1) > div:nth-of-type(3)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 2275.89,
+          "top": 563.41,
+          "right": 2595.28,
+          "bottom": 902.59,
+          "width": 319.4,
+          "height": 339.19
+        },
+        "containerSelector": "#beat-12 > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1204,
+          "top": 626,
+          "right": 1824,
+          "bottom": 840,
+          "width": 620,
+          "height": 214
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 2275.89,
+          "y": 563.41,
+          "width": 319.4,
+          "height": 339.19
+        },
+        "firstSeen": 103.697,
+        "lastSeen": 103.697,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          103.697
+        ]
+      }
+    ],
+    "duration": 143.58,
+    "samples": [
+      7.977,
+      23.93,
+      39.883,
+      55.837,
+      71.79,
+      87.743,
+      103.697,
+      119.65,
+      135.603
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 19,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      7.977,
+      39.883,
+      71.79,
+      103.697,
+      135.603
+    ],
+    "checked": 0,
+    "passed": 0
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 25 px (2.6% of the 960 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"انیمیشن\" at 23 px: set reading text to at least 25 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "انیمیشن",
+        "selector": "div.chain > div:nth-of-type(7) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 1260.28,
+          "y": 366.75,
+          "width": 78.46,
+          "height": 36.46
+        },
+        "time": 88.449,
+        "times": [
+          87.251,
+          87.73,
+          88.209,
+          88.449,
+          88.929
+        ],
+        "fontPx": 23.03,
+        "floorPx": 25,
+        "seconds": 9.828,
+        "elements": [
+          {
+            "selector": "div.chain > div:nth-of-type(7) > span:nth-of-type(2)",
+            "text": "انیمیشن",
+            "fontPx": 23.03,
+            "time": 88.449,
+            "seconds": 9.828
+          },
+          {
+            "selector": "div.chain > div:nth-of-type(9) > span:nth-of-type(2)",
+            "text": "رندر",
+            "fontPx": 23.6,
+            "time": 88.929,
+            "seconds": 9.348
+          },
+          {
+            "selector": "div.chain > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "پرامپت",
+            "fontPx": 23.73,
+            "time": 87.251,
+            "seconds": 11.026
+          },
+          {
+            "selector": "div.chain > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "SRT",
+            "fontPx": 24,
+            "time": 87.73,
+            "seconds": 10.547
+          },
+          {
+            "selector": "div.chip.hub > span:nth-of-type(2)",
+            "text": "ابزار",
+            "fontPx": 24,
+            "time": 88.209,
+            "seconds": 10.068
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 17.02 s (112.42–129.44 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 112.419,
+        "seconds": 17.019,
+        "floorSeconds": 3,
+        "until": 129.438
+      }
+    ],
+    "enabled": true,
+    "step": 0.23999999999999488,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

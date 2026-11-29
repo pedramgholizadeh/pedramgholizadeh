@@ -245,7 +245,44 @@
       linear-gradient(90deg, rgba(5, 6, 7, 0.66), transparent 58%);
   }
 
-  /* CSS fallback: the aggregate finish under a dark, moving water surface. */
+  /* CSS fallback: the stone photograph under a dark, moving water surface. */
+  .fallback-stone {
+    position: absolute;
+    inset: -9%;
+    pointer-events: none;
+    background: url('/images/stone-background.jpg') center / cover no-repeat;
+    filter: brightness(0.58) saturate(0.74);
+    transform: scale(1.08) translate3d(0, var(--fallback-stone-shift, 0%), 0);
+    will-change: transform, filter;
+  }
+
+  .fallback-stone::before {
+    content: 'Pebble Tec & Pebble Sheen';
+    position: absolute;
+    right: 10%;
+    top: 57%;
+    z-index: 1;
+    transform: rotate(-8deg);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(1rem, 2.6vw, 2.1rem);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+    color: rgba(232, 228, 216, 0.2);
+    filter: blur(1.4px);
+    pointer-events: none;
+  }
+
+  .fallback-stone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(58% 46% at 68% 32%, rgba(185, 162, 125, 0.12), transparent 74%),
+      radial-gradient(46% 52% at 34% 66%, rgba(52, 55, 58, 0.24), transparent 78%),
+      linear-gradient(155deg, rgba(8, 10, 12, 0.18), rgba(5, 6, 7, 0.52));
+  }
+
   .fallback-water {
     position: absolute;
     inset: -14%;
@@ -253,10 +290,10 @@
     transform: perspective(1100px) rotateX(54deg) scale(1.32) translateY(7%);
     transform-origin: center;
     background:
-      radial-gradient(58% 46% at 68% 32%, rgba(185, 162, 125, 0.13), transparent 74%),
-      radial-gradient(46% 52% at 34% 66%, rgba(52, 55, 58, 0.2), transparent 78%),
+      radial-gradient(58% 46% at 68% 32%, rgba(185, 162, 125, 0.1), transparent 74%),
+      radial-gradient(46% 52% at 34% 66%, rgba(52, 55, 58, 0.16), transparent 78%),
       repeating-radial-gradient(ellipse at 56% 48%, rgba(234, 231, 223, 0.035) 0 1px, transparent 1px 22px),
-      linear-gradient(155deg, #111517 0%, #080a0c 52%, #050607 100%);
+      linear-gradient(155deg, rgba(17, 21, 23, 0.16) 0%, rgba(8, 10, 12, 0.34) 52%, rgba(5, 6, 7, 0.5) 100%);
     filter: blur(1.5px);
     animation: water-drift 28s ease-in-out infinite alternate;
   }
@@ -386,6 +423,10 @@
 }
 
 @media (max-width: 767px) {
+  .fallback-stone {
+    inset: -14%;
+  }
+
   .fallback-water {
     inset: -22%;
     font-size: 0.95rem;
@@ -418,5 +459,13 @@
         rgba(5, 6, 7, 0.12) 100%
       ),
       linear-gradient(180deg, rgba(5, 6, 7, 0.42), rgba(5, 6, 7, 0.06) 34%, rgba(5, 6, 7, 0.64));
+  }
+}
+
+/* Short laptop viewports put the absolute scroll cue on top of the hero
+   actions; drop the decorative cue rather than let the two collide. */
+@media (max-height: 820px) {
+  .hero-scroll-cue {
+    display: none;
   }
 }

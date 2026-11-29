@@ -1,0 +1,38 @@
+# CREDITS — reel-clean
+
+## Footage
+- Base video: `videos/reel-ai-edit/assets/video/master.mp4` — Pedram Gholizadeh's own
+  9:16 talking-head take (2:23 → 1:59.8 at uniform 1.2×), produced in the reel-ai-edit project.
+  Frame-level brightness audit (signalstats YAVG around t≈55) confirmed every frame is
+  intact; an earlier "black frame at n=1651" note was a QA-tile misreading, corrected here.
+
+## Fonts
+- Vazirmatn (variable, weights 100–900) — SIL OFL 1.1
+  https://github.com/rastikerdar/vazirmatn — files copied from the site repo
+  (assets/fonts/web) and embedded as base64 in src/index.html.
+
+## SFX (all Mixkit, free licence for social/web use — no attribution required, no redistribution in templates)
+- whoosh-fast.mp3, bass-hit-short.mp3, pop.mp3, ui-click-tone.mp3, data-scan.mp3,
+  glass-hit-cine.mp3, sparkle-touch.mp3, ui-message-pop.mp3, hit-fast-exciting.mp3,
+  chime-crystal.mp3, air-woosh-quick.mp3, transition-snap.mp3
+  https://mixkit.co/free-sound-effects/ — copied from videos/reel-ai-edit/assets/audio.
+
+## Music
+- None (voice + room tone of the original take only — deliberate, see brief.md).
+
+## On-screen facts
+- ۱۰۸۰ × ۱۹۲۰ / FPS ۳۰ / ۲۰ ثانیه × ۳۰ = ۶۰۰ فریم — spoken by the speaker + metadata of the video itself.
+- FFmpeg / HyperMotion / SRT / GLM 5.3 Flash — named by the speaker.
+- pedramgholizadeh.ir — the user's own site (CTA from brief).
+
+## v4 background stack (style #1 panel)
+- The graphics panel reproduces the site's own hero background: `#1d1d1d` + accent glow
+  blobs (site style.css `body:before/after`) + the three.js dot-wave demo
+  (`assets/js/cdemo.js` + `three.min.js` from the site repo, inlined and patched for
+  deterministic seek-driven rendering at 1080x640, pixelRatio 2 = the retina look).
+- Cards are liquid glass per the user's request (site navbar already uses backdrop blur).
+
+## Duration policy (v4)
+- The original take (143.67 s, Downloads 85526271-*.MP4) runs at source speed — the
+  1.2x master from reel-ai-edit is no longer the base clock. Voice for the mix comes
+  from the original take.

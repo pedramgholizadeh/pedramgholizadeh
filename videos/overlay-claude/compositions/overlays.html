@@ -1,0 +1,1545 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--font-fa);
+    }
+
+    .ov {
+      position: absolute;
+      opacity: 1;
+    }
+
+    /* ---------- liquid glass ---------- */
+    .glass {
+      position: relative;
+      border-radius: 5px;
+      background:
+        linear-gradient(135deg, rgba(19, 22, 22, 0.62) 0%, rgba(14, 16, 16, 0.48) 46%, rgba(21, 25, 24, 0.58) 100%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.06) 38%, rgba(255, 255, 255, 0.12) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 -24px 44px rgba(0, 0, 0, 0.12),
+        0 24px 60px rgba(0, 0, 0, 0.42),
+        0 4px 12px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .caustic {
+      position: absolute;
+      inset: -30%;
+      pointer-events: none;
+      background:
+        radial-gradient(42% 58% at 28% 24%, rgba(85, 230, 165, 0.30), rgba(85, 230, 165, 0) 70%),
+        radial-gradient(46% 62% at 76% 80%, rgba(240, 143, 116, 0.20), rgba(240, 143, 116, 0) 72%),
+        radial-gradient(60% 80% at 55% 45%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 70%);
+      filter: blur(16px);
+    }
+
+    .noise {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+    }
+
+    .sheen {
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      width: 38%;
+      pointer-events: none;
+      background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.38) 48%, rgba(255, 255, 255, 0) 100%);
+      transform: skewX(-14deg);
+      filter: blur(2px);
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---------- icon ---------- */
+    .mi {
+      width: 1em;
+      height: 1em;
+      display: block;
+      fill: currentColor;
+      flex: none;
+    }
+
+    .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+    }
+
+    /* ---------- type ---------- */
+    .wk {
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--color-ink-muted);
+      text-transform: uppercase;
+    }
+
+    .label {
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--color-ink-muted);
+    }
+
+    .title {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--color-ink);
+    }
+
+    .num {
+      font-weight: 800;
+      color: var(--color-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .accent {
+      color: var(--color-accent);
+    }
+
+    .lime {
+      color: var(--color-micro);
+    }
+
+    .mono {
+      direction: ltr;
+      text-align: left;
+      font-feature-settings: "tnum" 1;
+      letter-spacing: 0.03em;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 3px;
+      height: 1.15em;
+      background: var(--color-accent);
+      vertical-align: -0.16em;
+      margin-left: 4px;
+      border-radius: 1px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 5px;
+      background: rgba(85, 230, 165, 0.14);
+      border: 1px solid rgba(85, 230, 165, 0.28);
+      color: var(--color-accent);
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      box-shadow: 0 0 12px rgba(85, 230, 165, 0.8);
+    }
+
+    .hair {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.20);
+    }
+
+    /* ================= B1 title chip ================= */
+    .b1 {
+      right: 96px;
+      top: 72px;
+    }
+
+    .b1 .glass {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      height: 116px;
+      padding: 0 30px;
+    }
+
+    .b1 .ico {
+      font-size: 54px;
+    }
+
+    .b1 .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .b1 .name {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--color-ink);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .b1 .name-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .b1 .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 26px;
+      color: var(--color-ink-muted);
+      direction: ltr;
+      letter-spacing: 0.14em;
+    }
+
+    /* ================= B2 background panel ================= */
+    .b2 {
+      left: 96px;
+      top: 232px;
+    }
+
+    .b2 .glass {
+      width: 452px;
+      padding: 34px 34px 30px;
+    }
+
+    .b2 .head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .b2 .ico {
+      font-size: 40px;
+    }
+
+    .b2 .title {
+      font-size: 48px;
+    }
+
+    .b2 .pips {
+      display: flex;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .b2 .pip {
+      height: 4px;
+      border-radius: 5px;
+      background: var(--color-accent);
+      transform-origin: right center;
+    }
+
+    .b2 .pip:nth-child(1) { width: 96px; opacity: 0.95; }
+    .b2 .pip:nth-child(2) { width: 64px; opacity: 0.55; }
+    .b2 .pip:nth-child(3) { width: 34px; opacity: 0.28; }
+
+    /* ================= B3 model badge ================= */
+    .b3 {
+      left: 96px;
+      top: 72px;
+    }
+
+    .b3 .glass {
+      width: 470px;
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .b3 .ring {
+      position: absolute;
+      left: 72px;
+      top: 50%;
+      width: 92px;
+      height: 92px;
+      margin: -46px 0 0 -46px;
+      border: 1px solid rgba(85, 230, 165, 0.55);
+      border-radius: 50%;
+    }
+
+    .b3 .ico {
+      font-size: 56px;
+      width: 84px;
+      height: 84px;
+      border-radius: 5px;
+      background: rgba(85, 230, 165, 0.12);
+      border: 1px solid rgba(85, 230, 165, 0.26);
+    }
+
+    .b3 .name {
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--color-ink);
+    }
+
+    .b3 .sub {
+      font-size: 30px;
+      color: var(--color-ink-muted);
+      margin-top: 6px;
+    }
+
+    .b3 .meter {
+      display: flex;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .b3 .bar {
+      height: 5px;
+      border-radius: 5px;
+      background: var(--color-accent);
+      transform-origin: right center;
+    }
+
+    .b3 .bar:nth-child(1) { width: 88px; opacity: 0.95; }
+    .b3 .bar:nth-child(2) { width: 58px; opacity: 0.6; }
+    .b3 .bar:nth-child(3) { width: 32px; opacity: 0.3; }
+
+    /* ================= B4 terminal ================= */
+    .b4 {
+      left: 96px;
+      bottom: 84px;
+    }
+
+    .b4 .glass {
+      width: 760px;
+      padding: 0;
+    }
+
+    .b4 .bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .b4 .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .b4 .dots i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.30);
+      display: block;
+    }
+
+    .b4 .dots i:first-child { background: rgba(240, 143, 116, 0.85); }
+    .b4 .dots i:nth-child(2) { background: rgba(232, 254, 81, 0.7); }
+    .b4 .dots i:nth-child(3) { background: rgba(85, 230, 165, 0.8); }
+
+    .b4 .bar .t {
+      font-size: 27px;
+      color: var(--color-ink-muted);
+      direction: ltr;
+      letter-spacing: 0.08em;
+    }
+
+    .b4 .body {
+      padding: 24px 26px 26px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .b4 .line {
+      font-size: 34px;
+      line-height: 1.75;
+      color: var(--color-ink);
+      white-space: pre;
+    }
+
+    .b4 .line.out {
+      color: var(--color-accent);
+    }
+
+    .b4 .prompt {
+      color: var(--color-micro);
+      margin-right: 10px;
+    }
+
+    .ch {
+      display: inline-block;
+      white-space: pre;
+    }
+
+    /* ================= B5 capability chips ================= */
+    .b5 {
+      right: 96px;
+      top: 232px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-end;
+    }
+
+    .b5 .cap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 348px;
+      height: 76px;
+      padding: 0 20px;
+      border-radius: 5px;
+    }
+
+    .b5 .cap .ico {
+      font-size: 36px;
+    }
+
+    .b5 .cap .t {
+      font-size: 31px;
+      font-weight: 600;
+      color: var(--color-ink);
+      flex: 1;
+      text-align: right;
+    }
+
+    .b5 .cap .ok {
+      font-size: 26px;
+      color: var(--color-accent);
+      opacity: 0;
+    }
+
+    /* ================= B6 AI to FFmpeg ================= */
+    .b6 {
+      left: 96px;
+      bottom: 96px;
+    }
+
+    .b6 .glass {
+      width: 840px;
+      padding: 30px 34px 26px;
+    }
+
+    .b6 .flow {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      direction: rtl;
+    }
+
+    .b6 .node {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      height: 76px;
+      padding: 0 22px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+
+    .b6 .node .ico {
+      font-size: 36px;
+    }
+
+    .b6 .node.ff {
+      border-color: rgba(85, 230, 165, 0.35);
+      background: rgba(85, 230, 165, 0.10);
+    }
+
+    .b6 .link {
+      position: relative;
+      flex: 1;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.24);
+      transform-origin: right center;
+    }
+
+    .b6 .link::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: -4px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      box-shadow: 0 0 14px rgba(85, 230, 165, 0.9);
+    }
+
+    .b6 .link .spark {
+      position: absolute;
+      top: -3px;
+      right: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-micro);
+      box-shadow: 0 0 16px rgba(232, 254, 81, 0.9);
+    }
+
+    .b6 .note {
+      margin-top: 18px;
+      font-size: 30px;
+      color: var(--color-ink-muted);
+      text-align: right;
+    }
+
+    /* ================= B7 detection ================= */
+    .b7, .b8 {
+      right: 96px;
+      top: 232px;
+    }
+
+    .b7 .glass {
+      width: 456px;
+      padding: 28px 30px 30px;
+    }
+
+    .b7 .head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .b7 .head .ico { font-size: 36px; }
+    .b7 .head .t {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+
+    .b7 .row {
+      margin-top: 20px;
+    }
+
+    .b7 .row:first-of-type { margin-top: 0; }
+
+    .b7 .rowHead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .b7 .rowHead .v {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--color-ink);
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .b7 .track {
+      height: 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .b7 .fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-micro));
+      transform-origin: right center;
+    }
+
+    .b7 .scan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 90px;
+      top: 0;
+      background: linear-gradient(180deg, rgba(85, 230, 165, 0) 0%, rgba(85, 230, 165, 0.10) 50%, rgba(85, 230, 165, 0) 100%);
+    }
+
+    /* ================= B8 frames ================= */
+    .b8 .glass {
+      width: auto;
+      padding: 26px 28px 24px;
+    }
+
+    .b8 .head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .b8 .head .ico { font-size: 36px; }
+    .b8 .head .t {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--color-ink-muted);
+    }
+
+    .b8 .bigrow {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .b8 .big {
+      font-size: 82px;
+      line-height: 1.1;
+      letter-spacing: -0.13em;
+      font-variant-numeric: normal;
+      padding-left: 0.1em;
+    }
+
+    .b8 .unit {
+      font-size: 34px;
+      font-weight: 500;
+      color: var(--color-ink-muted);
+    }
+
+    .b8 .formula {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 30px;
+      color: var(--color-ink-muted);
+      direction: ltr;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= B9 waveform ================= */
+    .b9 {
+      left: 96px;
+      right: 96px;
+      bottom: 72px;
+    }
+
+    .b9 .glass {
+      padding: 24px 28px 26px;
+    }
+
+    .b9 .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .b9 .head .l {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .b9 .head .ico { font-size: 34px; }
+
+    .b9 .head .t {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+
+    .b9 .wave {
+      position: relative;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .b9 .bar {
+      flex: 1;
+      height: 100%;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.55);
+      transform-origin: center center;
+    }
+
+    .b9 .bar.hot {
+      background: var(--color-accent);
+    }
+
+    .b9 .zone {
+      position: absolute;
+      z-index: 3;
+      top: -8px;
+      bottom: -8px;
+      border-radius: 5px;
+      border: 1px dashed rgba(85, 230, 165, 0.55);
+      background: rgba(85, 230, 165, 0.06);
+    }
+
+    .b9 .zone .tag {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 26px;
+      color: var(--color-accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .b9 .play {
+      position: absolute;
+      z-index: 4;
+      top: -10px;
+      bottom: -10px;
+      width: 2px;
+      background: var(--color-micro);
+      box-shadow: 0 0 14px rgba(232, 254, 81, 0.7);
+      left: 0;
+    }
+
+    /* ================= B10 transcription ================= */
+    .b10 {
+      left: 96px;
+      top: 296px;
+    }
+
+    .b10 .glass {
+      width: 580px;
+      padding: 28px 30px 30px;
+    }
+
+    .b10 .head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .b10 .head .ico { font-size: 36px; }
+    .b10 .head .t {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+
+    .b10 .tc {
+      font-size: 32px;
+      color: var(--color-accent);
+      direction: ltr;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 14px;
+    }
+
+    .b10 .line {
+      position: relative;
+      display: inline-block;
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--color-ink);
+      padding: 2px 0;
+    }
+
+    .b10 .hl {
+      position: absolute;
+      right: -8px;
+      left: -8px;
+      bottom: 4px;
+      height: 14px;
+      border-radius: 5px;
+      background: rgba(85, 230, 165, 0.22);
+      transform-origin: right center;
+    }
+
+    /* ================= B11 toolchain ================= */
+    .b11 {
+      right: 96px;
+      top: 210px;
+    }
+
+    .b11 .glass {
+      width: 760px;
+      padding: 28px 30px 26px;
+    }
+
+    .b11 .head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .b11 .head .ico { font-size: 34px; }
+    .b11 .head .t {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+
+    .b11 .chain {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: rtl;
+    }
+
+    .b11 .chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 120px;
+      height: 96px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--color-ink);
+    }
+
+    .b11 .chip .ico { font-size: 32px; }
+    .b11 .chip .t {
+      font-size: 27px;
+      font-weight: 500;
+      color: var(--color-ink-muted);
+    }
+
+    .b11 .chip.hub {
+      border-color: rgba(85, 230, 165, 0.38);
+      background: rgba(85, 230, 165, 0.10);
+    }
+
+    .b11 .seg {
+      flex: 1;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.22);
+      transform-origin: right center;
+    }
+
+    .b11 .note {
+      margin-top: 20px;
+      font-size: 30px;
+      color: var(--color-ink-muted);
+      text-align: right;
+    }
+
+    /* ================= B12 render ================= */
+    .b12 {
+      right: 96px;
+      bottom: 120px;
+    }
+
+    .b12 .glass {
+      width: 620px;
+      padding: 28px 30px 30px;
+    }
+
+    .b12 .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .b12 .head .l {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .b12 .head .ico { font-size: 42px; }
+    .b12 .head .t {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--color-ink);
+      direction: ltr;
+      letter-spacing: 0.02em;
+    }
+
+    .b12 .pct {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--color-accent);
+      direction: ltr;
+    }
+
+    .b12 .track {
+      height: 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .b12 .fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-micro));
+      transform-origin: right center;
+    }
+
+    .b12 .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+    }
+
+    .b12 .foot .t {
+      font-size: 30px;
+      color: var(--color-ink-muted);
+    }
+
+    /* ================= B13 model ================= */
+    .b13 {
+      right: 96px;
+      top: 140px;
+    }
+
+    .b13 .glass {
+      width: 520px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .b13 .ico {
+      font-size: 50px;
+      width: 74px;
+      height: 74px;
+      border-radius: 5px;
+      background: rgba(232, 254, 81, 0.10);
+      border: 1px solid rgba(232, 254, 81, 0.26);
+      color: var(--color-micro);
+    }
+
+    .b13 .name {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--color-ink);
+      direction: ltr;
+      text-align: left;
+      letter-spacing: 0.01em;
+    }
+
+    .b13 .sub {
+      margin-top: 6px;
+      font-size: 29px;
+      color: var(--color-ink-muted);
+      text-align: right;
+    }
+
+    /* ================= B14 signature ================= */
+    .b14 {
+      left: 96px;
+      bottom: 110px;
+    }
+
+    .b14 .glass {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 104px;
+      padding: 0 30px;
+    }
+
+    .b14 .ico {
+      font-size: 40px;
+    }
+
+    .b14 .name {
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--color-ink);
+    }
+
+    .b14 .rule {
+      width: 54px;
+      height: 2px;
+      background: var(--color-accent);
+      opacity: 0.7;
+      transform-origin: right center;
+    }
+
+    .b14 .sub {
+      font-size: 30px;
+      color: var(--color-ink-muted);
+      white-space: nowrap;
+    }
+
+    /* ================= B15 why Claude ================= */
+    .b15 {
+      left: 96px;
+      top: 296px;
+    }
+
+    .b15 .glass {
+      width: 448px;
+      padding: 30px 32px 28px;
+    }
+
+    .b15 .head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .b15 .ico { font-size: 40px; }
+
+    .b15 .title {
+      font-size: 46px;
+      line-height: 1.32;
+    }
+
+    .b15 .nodes {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .b15 .node {
+      flex: 1;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+  </style>
+
+  <div id="root" data-composition-id="overlays" data-width="1920" data-height="960" data-layout-allow-overflow>
+
+  <!-- B1 -->
+  <div id="beat-1" class="clip ov b1" data-start="0" data-duration="7.6" data-track-index="1" data-hold>
+    <div class="glass">
+      <div class="caustic"></div>
+      <div class="noise"></div>
+      <div class="sheen"></div>
+      <div class="content" style="display:flex;align-items:center;gap:22px">
+        <span class="ico" data-icon="movie_edit"></span>
+        <div class="stack">
+          <div class="name-wrap">
+            <span class="name" data-type-fa>تدوین ویدیو با کلود</span>
+            <span class="caret"></span>
+          </div>
+          <div class="meta"><span class="dot"></span>AI&nbsp;VIDEO&nbsp;OVERLAY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2 -->
+  <div id="beat-2" class="clip ov b2" data-start="8.4" data-duration="7.4" data-track-index="2" data-hold>
+    <div class="glass">
+      <div class="caustic"></div>
+      <div class="noise"></div>
+      <div class="sheen"></div>
+      <div class="content">
+        <div class="head">
+          <span class="ico" data-icon="neurology"></span>
+          <span class="wk">پس‌زمینه</span>
+        </div>
+        <div class="title" data-words>چه اتفاقی می‌افته؟</div>
+        <div class="pips">
+          <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B3 -->
+  <div id="beat-3" class="clip ov b3" data-start="16.4" data-duration="7.2" data-track-index="3" data-hold>
+    <div class="glass">
+      <div class="caustic"></div>
+      <div class="noise"></div>
+      <div class="sheen"></div>
+      <span class="ring"></span>
+      <span class="ring"></span>
+      <div class="content" style="display:flex;align-items:center;gap:24px">
+        <span class="ico" data-icon="psychology"></span>
+        <div>
+          <div class="name" data-type-fa>اوپوس ۵</div>
+          <div class="sub" data-type-fa>درک ویدیو</div>
+          <div class="meter">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B4 -->
+  <div id="beat-4" class="clip ov b4" data-start="24.8" data-duration="7.4" data-track-index="4" data-hold>
+    <div class="glass">
+      <div class="caustic"></div>
+      <div class="noise"></div>
+      <div class="content">
+        <div class="bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="t">ffmpeg</span>
+        </div>
+        <div class="body">
+          <div class="line"><span class="prompt">$</span><span class="typed" data-text="ffmpeg -i input.mp4"></span><span class="caret"></span></div>
+          <div class="line out"><span class="prompt">→</span><span class="typed" data-text="media engine ready"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B5 -->
+  <div id="beat-5" class="clip ov b5" data-start="33" data-duration="9.2" data-track-index="5" data-hold>
+    <div class="cap glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <span class="ico" data-icon="content_cut"></span>
+      <span class="t">چسباندن ویدیو</span>
+      <span class="ok" data-icon="verified"></span>
+    </div>
+    <div class="cap glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <span class="ico" data-icon="graphic_eq"></span>
+      <span class="t">استخراج صوت</span>
+      <span class="ok" data-icon="verified"></span>
+    </div>
+    <div class="cap glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <span class="ico" data-icon="subtitles"></span>
+      <span class="t">زیرنویس</span>
+      <span class="ok" data-icon="verified"></span>
+    </div>
+    <div class="cap glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <span class="ico" data-icon="tune"></span>
+      <span class="t">تبدیل فرمت</span>
+      <span class="ok" data-icon="verified"></span>
+    </div>
+  </div>
+
+  <!-- B6 -->
+  <div id="beat-6" class="clip ov b6" data-start="43.6" data-duration="8.6" data-track-index="6" data-hold>
+    <div class="glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <div class="content">
+        <div class="flow">
+          <div class="node"><span class="ico" data-icon="smart_toy"></span>AI</div>
+          <div class="link"><span class="spark"></span></div>
+          <div class="node ff"><span class="ico" data-icon="terminal"></span>FFmpeg</div>
+        </div>
+        <div class="note" data-type-fa>دستور می‌ده چطور تدوین بشه</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B7 -->
+  <div id="beat-7" class="clip ov b7" data-start="53.2" data-duration="9" data-track-index="7" data-hold>
+    <div class="glass">
+      <div class="caustic"></div><div class="noise"></div>
+      <span class="scan"></span>
+      <div class="content">
+        <div class="head"><span class="ico" data-icon="monitor"></span><span class="t">شناسایی ویدیو</span></div>
+        <div class="row">
+          <div class="rowHead"><span class="label">رزولوشن</span><span class="v">1080p</span></div>
+          <div class="track"><div class="fill"></div></div>
+        </div>
+        <div class="row">
+          <div class="rowHead"><span class="label">فریم ریت</span><span class="v"><span id="ov-fps">۰</span> FPS</span></div>
+          <div class="track"><div class="fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B8 -->
+  <div id="beat-8" class="clip ov b8" data-start="62.6" data-duration="4.6" data-track-index="8" data-hold>
+    <div class="glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <div class="content">
+        <div class="head"><span class="ico" data-icon="videocam"></span><span class="t">ویدیوی ۲۰ ثانیه‌ای</span></div>
+        <div class="bigrow"><span class="num big" id="ov-frames">۰</span><span class="unit">فریم</span></div>
+        <div class="formula">20s × 30fps</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B9 -->
+  <div id="beat-9" class="clip ov b9" data-start="67.8" data-duration="11" data-track-index="9" data-hold>
+    <div class="glass">
+      <div class="caustic"></div><div class="noise"></div>
+      <div class="content">
+        <div class="head">
+          <div class="l"><span class="ico" data-icon="graphic_eq"></span><span class="t">موج صوتی</span></div>
+          <span class="pill"><span class="dot"></span>شناسایی سکوت</span>
+        </div>
+        <div class="wave">
+          <span class="play"></span>
+          <span class="zone" style="left:30%;width:11%"><span class="tag">سکوت</span></span>
+          <span class="zone" style="left:64%;width:8%"><span class="tag">سکوت</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B10 -->
+  <div id="beat-10" class="clip ov b10" data-start="79.4" data-duration="6.4" data-track-index="10" data-hold>
+    <div class="glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <div class="content">
+        <div class="head"><span class="ico" data-icon="subtitles"></span><span class="t">تبدیل به متن</span></div>
+        <div class="tc"><span class="typed" data-text="00:01:24,500 --> 00:01:26,000"></span></div>
+        <div><span class="line" data-type-fa>صدای شما، متن دقیق</span><span class="hl"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B11 -->
+  <div id="beat-11" class="clip ov b11" data-start="86.6" data-duration="12" data-track-index="11" data-hold>
+    <div class="glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <div class="content">
+        <div class="head"><span class="ico" data-icon="account_tree"></span><span class="t">انتخاب ابزار</span></div>
+        <div class="chain">
+          <div class="chip"><span class="ico" data-icon="tune"></span><span class="t">پرامپت</span></div>
+          <div class="seg"></div>
+          <div class="chip"><span class="ico" data-icon="subtitles"></span><span class="t">SRT</span></div>
+          <div class="seg"></div>
+          <div class="chip hub"><span class="ico" data-icon="account_tree"></span><span class="t">ابزار</span></div>
+          <div class="seg"></div>
+          <div class="chip"><span class="ico" data-icon="animation"></span><span class="t">انیمیشن</span></div>
+          <div class="seg"></div>
+          <div class="chip"><span class="ico" data-icon="movie_edit"></span><span class="t">رندر</span></div>
+        </div>
+        <div class="note" data-type-fa>با توجه به تایم‌لاین، کد نوشته می‌شه</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B12 -->
+  <div id="beat-12" class="clip ov b12" data-start="99.4" data-duration="12.8" data-track-index="12" data-hold>
+    <div class="glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <div class="content">
+        <div class="head">
+          <div class="l"><span class="ico" data-icon="animation"></span><span class="t">HyperMotion</span></div>
+          <span class="pct"><span id="ov-pct">۰</span>٪</span>
+        </div>
+        <div class="track"><div class="fill"></div></div>
+        <div class="foot">
+          <span class="t">رندر فریم‌به‌فریم</span>
+          <span class="pill"><span class="dot"></span>FFmpeg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B13 -->
+  <div id="beat-13" class="clip ov b13" data-start="129.6" data-duration="5.5" data-track-index="13" data-hold>
+    <div class="glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <div class="content" style="display:flex;align-items:center;gap:20px">
+        <span class="ico" data-icon="bolt"></span>
+        <div>
+          <div class="name"><span class="typed" data-text="GLM 5.3 Flash"></span></div>
+          <div class="sub" data-type-fa>این ویدیو با همین مدل ساخته شده</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B15 -->
+  <div id="beat-15" class="clip ov b15" data-start="112.9" data-duration="10.1" data-track-index="15" data-hold>
+    <div class="glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <div class="content">
+        <div class="head"><span class="ico" data-icon="neurology"></span><span class="wk">چرا کلود؟</span></div>
+        <div class="title" data-words>درک ساختار ویدیو</div>
+        <div class="nodes">
+          <span class="node">نیت</span>
+          <span class="node">ریتم</span>
+          <span class="node">ساختار</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B14 -->
+  <div id="beat-14" class="clip ov b14" data-start="135.8" data-duration="7.6" data-track-index="14" data-hold>
+    <div class="glass">
+      <div class="caustic"></div><div class="noise"></div><div class="sheen"></div>
+      <div class="content" style="display:flex;align-items:center;gap:20px">
+        <span class="ico" data-icon="verified"></span>
+        <span class="name" data-type-fa>پدرام</span>
+        <span class="rule"></span>
+        <span class="sub" data-type-fa>تدوین و انیمیشن با AI</span>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------- icons ---------- */
+      document.querySelectorAll("[data-icon]").forEach(function (node) {
+        node.innerHTML = window.icon(node.getAttribute("data-icon"));
+      });
+
+      /* ---------- typed latin ---------- */
+      function buildTyped() {
+        document.querySelectorAll("[data-text]").forEach(function (node) {
+          var text = node.getAttribute("data-text");
+          node.textContent = "";
+          Array.prototype.forEach.call(text, function (ch) {
+            var span = document.createElement("span");
+            span.className = "ch";
+            span.textContent = ch === " " ? "\u00A0" : ch;
+            node.appendChild(span);
+          });
+        });
+      }
+      buildTyped();
+
+      /* ---------- waveform bars ---------- */
+      var wave = document.querySelector(".b9 .wave");
+      var rnd = HM.seeded(20260311);
+      for (var i = 0; i < 58; i++) {
+        var bar = document.createElement("span");
+        bar.className = "bar";
+        var zone = i > 16 && i < 23 || i > 36 && i < 41;
+        var h = zone ? 0.10 + rnd() * 0.05 : 0.22 + rnd() * 0.72;
+        bar.style.height = (h * 100).toFixed(1) + "%";
+        if (h > 0.62 && !zone) bar.classList.add("hot");
+        if (zone) bar.style.opacity = "0.28";
+        wave.appendChild(bar);
+      }
+
+      var tl = gsap.timeline({ paused: true });
+      var E = HM.ease;
+      var $$ = function (s, root) { return (root || document).querySelectorAll(s); };
+      var $ = function (s, root) { return (root || document).querySelector(s); };
+
+      function glassIn(root, at, opts) {
+        opts = opts || {};
+        tl.fromTo(
+          root,
+          { opacity: 0, y: opts.y == null ? 22 : opts.y, filter: "blur(10px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: opts.d === undefined ? 0.5 : opts.d, ease: E.enter },
+          at,
+        );
+      }
+
+      function glassOut(root, at, opts) {
+        opts = opts || {};
+        tl.fromTo(
+          root,
+          { opacity: 1, y: 0, filter: "blur(0px)" },
+          { opacity: 0, y: opts.y == null ? -16 : opts.y, filter: "blur(8px)", duration: opts.d === undefined ? 0.4 : opts.d, ease: E.exit },
+          at,
+        );
+      }
+
+      /* Caustic drift — the glass never sits still. */
+      function drift(root, at, dur) {
+        var c = $(root + " .caustic");
+        var s = $(root + " .sheen");
+        if (c) tl.fromTo(c, { x: -16, y: -10 }, { x: 20, y: 10, duration: dur, ease: "sine.inOut" }, at);
+        if (s) tl.fromTo(s, { x: -340 }, { x: 760, duration: 1.1, ease: "power2.inOut" }, at + 0.35);
+      }
+
+      function wipeFa(sel, at, dur) {
+        tl.fromTo(sel, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: dur || 0.8, ease: "power2.inOut" }, at);
+      }
+
+      function wordsIn(sel, at) {
+        var words = HM.splitWords($(sel));
+        tl.fromTo(
+          words,
+          { opacity: 0, x: 16, filter: "blur(6px)" },
+          { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: E.enter, stagger: 0.08 },
+          at,
+        );
+      }
+
+      function blinkCarets(sel, at, count, step) {
+        $$(sel).forEach(function (c) {
+          var k = [];
+          for (var n = 0; n < count; n++) {
+            k.push({ opacity: 1, duration: step });
+            k.push({ opacity: 0, duration: step });
+          }
+          tl.fromTo(c, { opacity: 1 }, { keyframes: k, duration: count * step * 2, ease: "none" }, at);
+        });
+      }
+
+      /* ================= B1 ================= */
+      glassIn(".b1 .glass", 0.1);
+      drift(".b1", 0.1, 7);
+      tl.fromTo(".b1 .ico", { scale: 0.4, rotate: -90, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.6, ease: "back.out(2)" }, 0.3);
+      tl.fromTo(".b1 .meta", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: E.soft }, 0.55);
+      wipeFa(".b1 .name", 0.62, 0.95);
+      blinkCarets(".b1 .caret", 1.6, 4, 0.34);
+      glassOut(".b1 .glass", 7.05, { y: -18 });
+
+      /* ================= B2 ================= */
+      glassIn(".b2 .glass", 8.5, { d: 0.55 });
+      drift(".b2", 8.5, 7);
+      tl.fromTo(".b2 .ico", { scale: 0.5, opacity: 0, rotate: 10 }, { scale: 1, opacity: 1, rotate: 0, duration: 0.7, ease: "back.out(1.8)" }, 8.65);
+      tl.fromTo(".b2 .wk", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.4, ease: E.enter }, 8.78);
+      wordsIn(".b2 .title", 9.0);
+      tl.fromTo(".b2 .pip", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: E.enter, stagger: 0.12 }, 9.7);
+      glassOut(".b2 .glass", 15.35);
+
+      /* ================= B3 ================= */
+      glassIn(".b3 .glass", 16.5, { y: 14 });
+      drift(".b3", 16.5, 7);
+      tl.fromTo(".b3 .ring", { scale: 0.55, opacity: 0 }, { scale: 2.0, opacity: 0, duration: 1.1, ease: "power2.out", stagger: 0.16 }, 16.62);
+      tl.fromTo(".b3 .ico", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.9)" }, 16.6);
+      wipeFa(".b3 .name", 16.85, 0.7);
+      wipeFa(".b3 .sub", 17.55, 0.6);
+      tl.fromTo(".b3 .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: E.enter, stagger: 0.1 }, 17.9);
+      glassOut(".b3 .glass", 22.9);
+
+      /* ================= B4 ================= */
+      glassIn(".b4 .glass", 24.9);
+      drift(".b4", 24.9, 7);
+      tl.fromTo(".b4 .bar", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.35, ease: E.enter }, 25.0);
+      tl.fromTo(".b4 .body", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 25.1);
+      tl.fromTo(".b4 .typed", { opacity: 0 }, { opacity: 1, duration: 0.001, ease: "none", stagger: 0.055 }, 25.3);
+      blinkCarets(".b4 .caret", 25.3, 6, 0.3);
+      tl.fromTo(".b4 .line.out", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: E.enter }, 26.55);
+      glassOut(".b4 .glass", 32.05);
+
+      /* ================= B5 ================= */
+      var caps = $$(".b5 .cap");
+      caps.forEach(function (c, i) {
+        var at = 33.3 + i * 0.72;
+        tl.fromTo(c, { opacity: 0, x: 46, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.5, ease: E.enter }, at);
+        tl.fromTo($(".ico", c), { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, at + 0.1);
+        tl.fromTo($(".ok", c), { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, at + 0.55);
+        tl.fromTo($(".caustic", c), { x: -18 }, { x: 18, duration: 8, ease: "sine.inOut" }, at);
+      });
+      glassOut(".b5 .cap", 41.85, { d: 0.34 });
+
+      /* ================= B6 ================= */
+      glassIn(".b6 .glass", 43.7, { y: 18 });
+      drift(".b6", 43.7, 8);
+      tl.fromTo(".b6 .node:first-child", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.5, ease: E.enter }, 43.85);
+      tl.fromTo(".b6 .link", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.7, ease: "power2.inOut" }, 44.25);
+      tl.fromTo(".b6 .node.ff", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 45.15);
+      tl.fromTo(".b6 .spark", { x: 0, opacity: 0 }, { x: -430, opacity: 1, duration: 0.7, ease: "power1.inOut" }, 45.0);
+      tl.to(".b6 .spark", { opacity: 0, duration: 0.2 }, 45.75);
+      wipeFa(".b6 .note", 45.6, 0.9);
+      glassOut(".b6 .glass", 51.9);
+
+      /* ================= B7 ================= */
+      glassIn(".b7 .glass", 53.3, { y: 20 });
+      tl.fromTo(".b7 .head", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.45, ease: E.enter }, 53.42);
+      tl.fromTo(".b7 .row", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: E.enter, stagger: 0.32 }, 53.65);
+      tl.fromTo(".b7 .fill", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.out", stagger: 0.32 }, 53.95);
+      tl.fromTo(".b7 .scan", { y: -90 }, { y: 360, duration: 3.2, ease: "sine.inOut" }, 54.2);
+      HM.countUp(tl, "#ov-fps", { at: 54.4, to: 30, duration: 1.1 });
+      glassOut(".b7 .glass", 61.85);
+
+      /* ================= B8 ================= */
+      glassIn(".b8 .glass", 62.7, { y: 16 });
+      drift(".b8", 62.7, 4.4);
+      tl.fromTo(".b8 .head", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.4, ease: E.enter }, 62.78);
+      HM.countUp(tl, "#ov-frames", { at: 62.95, to: 600, duration: 1.5, ease: "power2.out" });
+      tl.fromTo(".b8 .formula", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: E.soft }, 63.3);
+      glassOut(".b8 .glass", 66.78);
+
+      /* ================= B9 ================= */
+      glassIn(".b9 .glass", 67.9, { y: 26 });
+      tl.fromTo(".b9 .head", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: E.enter }, 68.0);
+      tl.fromTo(".b9 .bar", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.5, ease: "power3.out", stagger: 0.012 }, 68.2);
+      tl.fromTo(".b9 .zone", { opacity: 0, scaleY: 0.7 }, { opacity: 1, scaleY: 1, duration: 0.45, ease: E.enter, stagger: 0.28 }, 69.3);
+      tl.fromTo(".b9 .play", { x: 0, opacity: 0 }, { x: 1672, opacity: 1, duration: 8.6, ease: "none" }, 68.2);
+      tl.to(".b9 .play", { opacity: 0, duration: 0.25 }, 76.9);
+      glassOut(".b9 .glass", 78.5, { y: 20 });
+
+      /* ================= B10 ================= */
+      glassIn(".b10 .glass", 79.5);
+      drift(".b10", 79.5, 6);
+      tl.fromTo(".b10 .head", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.42, ease: E.enter }, 79.6);
+      tl.fromTo(".b10 .tc .ch", { opacity: 0 }, { opacity: 1, duration: 0.001, ease: "none", stagger: 0.045 }, 79.9);
+      wipeFa(".b10 .line", 80.9, 0.85);
+      tl.fromTo(".b10 .hl", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: E.enter }, 81.55);
+      glassOut(".b10 .glass", 85.5);
+
+      /* ================= B11 ================= */
+      glassIn(".b11 .glass", 86.7, { y: 20 });
+      drift(".b11", 86.7, 11);
+      tl.fromTo(".b11 .head", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.42, ease: E.enter }, 86.82);
+      tl.fromTo(".b11 .chip", { opacity: 0, y: 18, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.42 }, 87.1);
+      tl.fromTo(".b11 .seg", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "power2.inOut", stagger: 0.42 }, 87.5);
+      tl.fromTo(".b11 .chip.hub", { boxShadow: "0 0 0 0 rgba(85,230,165,0)" }, { boxShadow: "0 0 0 10px rgba(85,230,165,0.08)", duration: 0.6, ease: E.soft }, 89.3);
+      tl.fromTo(".b11 .chip.hub", { boxShadow: "0 0 0 10px rgba(85,230,165,0.08)" }, { boxShadow: "0 0 0 0 rgba(85,230,165,0)", duration: 0.7, ease: E.move, immediateRender: false }, 89.9);
+      wipeFa(".b11 .note", 91.3, 0.9);
+      glassOut(".b11 .glass", 97.9);
+
+      /* ================= B12 ================= */
+      glassIn(".b12 .glass", 99.5, { y: 20 });
+      drift(".b12", 99.5, 12);
+      tl.fromTo(".b12 .head", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.42, ease: E.enter }, 99.62);
+      tl.fromTo(".b12 .track", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 99.85);
+      tl.fromTo(".b12 .fill", { scaleX: 0 }, { scaleX: 1, duration: 5.4, ease: "power2.out" }, 100.0);
+      HM.countUp(tl, "#ov-pct", { at: 100.0, to: 100, duration: 5.4, ease: "power2.out" });
+      tl.fromTo(".b12 .foot", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: E.soft }, 100.4);
+      tl.fromTo(".b12 .ico", { rotate: 0 }, { rotate: 360, duration: 2.2, ease: "power2.inOut" }, 100.2);
+      tl.fromTo(".b12 .fill", { filter: "brightness(1)" }, { filter: "brightness(1.8)", duration: 0.35, ease: E.soft }, 105.4);
+      tl.to(".b12 .fill", { filter: "brightness(1)", duration: 0.6, ease: E.move }, 105.75);
+      tl.fromTo(".b12 .pct", { scale: 1 }, { scale: 1.18, duration: 0.3, ease: "back.out(2.4)" }, 105.45);
+      tl.to(".b12 .pct", { scale: 1, duration: 0.4, ease: E.move }, 105.75);
+      glassOut(".b12 .glass", 111.7, { y: -20 });
+
+      /* ================= B13 ================= */
+      glassIn(".b13 .glass", 129.7, { y: 16 });
+      drift(".b13", 129.7, 5.4);
+      tl.fromTo(".b13 .ico", { scale: 0.4, rotate: -40, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.55, ease: "back.out(2.2)" }, 129.78);
+      tl.fromTo(".b13 .typed .ch", { opacity: 0 }, { opacity: 1, duration: 0.001, ease: "none", stagger: 0.06 }, 129.95);
+      wipeFa(".b13 .sub", 131.2, 0.7);
+      glassOut(".b13 .glass", 134.6);
+
+      /* ================= B15 ================= */
+      glassIn(".b15 .glass", 113.0, { y: 18 });
+      drift(".b15", 113.0, 9.6);
+      tl.fromTo(".b15 .ico", { scale: 0.5, opacity: 0, rotate: -10 }, { scale: 1, opacity: 1, rotate: 0, duration: 0.65, ease: "back.out(1.8)" }, 113.15);
+      tl.fromTo(".b15 .wk", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.4, ease: E.enter }, 113.3);
+      wordsIn(".b15 .title", 113.5);
+      tl.fromTo(".b15 .node", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: E.enter, stagger: 0.16 }, 114.2);
+      glassOut(".b15 .glass", 122.55);
+
+      /* ================= B14 ================= */
+      glassIn(".b14 .glass", 135.9);
+      drift(".b14", 135.9, 7.4);
+      tl.fromTo(".b14 .ico", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(2.4)" }, 135.98);
+      wipeFa(".b14 .name", 136.15, 0.6);
+      tl.fromTo(".b14 .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: E.enter }, 136.6);
+      wipeFa(".b14 .sub", 136.85, 0.7);
+      glassOut(".b14 .glass", 142.9, { y: -14 });
+
+      window.__timelines["overlays"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

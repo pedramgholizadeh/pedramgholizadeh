@@ -117,7 +117,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-ivory/40 md:bottom-9">
+      <div className="pointer-events-none absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-ivory/40 md:bottom-9 hero-scroll-cue">
         <span className="text-[9px] uppercase tracking-[0.3em]">{t.hero.scroll}</span>
         <span className="relative h-12 w-px overflow-hidden bg-ivory/15">
           <span className="absolute inset-x-0 top-0 h-4 animate-[scrollcue_2.2s_cubic-bezier(0.22,1,0.36,1)_infinite] bg-gold" />

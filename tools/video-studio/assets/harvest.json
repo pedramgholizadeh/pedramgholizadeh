@@ -1,0 +1,9 @@
+{
+  "harvestedAt": "2026-11-05T16:00:56.120Z",
+  "sfxLibrary": "/Users/pedram/.agents/skills/video-creation/references/video-shotcraft/assets/audio/sfx",
+  "shotCards": "/Users/pedram/.agents/skills/video-creation/references/video-shotcraft/references/shots",
+  "overlayTemplate": "/Users/pedram/Developer/pedramgholizadeh/.qoder/skills/pedram/templates/overlay-2x1",
+  "iconsTool": "/Users/pedram/Developer/pedramgholizadeh/.qoder/skills/pedram/scripts/fetch-icons.mjs",
+  "onsetsTool": "/Users/pedram/Developer/pedramgholizadeh/.qoder/skills/pedram/scripts/measure-onsets.mjs",
+  "collageGraph": "/Users/pedram/Developer/pedramgholizadeh/videos/reel-clean/tools"
+}

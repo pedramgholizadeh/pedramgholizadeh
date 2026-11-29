@@ -1,29 +1,70 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useEffect, useMemo, useState } from 'react';
+import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
 import { sceneState } from '@/lib/sceneState';
-import { createPebbleTexture } from './textures';
 
 interface WetGroundProps {
   mobile: boolean;
   reducedMotion: boolean;
 }
 
-interface Stone {
-  x: number;
-  z: number;
-  scale: number;
-  phase: number;
-  drift: number;
-  color: THREE.Color;
-}
-
-/** A shallow, dark pool seen from above. Water ripples; aggregate sits below. */
+/**
+ * The stone photograph sits under a shallow moving surface. Pointer motion
+ * sends ripples through the water; scroll slides the photograph and adds a
+ * small sideways drift, so the stones move with the page.
+ */
 export function WetGround({ mobile, reducedMotion }: WetGroundProps) {
-  const stonesRef = useRef<THREE.InstancedMesh>(null);
-  const texture = useMemo(() => createPebbleTexture(), []);
+  const texture = useLoader(THREE.TextureLoader, '/images/stone-background.jpg');
+  const [baked, setBaked] = useState<THREE.CanvasTexture | null>(null);
+
+  useEffect(() => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = THREE.ClampToEdgeWrapping;
+    texture.wrapT = THREE.ClampToEdgeWrapping;
+    texture.anisotropy = 8;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.needsUpdate = true;
+  }, [texture]);
+
+  // Stamp the finish name into the stone itself, so the water distortion and
+  // scroll movement carry it along with the surface instead of floating above.
+  useEffect(() => {
+    const image = texture.image as HTMLImageElement | undefined;
+    if (!image) return;
+
+    const width = 2048;
+    const height = Math.round((image.height / image.width) * width);
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.drawImage(image, 0, 0, width, height);
+    ctx.save();
+    ctx.translate(width * 0.65, height * 0.38);
+    ctx.rotate(-0.14);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.filter = 'blur(3px)';
+    ctx.font = `600 ${Math.round(width * 0.034)}px Arial, Helvetica, sans-serif`;
+    ctx.fillStyle = 'rgba(236, 232, 220, 0.3)';
+    ctx.fillText('Pebble Tec & Pebble Sheen', 0, 0);
+    ctx.restore();
+
+    const next = new THREE.CanvasTexture(canvas);
+    next.colorSpace = THREE.SRGBColorSpace;
+    next.anisotropy = 8;
+    next.minFilter = THREE.LinearMipmapLinearFilter;
+    next.magFilter = THREE.LinearFilter;
+    next.needsUpdate = true;
+    setBaked(next);
+
+    return () => next.dispose();
+  }, [texture]);
 
   const material = useMemo(
     () =>
@@ -43,58 +84,14 @@ export function WetGround({ mobile, reducedMotion }: WetGroundProps) {
     [texture],
   );
 
-  const stones = useMemo<Stone[]>(() => {
-    let seed = 7043;
-    const random = () => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-    const count = mobile ? 54 : 108;
-    const ash = new THREE.Color('#5f6261');
-    const amber = new THREE.Color('#b59a72');
-
-    return Array.from({ length: count }, () => ({
-      x: (random() - 0.5) * 18,
-      z: (random() - 0.5) * 13,
-      scale: 0.55 + random() * 1.25,
-      phase: random() * Math.PI * 2,
-      drift: 0.4 + random() * 1.3,
-      color: random() > 0.82 ? amber.clone().multiplyScalar(0.55 + random() * 0.35) : ash.clone().multiplyScalar(0.45 + random() * 0.5),
-    }));
-  }, [mobile]);
-
-  const stoneGeometry = useMemo(() => new THREE.DodecahedronGeometry(0.09, 0), []);
-  const stoneMaterial = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#ffffff',
-        roughness: 0.62,
-        metalness: 0.08,
-        flatShading: true,
-      }),
-    [],
-  );
-
-  const dummy = useMemo(() => new THREE.Object3D(), []);
+  useEffect(() => () => material.dispose(), [material]);
 
   useEffect(() => {
-    const mesh = stonesRef.current;
-    if (!mesh) return;
-    stones.forEach((stone, index) => mesh.setColorAt(index, stone.color));
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  }, [stones]);
+    material.uniforms.uMap.value = baked ?? texture;
+    material.needsUpdate = true;
+  }, [baked, material, texture]);
 
-  useEffect(
-    () => () => {
-      texture.dispose();
-      material.dispose();
-      stoneGeometry.dispose();
-      stoneMaterial.dispose();
-    },
-    [texture, material, stoneGeometry, stoneMaterial],
-  );
-
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
     const time = clock.elapsedTime;
     const uniforms = material.uniforms;
 
@@ -109,48 +106,33 @@ export function WetGround({ mobile, reducedMotion }: WetGroundProps) {
 
     uniforms.uTime.value = time;
     (uniforms.uPointer.value as THREE.Vector2).set(sceneState.pointerX, sceneState.pointerY);
-    (uniforms.uPointerVel.value as THREE.Vector2).set(sceneState.pointerVX, sceneState.pointerVY);
+
+    const now = performance.now();
+    const pointerActive = sceneState.lastPointerTime > 0 && now - sceneState.lastPointerTime < 120;
+    const scrollActive = sceneState.lastScrollTime > 0 && now - sceneState.lastScrollTime < 160;
+    const pointerTargetX = pointerActive ? sceneState.pointerVX : 0;
+    const pointerTargetY = pointerActive ? sceneState.pointerVY : 0;
+    const scrollTarget = scrollActive ? Math.min(sceneState.scrollVelocity, 1) : 0;
+
+    const pointerVelocity = uniforms.uPointerVel.value as THREE.Vector2;
+    const pointerEase = Math.min(1, delta * 7);
+    pointerVelocity.x += (pointerTargetX - pointerVelocity.x) * pointerEase;
+    pointerVelocity.y += (pointerTargetY - pointerVelocity.y) * pointerEase;
     uniforms.uScroll.value +=
-      (Math.min(sceneState.scrollVelocity, 1) - uniforms.uScroll.value) * 0.08;
-    uniforms.uProgress.value += (sceneState.progress - uniforms.uProgress.value) * 0.08;
-
-    const mesh = stonesRef.current;
-    if (!mesh) return;
-
-    const scrollShift = sceneState.progress * 1.65 + sceneState.scrollVelocity * 0.36;
-    stones.forEach((stone, index) => {
-      const wobble = Math.sin(time * 0.34 + stone.phase) * 0.055;
-      dummy.position.set(
-        stone.x + wobble + sceneState.pointerX * 0.12 * stone.drift,
-        0.015 + Math.sin(time * 0.6 + stone.phase) * 0.006,
-        stone.z + scrollShift * stone.drift,
-      );
-      dummy.rotation.set(
-        stone.phase + scrollShift * 0.28 * stone.drift,
-        stone.phase * 0.5 + sceneState.scrollVelocity * 0.5,
-        stone.phase * 0.25 + wobble,
-      );
-      dummy.scale.setScalar(stone.scale);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(index, dummy.matrix);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
+      (scrollTarget - uniforms.uScroll.value) * Math.min(1, delta * 6);
+    uniforms.uProgress.value +=
+      (sceneState.progress - uniforms.uProgress.value) * Math.min(1, delta * 5);
   });
 
   return (
-    <group>
-      <mesh rotation-x={-Math.PI / 2} position={[0, -0.02, 0]} material={material} frustumCulled={false}>
-        <planeGeometry args={[22, 16]} />
-      </mesh>
-      <instancedMesh
-        ref={stonesRef}
-        args={[stoneGeometry, stoneMaterial, stones.length]}
-        frustumCulled={false}
-      />
-      <ambientLight intensity={0.24} color="#b9a27d" />
-      <directionalLight position={[3.5, 7, 4]} intensity={0.62} color="#d7c6a4" />
-      <pointLight position={[-4, 3, -2]} intensity={0.24} distance={14} color="#77736d" />
-    </group>
+    <mesh
+      rotation-x={-Math.PI / 2}
+      position={[0, -0.02, 0]}
+      material={material}
+      frustumCulled={false}
+    >
+      <planeGeometry args={[mobile ? 28 : 26, mobile ? 21.1 : 19.6]} />
+    </mesh>
   );
 }
 
@@ -173,29 +155,55 @@ const waterFragmentShader = /* glsl */ `
   varying vec2 vUv;
 
   void main() {
-    vec2 uv = vUv;
-    vec2 pointer = vec2((uPointer.x + 1.0) * 0.5, (uPointer.y + 1.0) * 0.5);
+    float time = uTime;
+    float speed = min(length(uPointerVel), 1.6);
+    vec2 pointer = (uPointer + 1.0) * 0.5;
+
+    // Crop a small margin so the photograph can travel without showing an edge.
+    vec2 uv = (vUv - 0.5) * 0.86 + 0.5;
+    uv.y += uProgress * 0.085 + uScroll * 0.02;
+    uv.x += (uProgress - 0.5) * 0.026;
+
+    // Slow surface movement.
+    uv += vec2(
+      sin(uv.y * 25.0 + time * 0.46),
+      cos(uv.x * 19.0 - time * 0.38)
+    ) * 0.0017;
+
+    // Pointer ripple, strongest where the cursor is.
     vec2 delta = uv - pointer;
+    delta.x *= 1.33;
     float distanceToPointer = length(delta);
-    float ripple = sin(distanceToPointer * 48.0 - uTime * 3.4) *
-                   exp(-distanceToPointer * 6.6) *
-                   (0.35 + min(length(uPointerVel), 1.5) * 1.15);
     vec2 direction = delta / max(distanceToPointer, 0.001);
-    uv += direction * ripple * 0.007;
-    uv += vec2(uProgress * 0.055, uScroll * 0.045);
+    float ring = sin(distanceToPointer * 54.0 - time * 4.2) *
+                 exp(-distanceToPointer * 7.0) *
+                 (0.35 + speed * 1.15);
+    uv += direction * ring * 0.0062;
 
-    vec3 aggregate = texture2D(uMap, uv).rgb;
+    vec3 stone = texture2D(uMap, clamp(uv, 0.002, 0.998)).rgb;
 
-    float caustic = sin(uv.x * 27.0 + uv.y * 15.0 + uTime * 0.62) *
-                    sin(uv.x * 12.0 - uv.y * 21.0 - uTime * 0.41);
-    aggregate += vec3(0.16, 0.145, 0.115) * caustic * 0.038;
+    // Grade the photograph into the site palette without hiding the stones.
+    float luma = dot(stone, vec3(0.299, 0.587, 0.114));
+    stone = mix(vec3(luma), stone, 0.72);
+    stone *= vec3(0.76, 0.79, 0.79);
+    stone += vec3(0.004, 0.007, 0.01);
 
-    float sheen = pow(0.5 + 0.5 * sin((uv.x + uv.y) * 34.0 + uTime * 0.85), 5.0);
-    aggregate += vec3(0.2, 0.18, 0.14) * sheen * 0.022;
+    // Water caustics drifting over the aggregate.
+    float causticA = sin(uv.x * 38.0 + time * 0.55) *
+                     sin(uv.y * 31.0 - time * 0.47);
+    float causticB = sin((uv.x + uv.y) * 47.0 - time * 0.32);
+    stone += vec3(0.16, 0.17, 0.15) *
+             (0.5 + 0.5 * causticA) *
+             (0.5 + 0.5 * causticB) * 0.15;
 
-    float depth = smoothstep(0.0, 0.62, distance(vUv, vec2(0.55, 0.52)));
-    aggregate *= 1.0 - depth * 0.32;
+    // A thin wet sheen and a glint that follows the pointer ripple.
+    float sheen = pow(0.5 + 0.5 * sin((uv.x * 1.3 + uv.y) * 31.0 + time * 1.15), 7.0);
+    stone += vec3(0.21, 0.22, 0.2) * sheen * 0.055;
+    stone += vec3(0.2, 0.21, 0.18) * ring * 0.1;
 
-    gl_FragColor = vec4(aggregate, 1.0);
+    float depth = smoothstep(0.05, 0.7, distance(vUv, vec2(0.58, 0.48)));
+    stone *= 1.0 - depth * 0.28;
+
+    gl_FragColor = vec4(stone, 1.0);
   }
 `;

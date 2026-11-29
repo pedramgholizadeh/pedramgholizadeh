@@ -1,0 +1,218 @@
+[
+ {
+  "t": 0.18,
+  "file": "whoosh-fast.mp3",
+  "vol": 0.22,
+  "desc": "hook enter"
+ },
+ {
+  "t": 0.5,
+  "file": "bass-hit-short.mp3",
+  "vol": 0.34,
+  "desc": "hook land"
+ },
+ {
+  "t": 2.58,
+  "file": "pop.mp3",
+  "vol": 0.14,
+  "desc": "hook line 2"
+ },
+ {
+  "t": 8.4,
+  "file": "transition-snap.mp3",
+  "vol": 0.16,
+  "desc": "line2 -> tag transform"
+ },
+ {
+  "t": 16.2,
+  "file": "ui-message-pop.mp3",
+  "vol": 0.14,
+  "desc": "thesis pill"
+ },
+ {
+  "t": 26.04,
+  "file": "whoosh-fast.mp3",
+  "vol": 0.2,
+  "desc": "engine card enter"
+ },
+ {
+  "t": 26.64,
+  "file": "pop.mp3",
+  "vol": 0.2,
+  "desc": "engine card land"
+ },
+ {
+  "t": 32.16,
+  "file": "pop.mp3",
+  "vol": 0.13,
+  "desc": "pill 1 concat"
+ },
+ {
+  "t": 33.96,
+  "file": "ui-click-tone.mp3",
+  "vol": 0.12,
+  "desc": "pill 2 extract"
+ },
+ {
+  "t": 35.76,
+  "file": "data-scan.mp3",
+  "vol": 0.12,
+  "desc": "pill 3 convert"
+ },
+ {
+  "t": 37.56,
+  "file": "sparkle-touch.mp3",
+  "vol": 0.12,
+  "desc": "pill 4 subtitle"
+ },
+ {
+  "t": 43.74,
+  "file": "air-woosh-quick.mp3",
+  "vol": 0.16,
+  "desc": "aicmd card"
+ },
+ {
+  "t": 45.12,
+  "file": "pop.mp3",
+  "vol": 0.14,
+  "desc": "exec chip"
+ },
+ {
+  "t": 52.8,
+  "file": "data-scan.mp3",
+  "vol": 0.18,
+  "desc": "probe card"
+ },
+ {
+  "t": 54.0,
+  "file": "ui-click-tone.mp3",
+  "vol": 0.1,
+  "desc": "chip res"
+ },
+ {
+  "t": 55.44,
+  "file": "ui-click-tone.mp3",
+  "vol": 0.1,
+  "desc": "chip fps"
+ },
+ {
+  "t": 59.16,
+  "file": "ui-click-tone.mp3",
+  "vol": 0.14,
+  "desc": "fps accent wash"
+ },
+ {
+  "t": 63.0,
+  "file": "glass-hit-cine.mp3",
+  "vol": 0.22,
+  "desc": "equation morph"
+ },
+ {
+  "t": 65.16,
+  "file": "sparkle-touch.mp3",
+  "vol": 0.14,
+  "desc": "600 lands"
+ },
+ {
+  "t": 69.96,
+  "file": "whoosh-fast.mp3",
+  "vol": 0.2,
+  "desc": "wave card"
+ },
+ {
+  "t": 75.12,
+  "file": "ui-click-tone.mp3",
+  "vol": 0.12,
+  "desc": "silence mark 1"
+ },
+ {
+  "t": 77.28,
+  "file": "ui-click-tone.mp3",
+  "vol": 0.12,
+  "desc": "silence mark 2"
+ },
+ {
+  "t": 81.84,
+  "file": "ui-message-pop.mp3",
+  "vol": 0.14,
+  "desc": "sound->text card"
+ },
+ {
+  "t": 82.68,
+  "file": "pop.mp3",
+  "vol": 0.12,
+  "desc": "SRT chip"
+ },
+ {
+  "t": 87.6,
+  "file": "ui-message-pop.mp3",
+  "vol": 0.16,
+  "desc": "pipeline card"
+ },
+ {
+  "t": 88.44,
+  "file": "pop.mp3",
+  "vol": 0.13,
+  "desc": "node 1 prompt"
+ },
+ {
+  "t": 94.8,
+  "file": "pop.mp3",
+  "vol": 0.13,
+  "desc": "node 2 tools"
+ },
+ {
+  "t": 102.0,
+  "file": "transition-snap.mp3",
+  "vol": 0.14,
+  "desc": "node 3 HyperMotion"
+ },
+ {
+  "t": 108.96,
+  "file": "data-scan.mp3",
+  "vol": 0.14,
+  "desc": "node 4 render"
+ },
+ {
+  "t": 113.64,
+  "file": "hit-fast-exciting.mp3",
+  "vol": 0.3,
+  "desc": "compare slam"
+ },
+ {
+  "t": 115.02,
+  "file": "pop.mp3",
+  "vol": 0.16,
+  "desc": "winner row"
+ },
+ {
+  "t": 117.48,
+  "file": "sparkle-touch.mp3",
+  "vol": 0.16,
+  "desc": "check draws"
+ },
+ {
+  "t": 123.72,
+  "file": "ui-message-pop.mp3",
+  "vol": 0.14,
+  "desc": "skills pill"
+ },
+ {
+  "t": 128.28,
+  "file": "chime-crystal.mp3",
+  "vol": 0.18,
+  "desc": "meta card"
+ },
+ {
+  "t": 129.12,
+  "file": "pop.mp3",
+  "vol": 0.12,
+  "desc": "GLM chip"
+ },
+ {
+  "t": 140.4,
+  "file": "glass-hit-cine.mp3",
+  "vol": 0.16,
+  "desc": "brand pill"
+ }
+]

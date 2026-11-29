@@ -61,6 +61,12 @@ video kbit/s ≈ (200 × 8 × 1000 / duration_seconds) − 130   # −130 for th
 over budget, re-encodes two-pass at half power to the computed bitrate while
 keeping 30 fps. It keeps the original as `-oversize.bak.mp4`.
 
+**Never run `fit-size` on a transparent WebM layer.** Its only encoder is
+libx264 at `yuv420p`, which deletes the alpha plane and turns the deliverable
+into a black matte over the user's footage. Slim an alpha layer by re-encoding
+the same VP9 at a higher CRF instead (`-c:v libvpx-vp9 -pix_fmt yuva420p -b:v 0
+-crf 30 -auto-alt-ref 0 -metadata:s:v:0 alpha_mode=1`).
+
 ```bash
 $COOL npx hyperframes render -o renders/reel.mp4 --workers 2 --quality delivery
 ~/.qoder/skills/cool-render/scripts/fit-size renders/reel.mp4 200

@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>reel-clean — graphic overlay (transparent)</title>
+<style>
+/* ================= FONTS (inlined at build) ================= */
+@@FONT_CSS@@
+
+/* ================= TOKENS =================
+   ink #FFF · muted rgba(255,255,255,.68) · accent #55E6A5 (site --maincolor)
+   scrim rgba(9,11,10,.62) / .72 over white tee · hairline rgba(255,255,255,.16)
+   radius 24/16 · no gradients, no glass, one accent
+   beat sheet + timings live in the <script> block at the bottom */
+:root {
+  --ink: #FFFFFF;
+  --muted: rgba(255,255,255,0.68);
+  --accent: #55E6A5;
+  --scrim: rgba(9,11,10,0.72);
+  --scrim-soft: rgba(9,11,10,0.62);
+  --hair: rgba(255,255,255,0.16);
+  --wash: rgba(85,230,165,0.16);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { background: transparent; overflow: hidden; }
+body {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#stage {
+  position: absolute; top: 0; left: 0;
+  width: 1080px; height: 1920px;
+  overflow: hidden;
+  direction: rtl;
+}
+/* every cluster is a layer; card = scrim panel */
+.card {
+  position: absolute;
+  background: rgba(255,255,255,0.09);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.06), 0 16px 48px rgba(0,0,0,0.30);
+  will-change: transform, opacity;
+}
+.acc { color: var(--accent); }
+.lat { font-weight: 800; }
+
+/* collage panel = the site's own hero background, exactly (style.css body rules) */
+#panel { position:absolute; top:0; left:0; width:1080px; height:640px; background:#1d1d1d; overflow:hidden; }
+#glowTr, #glowBl {
+  position:absolute; width:150px; height:150px; border-radius:50%;
+  background:var(--accent); filter:blur(200px); pointer-events:none;
+}
+#glowTr { top:0; right:0; }
+#glowBl { bottom:0; left:0; }
+#home_wave { position:absolute; top:0; left:0; width:1080px; height:640px; opacity:.15; overflow:hidden; }
+#home_wave canvas { display:block; }
+/* the seam doubles as the progress bar (right -> left, accent) */
+#progress { position:absolute; top:636px; left:0; right:0; height:4px; background:rgba(255,255,255,0.12); }
+#progress i { position:absolute; top:0; right:0; height:100%; width:0; background:var(--accent); opacity:.95; }
+
+/* ============ H — hook band (TOP y130) ============ */
+#hook { top:160px; right:70px; width:940px; padding:30px 40px 28px; text-align:right; }
+.hrow {
+  font-size:82px; font-weight:800; line-height:1.18; letter-spacing:-0.01em;
+  color:var(--ink); white-space:nowrap;
+}
+.hrow .acc { font-weight:800; }
+#hookRule { height:4px; width:0; background:var(--accent); border-radius:2px; margin:20px 4px 22px auto; }
+#hookL3 { font-size:50px; font-weight:600; color:var(--muted); }
+#hookTag {
+  display:inline-flex; align-items:center; gap:16px;
+  font-size:42px; font-weight:700; color:var(--ink);
+  background:rgba(255,255,255,0.13); border:1px solid rgba(255,255,255,0.20);
+  border-radius:16px; padding:14px 26px; margin-top:2px;
+}
+
+/* shared mini-pill (T1, C8) */
+.pill {
+  position:absolute;
+  top:180px; right:70px;
+  display:inline-flex; align-items:center; gap:16px;
+  background:rgba(255,255,255,0.09);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+  border:1px solid rgba(255,255,255,0.22); border-radius:18px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.06), 0 16px 48px rgba(0,0,0,0.30);
+  padding:22px 30px; font-size:40px; font-weight:700; color:var(--ink);
+  white-space:nowrap; will-change:transform,opacity;
+}
+.dot { width:14px; height:14px; border-radius:999px; background:var(--accent); flex:0 0 auto; }
+
+/* ============ C1 — FFmpeg engine (BOTTOM y1000) ============ */
+#ffmpeg { top:170px; right:70px; width:940px; padding:28px 38px 26px; text-align:right; }
+.kicker { font-size:31px; font-weight:600; color:var(--muted); margin-bottom:6px; }
+.wordmark { font-size:96px; font-weight:800; letter-spacing:-0.02em; color:var(--ink); line-height:1.1; }
+.pillgrid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+.pillgrid .fpill { text-align:center; }
+.fpill {
+  background:rgba(255,255,255,0.13); border:1px solid rgba(255,255,255,0.20); border-radius:16px;
+  padding:13px 22px; font-size:32px; font-weight:600; color:var(--ink);
+  will-change:transform,opacity;
+}
+
+/* ============ C2 — AI ↔ FFmpeg (TOP y150) ============ */
+#aicmd { top:170px; right:70px; left:70px; padding:26px 34px; display:flex; align-items:center; justify-content:center; gap:20px; }
+.achip {
+  background:rgba(255,255,255,0.13); border:1px solid rgba(255,255,255,0.20); border-radius:16px;
+  padding:18px 26px; font-size:36px; font-weight:700; color:var(--ink); white-space:nowrap;
+  will-change:transform,opacity;
+}
+.achip .lat { color:var(--accent); }
+.aconn { position:relative; width:110px; height:2px; background:rgba(255,255,255,0.30); transform-origin:right center; flex:0 0 auto; }
+.aconn i { position:absolute; inset:-5px -1px; } /* hit area none */
+
+/* ============ C3 — probe + equation (TOP y150; face sits LOW in 44–57) ============ */
+#probe { top:170px; right:70px; width:940px; padding:26px 40px 28px; text-align:right; }
+.stepchip {
+  display:inline-block; background:var(--wash); color:var(--accent);
+  font-size:29px; font-weight:700; border-radius:10px; padding:8px 18px; margin-bottom:10px;
+}
+.ptitle { font-size:56px; font-weight:800; color:var(--ink); line-height:1.15; }
+.chipsrow { display:flex; gap:14px; margin-top:18px; }
+.chip {
+  background:rgba(255,255,255,0.13); border:1px solid rgba(255,255,255,0.20); border-radius:14px;
+  padding:14px 24px; font-size:34px; font-weight:700; color:var(--ink);
+  will-change:transform,opacity;
+}
+.chip.accwash { background:var(--wash); border-color:rgba(85,230,165,0.55); color:var(--accent); }
+.eqrow { display:flex; align-items:baseline; gap:18px; margin-top:10px; white-space:nowrap; }
+.eqt { font-size:40px; font-weight:700; color:var(--ink); }
+.eqx { font-size:34px; font-weight:600; color:var(--muted); }
+.eqbig { font-size:112px; font-weight:800; color:var(--accent); line-height:1; letter-spacing:-0.01em; }
+.equnit { font-size:32px; font-weight:600; color:var(--muted); }
+
+/* ============ C4 — waveform (BOTTOM y1030) ============ */
+#wave { top:170px; right:70px; width:940px; padding:26px 38px 22px; text-align:right; }
+.wtitle { font-size:38px; font-weight:700; color:var(--ink); margin-bottom:14px; }
+#wcanvas { display:block; }
+
+/* ============ C5 — sound → text (TOP y150) ============ */
+#srtm { top:170px; right:70px; padding:26px 36px; display:flex; align-items:center; gap:26px; }
+.sgroup { display:flex; align-items:center; gap:18px; will-change:transform,opacity; }
+.slabel { font-size:38px; font-weight:700; color:var(--ink); }
+.bars { display:flex; align-items:center; gap:6px; height:56px; }
+.bars i { width:10px; border-radius:5px; background:var(--accent); height:0; }
+.lines { display:flex; flex-direction:column; gap:9px; }
+.lines i { height:9px; border-radius:5px; background:rgba(255,255,255,0.85); width:0; }
+.sarrow { font-size:40px; color:var(--muted); font-weight:600; will-change:opacity; }
+.srtchip {
+  font-size:30px; font-weight:700; letter-spacing:0.06em; color:var(--accent);
+  background:var(--wash); border:1px solid rgba(85,230,165,0.5); border-radius:12px;
+  padding:10px 20px; direction:ltr; will-change:transform,opacity;
+}
+
+/* ============ C6 — pipeline stepper (BOTTOM y1040) ============ */
+#pipe { top:170px; right:70px; width:940px; padding:22px 34px 20px; text-align:right; }
+.ptitle2 { font-size:38px; font-weight:800; color:var(--ink); margin-bottom:10px; }
+.steps { position:relative; }
+.srow { display:flex; align-items:center; gap:18px; height:64px; position:relative; will-change:transform,opacity; }
+.sdot {
+  width:14px; height:14px; border-radius:999px; background:var(--accent); flex:0 0 auto;
+  box-shadow:0 0 0 5px rgba(85,230,165,0.18);
+  will-change:transform,opacity;
+}
+.slabel { font-size:33px; font-weight:600; color:var(--ink); white-space:nowrap; }
+.tagchip {
+  font-size:25px; font-weight:700; direction:ltr; color:var(--accent);
+  background:var(--wash); border:1px solid rgba(85,230,165,0.45); border-radius:10px;
+  padding:6px 16px; letter-spacing:0.02em;
+}
+#sline { position:absolute; right:6px; top:8px; width:2px; height:0; background:rgba(85,230,165,0.45); }
+
+/* ============ C7 — compare (BOTTOM y1040) ============ */
+#cmp { top:170px; right:70px; width:940px; padding:24px 36px 22px; text-align:right; }
+.cmpkick { font-size:32px; font-weight:600; color:var(--muted); margin-bottom:12px; }
+.cmprow {
+  position:relative; display:flex; align-items:center; gap:20px;
+  border-radius:16px; padding:15px 24px; margin-bottom:10px;
+  will-change:transform,opacity;
+}
+.cmprow .tx { font-size:42px; font-weight:700; }
+.cmprow.dim .tx { color:var(--muted); }
+.cmprow.win { background:var(--wash); border:1px solid rgba(85,230,165,0.5); }
+.cmprow.win .tx { color:var(--ink); font-weight:800; }
+.cmprow svg { flex:0 0 auto; }
+.cmpsup { font-size:28px; font-weight:600; color:var(--muted); margin-top:4px; padding-right:4px; }
+
+/* ============ C9 — meta (TOP y160) ============ */
+#meta { top:180px; right:70px; padding:26px 36px; text-align:right; }
+.mline { font-size:42px; font-weight:700; color:var(--ink); white-space:nowrap; }
+.mchip {
+  display:inline-block; margin-top:14px; font-size:34px; font-weight:700; direction:ltr;
+  color:var(--accent); background:var(--wash); border:1px solid rgba(85,230,165,0.5);
+  border-radius:12px; padding:10px 22px; letter-spacing:0.02em;
+  will-change:transform,opacity;
+}
+
+/* ============ E1 — brand pill (BOTTOM) ============ */
+#brand {
+  position:absolute; top:1270px; right:0; left:0;
+  display:flex; justify-content:center; pointer-events:none;
+}
+#brand .bpill {
+  display:inline-flex; align-items:center; gap:16px;
+  background:rgba(255,255,255,0.10);
+  -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+  border:1px solid rgba(255,255,255,0.22); border-radius:999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 16px 48px rgba(0,0,0,0.30);
+  padding:20px 38px; font-size:44px; font-weight:700; direction:ltr; color:var(--ink);
+  box-shadow:0 14px 56px rgba(0,0,0,0.40);
+  will-change:transform,opacity;
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="panel">
+    <div id="glowTr"></div>
+    <div id="glowBl"></div>
+    <div id="home_wave"></div>
+  </div>
+  <div id="progress"><i></i></div>
+
+  <!-- H hook (pre-rolled: already landed at frame 0) -->
+  <div class="card" id="hook">
+    <div class="hrow"><span class="acc">کلود</span> چطوری</div>
+    <div class="hrow">ویدیو ادیت می‌کنه؟</div>
+    <div id="hookRule"></div>
+    <div id="hookL3">بقیه مدل‌ها هم می‌تونن؟</div>
+    <div id="hookTag" style="display:none"><span class="dot"></span>پشت‌صحنهٔ تدوین با AI</div>
+  </div>
+
+  <!-- T1 thesis -->
+  <div class="pill" id="thesis"><span class="dot"></span><span>مهم‌ترین چیز: <span class="acc">درکِ مدل</span> از ویدیو</span></div>
+
+  <!-- C1 engine -->
+  <div class="card" id="ffmpeg">
+    <div class="kicker">موتور همه‌کارهای مدیا</div>
+    <div class="wordmark lat">FFmpeg</div>
+    <div class="pillgrid">
+      <div class="fpill" id="fp1">چسباندن ویدیوها</div>
+      <div class="fpill" id="fp2">استخراج صوت</div>
+      <div class="fpill" id="fp3">تبدیل صوت</div>
+      <div class="fpill" id="fp4">زیرنویس روی ویدیو</div>
+    </div>
+  </div>
+
+  <!-- C2 ai ↔ ffmpeg -->
+  <div class="card" id="aicmd">
+    <div class="achip" id="ac1"><span class="lat">AI</span> فرمان می‌ده</div>
+    <div class="aconn" id="acConn"><i></i></div>
+    <div class="achip" id="ac2"><span class="lat acc">FFmpeg</span> اجرا می‌کنه</div>
+  </div>
+
+  <!-- C3 probe -->
+  <div class="card" id="probe">
+    <div id="probeA">
+      <div><span class="stepchip">مرحلهٔ ۱</span></div>
+      <div class="ptitle">شناسایی ویدیو</div>
+      <div class="chipsrow">
+        <div class="chip" id="pc1">۱۰۸۰ × ۱۹۲۰</div>
+        <div class="chip" id="pc2"><span dir="ltr">FPS</span> ۳۰</div>
+      </div>
+    </div>
+    <div id="probeB" style="display:none">
+      <div><span class="stepchip">مرحلهٔ ۱</span></div>
+      <div class="ptitle">شناسایی ویدیو</div>
+      <div class="eqrow">
+        <span class="eqt">۲۰ ثانیه</span><span class="eqx">×</span>
+        <span class="eqt">۳۰ فریم</span><span class="eqx">=</span>
+        <span class="eqbig" id="eqN">۰</span><span class="equnit">فریم</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- C4 waveform -->
+  <div class="card" id="wave">
+    <div class="wtitle">سکوت‌ها از روی موج صوت پیدا می‌شن</div>
+    <canvas id="wcanvas" width="860" height="210"></canvas>
+  </div>
+
+  <!-- C5 sound→text -->
+  <div class="card" id="srtm">
+    <div class="sgroup" id="sg1">
+      <div class="bars" id="sBars"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="slabel">صدا</span>
+    </div>
+    <div class="sarrow" id="sArrow">←</div>
+    <div class="sgroup" id="sg2">
+      <div class="lines" id="sLines"><i></i><i></i><i></i></div>
+      <span class="slabel">متن</span>
+    </div>
+    <div class="srtchip" id="sChip">SRT</div>
+  </div>
+
+  <!-- C6 pipeline -->
+  <div class="card" id="pipe">
+    <div class="ptitle2">چرا خروجی تمیزه؟</div>
+    <div class="steps">
+      <div id="sline"></div>
+      <div class="srow" id="st1"><i class="sdot"></i><div class="slabel">پرامپت + فایل <span class="lat">SRT</span></div></div>
+      <div class="srow" id="st2"><i class="sdot"></i><div class="slabel">تشخیص ابزارهای لازم</div></div>
+      <div class="srow" id="st3"><i class="sdot"></i><div class="slabel">کدنویسی انیمیشن</div><span class="tagchip">HyperMotion</span></div>
+      <div class="srow" id="st4"><i class="sdot"></i><div class="slabel">رندر فریم‌به‌فریم</div><span class="tagchip">FFmpeg</span></div>
+    </div>
+  </div>
+
+  <!-- C7 compare -->
+  <div class="card" id="cmp">
+    <div class="cmpkick">چرا کلود تمیزتره؟</div>
+    <div class="cmprow dim" id="cmpA">
+      <svg width="34" height="34" viewBox="0 0 34 34"><path d="M8 8 L26 26 M26 8 L8 26" stroke="rgba(255,255,255,0.45)" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+      <span class="tx">ابزارِ تازه</span>
+    </div>
+    <div class="cmprow win" id="cmpB">
+      <svg width="34" height="34" viewBox="0 0 34 34"><path id="checkPath" d="M6 18 L14 26 L28 9" stroke="#55E6A5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span class="tx">درکِ ساختار ویدیو</span>
+    </div>
+    <div class="cmpsup" id="cmpSup">بهتر از ابزارهاش استفاده می‌کنه</div>
+  </div>
+
+  <!-- C8 skills -->
+  <div class="pill" id="skills"><span class="dot"></span><span>اسکیل‌های تولید ویدیو با AI رو بگردید</span></div>
+
+  <!-- C9 meta -->
+  <div class="card" id="meta">
+    <div class="mline">این ویدیو هم با همین روش ساخته شد</div>
+    <div class="mchip" id="glmChip">GLM 5.3 Flash</div>
+  </div>
+
+  <!-- E1 brand -->
+  <div id="brand"><div class="bpill" id="brandPill"><span class="dot"></span>pedramgholizadeh.ir</div></div>
+</div>
+
+<script>
+/* ============================================================
+   reel-clean — pure seek(t) overlay. Master clock = the 1.2× reel.
+   Beat sheet: ../beat-sheet.md · spec: ../design-spec.md · brief: ../brief.md
+
+   clusters (no two overlap):
+   H hook 0.15–12.90 · T1 thesis 13.45–20.45 · C1 ffmpeg 21.70–34.80
+   C2 aicmd 36.45–43.25 · C3 probe 44.00–57.20 · C4 wave 58.30–67.45
+   C5 srt 68.20–71.90 · C6 pipe 73.00–93.85 · C7 cmp 94.70–102.25
+   C8 skills 103.10–106.35 · C9 meta 106.90–112.45 · E1 brand 116.90–end
+   ============================================================ */
+window.VIDEO = { w: 1080, h: 1920, duration: 143.6666667, fps: 30 };
+/* v4 runs on the ORIGINAL take clock (143.67s). All beat times below are still the
+   1.2x master-clock numbers from v2/v3; seek() divides by TSCALE once. */
+const TSCALE = 1.2, MDUR = 119.7333333;
+
+/* ---- motion helpers (video-production skill / motion.js subset) ---- */
+const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (x) => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
+const expoOut = (x) => (clamp(x) >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x)));
+const cubicIn = (x) => { x = clamp(x); return x * x * x; };
+const spring = (t, w = 22, z = 0.82) => {
+  if (t <= 0) return 0;
+  if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
+};
+const countUp = (a, b, t, start, dur, e = expoOut) =>
+  lerp(a, b, e(seg(t, start, start + dur)));
+function rng(seed) { let s = seed >>> 0 || 1;
+  return function () { s = (s + 0x6d2b79f5) >>> 0; let x = s;
+    x = Math.imul(x ^ (x >>> 15), 1 | x); x ^= x + Math.imul(x >>> 7, 61 | x);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+}
+const hashSeed = (str, i = 0) => { let h = 2166136261 >>> 0;
+  const s = String(str) + ':' + i;
+  for (let k = 0; k < s.length; k++) { h ^= s.charCodeAt(k); h = Math.imul(h, 16777619); }
+  return h >>> 0; };
+
+const FA = '۰۱۲۳۴۵۶۷۸۹';
+const faDigits = (n) => String(n).replace(/\d/g, (d) => FA[+d]);
+
+const $ = (id) => document.getElementById(id);
+
+/* show: one writer per element (opacity + transform), hides when dead */
+const show = (el, o, tx = 0, ty = 0, sc = 1) => {
+  el.style.opacity = o.toFixed(4);
+  el.style.transform = `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px)` +
+    (sc !== 1 ? ` scale(${sc.toFixed(4)})` : '');
+  el.style.display = o <= 0.004 ? 'none' : '';
+};
+
+/* enter from the right (RTL), exit to the left */
+const cardIO = (el, t, t0, t1, dIn = 0.5, dOut = 0.24, dist = 46) => {
+  const kIn = expoOut(seg(t, t0, t0 + dIn));
+  const kOut = cubicIn(seg(t, t1, t1 + dOut));
+  show(el, Math.min(kIn, 1 - kOut), (1 - kIn) * dist - kOut * dist * 0.85);
+};
+/* springy pop-in (pills, chips, nodes) */
+const pop = (el, t, t0, w = 22, z = 0.82) => {
+  const s = spring(t - t0, w, z);
+  show(el, clamp(s * 2.6), 0, 0, 0.86 + 0.14 * s);
+};
+
+/* ---- baked waveform data (once at load, deterministic) ---- */
+const BARS = 46, BW = 860, BH = 210;
+const wRnd = rng(hashSeed('reel-clean-wave', 11));
+const waveH = [];
+for (let i = 0; i < BARS; i++) {
+  let h = 0.22 + 0.78 * Math.abs(Math.sin(i * 0.62 + 1.3)) * (0.55 + 0.45 * wRnd());
+  if (i >= 15 && i <= 19) h *= 0.12;   /* silence band 1 */
+  if (i >= 30 && i <= 33) h *= 0.12;   /* silence band 2 */
+  waveH.push(clamp(h, 0.05, 1));
+}
+
+/* ---- stepper geometry (computed from layout once fonts are ready) ---- */
+let stepY = [0, 0, 0, 0]; /* dot-center Y of each row, relative to .steps */
+function measureSteps() {
+  const rows = [$('st1'), $('st2'), $('st3'), $('st4')];
+  const base = rows[0].offsetTop;
+  stepY = rows.map((r) => r.offsetTop - base + r.offsetHeight / 2);
+  $('sline').style.top = stepY[0].toFixed(1) + 'px';
+}
+
+/* ============================================================
+   seek(t) — the one clock
+   ============================================================ */
+window.seek = (tSrc) => {
+  const t = tSrc / TSCALE;
+  /* site dot-wave clock: count += 0.1 per frame @60fps -> count = t*6 on wall clock */
+  window.__waveCount = tSrc * 6;
+  if (window.__waveRender) window.__waveRender();
+  /* live-ambient: progress hairline (right → left) */
+  $('progress').firstElementChild.style.width =
+    (100 * clamp(t / MDUR)).toFixed(3) + '%';
+
+  /* ---------- H hook (pre-rolled: ~99% landed at t=0) ---------- */
+  cardIO($('hook'), t, -0.35, 12.90, 0.5, 0.24, 40);
+  $('hookRule').style.width = (240 * expoOut(seg(t, 0.10, 0.60))).toFixed(1) + 'px';
+  const l3 = expoOut(seg(t, 2.10, 2.60));
+  const l3Out = 1 - cubicIn(seg(t, 6.95, 7.30));
+  show($('hookL3'), l3 * l3Out, (1 - l3) * 34 - (1 - l3Out) * 30);
+  const tagS = spring(t - 7.05, 20, 0.85);
+  show($('hookTag'), clamp(tagS * 2.2), (1 - tagS) * 26, 0, 0.92 + 0.08 * tagS);
+
+  /* ---------- T1 thesis ---------- */
+  cardIO($('thesis'), t, 13.45, 20.45, 0.45, 0.22, 34);
+
+  /* ---------- C1 FFmpeg engine ---------- */
+  cardIO($('ffmpeg'), t, 21.70, 34.80);
+  pop($('fp1'), t, 26.80);
+  pop($('fp2'), t, 28.30);
+  pop($('fp3'), t, 29.80);
+  pop($('fp4'), t, 31.30);
+
+  /* ---------- C2 AI ↔ FFmpeg ---------- */
+  cardIO($('aicmd'), t, 36.45, 43.25, 0.45, 0.22, 36);
+  $('acConn').style.transform = `scaleX(${expoOut(seg(t, 37.30, 38.00)).toFixed(4)})`;
+  pop($('ac2'), t, 37.60);
+
+  /* ---------- C3 probe ---------- */
+  cardIO($('probe'), t, 44.00, 57.20);
+  pop($('pc1'), t, 45.00);
+  pop($('pc2'), t, 46.20);
+  /* FPS chip washes accent when he says «ویدیوم ۳۰ فریمه», stays until phase B */
+  const fpsK = expoOut(seg(t, 49.30, 49.90));
+  $('pc2').classList.toggle('accwash', fpsK > 0.5 && t < 52.35);
+  const inB = t >= 52.40;
+  const aOut = 1 - seg(t, 52.35, 52.55);
+  $('probeA').style.display = (!inB && aOut > 0.004) ? '' : 'none';
+  if (!inB) show($('probeA'), aOut, seg(t, 52.35, 52.55) * -24);
+  $('probeB').style.display = inB ? '' : 'none';
+  if (inB) {
+    const bIn = expoOut(seg(t, 52.50, 52.95));
+    show($('probeB'), bIn, (1 - bIn) * 26);
+    $('eqN').textContent = faDigits(Math.round(countUp(0, 600, t, 52.90, 1.40)));
+  }
+
+  /* ---------- C4 waveform ---------- */
+  cardIO($('wave'), t, 58.30, 67.45);
+  drawWave(t);
+
+  /* ---------- C5 sound → text ---------- */
+  cardIO($('srtm'), t, 68.20, 71.90, 0.45, 0.22, 36);
+  const barG = seg(t, 68.45, 69.20);
+  [...$('sBars').children].forEach((b, i) => {
+    const k = expoOut(seg(t, 68.45 + i * 0.07, 68.70 + i * 0.07));
+    b.style.height = (4 + 46 * k * [0.5, 0.95, 0.65, 1, 0.55][i]).toFixed(1) + 'px';
+  });
+  $('sArrow').style.opacity = (0.4 + 0.6 * barG).toFixed(3);
+  [...$('sLines').children].forEach((l, i) => {
+    const k = expoOut(seg(t, 69.35 + i * 0.14, 69.75 + i * 0.14));
+    l.style.width = ([104, 150, 78][i] * k).toFixed(1) + 'px';
+  });
+  pop($('sChip'), t, 68.90);
+
+  /* ---------- C6 pipeline ---------- */
+  cardIO($('pipe'), t, 73.00, 93.85);
+  pop($('st1'), t, 73.70, 20, 0.85);
+  pop($('st2'), t, 79.00, 20, 0.85);
+  pop($('st3'), t, 85.00, 20, 0.85);
+  pop($('st4'), t, 90.80, 20, 0.85);
+  /* connector grows from node 1 down to the last active node */
+  const marks = [73.70, 79.00, 85.00, 90.80];
+  let lineY = stepY[0];
+  for (let i = 0; i < 3; i++) {
+    lineY += (stepY[i + 1] - stepY[i]) * expoOut(seg(t, marks[i] + 0.25, marks[i] + 0.85));
+  }
+  $('sline').style.height = Math.max(0, lineY - stepY[0]).toFixed(1) + 'px';
+  $('sline').style.opacity = seg(t, 73.85, 74.05).toFixed(3);
+
+  /* ---------- C7 compare ---------- */
+  const slam = expoOut(seg(t, 94.70, 95.05));
+  show($('cmp'), Math.min(slam, 1 - cubicIn(seg(t, 102.20, 102.45))),
+       0, 0, 1.045 - 0.045 * slam);
+  pop($('cmpA'), t, 94.90, 18, 0.9);
+  pop($('cmpB'), t, 95.80, 20, 0.85);
+  /* check draws */
+  const ck = seg(t, 97.90, 98.35);
+  const cp = $('checkPath');
+  const L = 34; /* approximate path length */
+  cp.style.strokeDasharray = String(L);
+  cp.style.strokeDashoffset = String(L * (1 - ease(ck)));
+  pop($('cmpSup'), t, 99.50, 16, 0.9);
+
+  /* ---------- C8 skills ---------- */
+  cardIO($('skills'), t, 103.10, 106.35, 0.42, 0.2, 32);
+
+  /* ---------- C9 meta ---------- */
+  cardIO($('meta'), t, 106.90, 112.45, 0.45, 0.22, 36);
+  pop($('glmChip'), t, 107.60);
+
+  /* ---------- E1 brand ---------- */
+  const br = expoOut(seg(t, 116.90, 117.50));
+  show($('brandPill'), br, 0, (1 - br) * 26);
+};
+
+/* ---- waveform painter ---- */
+const wctx = $('wcanvas').getContext('2d');
+function drawWave(t) {
+  const bw = 12, gap = (BW - BARS * bw) / (BARS - 1);
+  wctx.clearRect(0, 0, BW, BH);
+  const mid = BH / 2;
+  for (let i = 0; i < BARS; i++) {
+    const k = expoOut(seg(t, 58.85 + i * 0.022, 59.15 + i * 0.022));
+    if (k <= 0) continue;
+    const h = waveH[i] * k * (BH - 26);
+    const silent = (i >= 15 && i <= 19) || (i >= 30 && i <= 33);
+    wctx.fillStyle = silent ? 'rgba(255,255,255,0.26)' : 'rgba(255,255,255,0.94)';
+    const x = BW - (i + 1) * bw - i * gap; /* RTL: first bar at the right */
+    wctx.beginPath();
+    const r = Math.min(5, bw / 2);
+    wctx.roundRect(x, mid - h / 2, bw, h, r);
+    wctx.fill();
+  }
+  /* silence brackets + label */
+  const marks = [[15, 19, 62.60], [30, 33, 64.40]];
+  wctx.font = '600 26px Vazirmatn';
+  wctx.textAlign = 'center';
+  for (const [a, b, t0] of marks) {
+    const k = expoOut(seg(t, t0, t0 + 0.35));
+    if (k <= 0) continue;
+    const x1 = BW - (b + 1) * bw - b * gap - 4;
+    const x2 = BW - a * bw - (a - 1) * gap + 4;
+    const y = BH - 12;
+    wctx.strokeStyle = `rgba(85,230,165,${(0.9 * k).toFixed(3)})`;
+    wctx.lineWidth = 3;
+    wctx.beginPath();
+    wctx.moveTo(x1, y - 10); wctx.lineTo(x1, y); wctx.lineTo(x2, y); wctx.lineTo(x2, y - 10);
+    wctx.stroke();
+    wctx.fillStyle = `rgba(255,255,255,${(0.75 * k).toFixed(3)})`;
+    wctx.fillText('سکوت', (x1 + x2) / 2, y - 16);
+  }
+}
+
+/* ---- preview harness (not used by the renderer, which passes ?render) ---- */
+const params = new URLSearchParams(location.search);
+if (!params.has('render')) {
+  const fit = () => {
+    const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+    $('stage').style.transformOrigin = '0 0';
+    $('stage').style.transform = `scale(${s})`;
+    $('stage').style.left = ((innerWidth - 1080 * s) / 2) + 'px';
+  };
+  addEventListener('resize', fit); fit();
+  let playing = false, offset = 0, startAt = 0, raf = 0;
+  const tick = () => {
+    offset = playing ? (offset + (performance.now() - startAt) / 1000) : offset;
+    startAt = performance.now();
+    window.seek(((offset % window.VIDEO.duration) + window.VIDEO.duration) % window.VIDEO.duration);
+    raf = requestAnimationFrame(tick);
+  };
+  addEventListener('keydown', (e) => {
+    if (e.key === ' ') { playing = !playing; startAt = performance.now(); cancelAnimationFrame(raf); tick(); }
+    if (e.key === 'ArrowRight') { offset += 0.2; window.seek(offset); }
+    if (e.key === 'ArrowLeft') { offset -= 0.2; window.seek(offset); }
+  });
+  window.seek(0); tick();
+} else {
+  document.fonts.ready.then(() => { measureSteps(); window.seek(0); });
+  const t0 = Number(params.get('t') || 0);
+  if (t0 > 0) window.seek(t0);
+}
+window.seek(0);
+</script>
+<script>@@BG_SCRIPTS@@</script>
+</body>
+</html>
