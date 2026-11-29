@@ -49,8 +49,6 @@ export interface Business {
   accent: string;
   /** 1:1 logo slot fed from assets/images/logos at build time. */
   logo?: string;
-  /** Grid emphasis on large screens. */
-  feature?: boolean;
 }
 
 export interface Collaboration {

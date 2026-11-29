@@ -25,7 +25,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
-  icons: { icon: '/icon.svg' },
+  icons: {
+    icon: ['/icon.svg', '/favicon-64.png'],
+    shortcut: '/favicon.ico',
+    apple: '/apple-icon.png',
+  },
   alternates: { canonical: '/' },
   openGraph: {
     type: 'profile',

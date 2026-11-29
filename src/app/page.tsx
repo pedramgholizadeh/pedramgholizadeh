@@ -8,6 +8,7 @@ import { Contact } from '@/components/sections/Contact';
 import { Footer } from '@/components/sections/Footer';
 import { SiteNav } from '@/components/navigation/SiteNav';
 import { CustomCursor } from '@/components/interactions/CustomCursor';
+import { LinkClickSound } from '@/components/interactions/LinkClickSound';
 import { ScrollExperience } from '@/components/interactions/ScrollExperience';
 import { WorkspaceLayer } from '@/components/scene/WorkspaceLayer';
 
@@ -20,6 +21,7 @@ export default function Home() {
       <WorkspaceLayer />
       <ScrollExperience />
       <CustomCursor />
+      <LinkClickSound />
       <SiteNav />
       <main id="main" className="relative z-10">
         <Hero />

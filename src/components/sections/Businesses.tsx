@@ -11,18 +11,11 @@ import type { Business } from '@/types';
 type MotifProps = {
   visual: Business['visual'];
   accent: string;
-  featured: boolean;
   className?: string;
 };
 
-/** A distinct, hand-drawn motif for every product — used until a logo is added. */
-function ProductMotif({ visual, accent, featured, className }: MotifProps) {
-  const dimensions =
-    className ??
-    (featured
-      ? 'h-[clamp(104px,17vw,180px)] w-[clamp(104px,17vw,180px)]'
-      : 'h-[clamp(64px,8vw,96px)] w-[clamp(64px,8vw,96px)]');
-
+/** One line-art language shared by every product slot. */
+function ProductMotif({ visual, accent, className }: MotifProps) {
   return (
     <svg
       viewBox="0 0 120 120"
@@ -32,7 +25,7 @@ function ProductMotif({ visual, accent, featured, className }: MotifProps) {
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={cn('shrink-0 text-ivory/25', dimensions)}
+      className={cn('shrink-0 text-ivory/25', className)}
     >
       {visual === 'studio' ? (
         <>
@@ -127,14 +120,7 @@ function ProductMotif({ visual, accent, featured, className }: MotifProps) {
   );
 }
 
-/** Four products: 7+5 / 5+7 on large screens, 3+3 on tablets. */
-const columnSpans = [
-  'sm:col-span-2 md:col-span-3 lg:col-span-7',
-  'sm:col-span-1 md:col-span-3 lg:col-span-5',
-  'sm:col-span-1 md:col-span-3 lg:col-span-5',
-  'sm:col-span-2 md:col-span-3 lg:col-span-7',
-];
-
+/** Four identical cards: one shape, one slot size, one hierarchy. */
 export function Businesses() {
   const { t, data } = useI18n();
 
@@ -165,54 +151,30 @@ export function Businesses() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-6 lg:grid-cols-12 lg:gap-4">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {data.businesses.map((business, index) => {
-            const featured = business.feature === true;
             const number = String(index + 1).padStart(2, '0');
 
             return (
-              <Reveal
-                key={business.id}
-                delay={Math.min(index, 6) * 0.05}
-                className={cn('h-full', columnSpans[index % columnSpans.length])}
-              >
-                <TiltCard className="h-full" intensity={featured ? 3 : 5}>
+              <Reveal key={business.id} delay={Math.min(index, 6) * 0.05} className="h-full">
+                <TiltCard className="h-full" intensity={4}>
                   <a
                     href={business.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${business.name} — ${business.description} ${t.businesses.opensNewTab}`}
-                    className={cn(
-                      'panel group relative flex h-full flex-col justify-between overflow-hidden transition-[border-color,box-shadow] duration-500',
-                      'hover:border-gold/30 hover:shadow-[0_18px_60px_-40px_rgba(212,175,55,0.45)]',
-                      'focus-visible:outline-none focus-visible:border-gold/70 focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-deep',
-                      featured ? 'min-h-[296px] p-6 md:min-h-[380px] md:p-10' : 'min-h-[190px] p-5 md:p-6',
-                    )}
+                    className="panel group relative flex h-full min-h-[286px] flex-col justify-between overflow-hidden p-5 transition-[border-color,box-shadow] duration-500 hover:border-gold/30 hover:shadow-[0_18px_60px_-40px_rgba(212,175,55,0.45)] focus-visible:outline-none focus-visible:border-gold/70 focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-deep md:min-h-[320px] md:p-6"
                   >
-                    <div className={cn('relative z-10 flex items-start justify-between gap-4', featured && 'md:max-w-[44%]')}>
-                      <span className={cn('label-mono', featured && '!text-gold/70')}>{number}</span>
+                    <div className="relative z-10 flex items-start justify-between gap-4">
+                      <span className="label-mono !text-gold/70">{number}</span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className={cn(
-                          'shrink-0 text-ivory/35 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold',
-                          featured ? 'h-5 w-5' : 'h-4 w-4',
-                        )}
+                        className="h-4 w-4 shrink-0 text-ivory/35 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
                       />
                     </div>
 
-                    <div
-                      aria-hidden="true"
-                      className={cn(
-                        'pointer-events-none absolute',
-                        featured ? 'end-5 top-6 md:end-10 md:top-8' : 'end-4 top-8 md:end-5',
-                      )}
-                    >
-                      <div
-                        className={cn(
-                          'flex aspect-square items-center justify-center overflow-hidden border border-ivory/10 bg-ivory/[0.015] p-3',
-                          featured ? 'w-[clamp(88px,13vw,140px)]' : 'w-[clamp(72px,10vw,104px)]',
-                        )}
-                      >
+                    <div aria-hidden="true" className="pointer-events-none absolute end-5 top-5 md:end-6 md:top-6">
+                      <div className="flex aspect-square w-[clamp(76px,8vw,108px)] items-center justify-center overflow-hidden border border-ivory/10 bg-ivory/[0.015] p-3">
                         {business.logo ? (
                           <img
                             src={business.logo}
@@ -225,25 +187,17 @@ export function Businesses() {
                           <ProductMotif
                             visual={business.visual}
                             accent={business.accent}
-                            featured={featured}
                             className="h-full w-full"
                           />
                         )}
                       </div>
                     </div>
 
-                    <div className={cn('relative z-10', featured ? 'mt-16 max-w-full md:mt-24 md:max-w-[56%]' : 'mt-12 pr-12')}>
-                      <h3
-                        className={cn(
-                          'font-display leading-none tracking-tightest text-ivory transition-colors duration-500 group-hover:text-[#F3EFE4]',
-                          featured
-                            ? 'text-[clamp(1.9rem,4.4vw,3.5rem)]'
-                            : 'text-[clamp(1.15rem,2vw,1.65rem)]',
-                        )}
-                      >
+                    <div className="relative z-10 mt-20 min-w-0">
+                      <h3 className="font-display text-[clamp(1.35rem,2.2vw,1.9rem)] leading-none tracking-tightest text-ivory transition-colors duration-500 group-hover:text-[#F3EFE4]">
                         {business.name}
                       </h3>
-                      <p className={cn('mt-3 leading-relaxed text-ivory/55', featured ? 'text-sm md:text-base' : 'text-[0.8125rem]')}>
+                      <p className="mt-3 text-[0.8125rem] leading-relaxed text-ivory/55 md:text-sm">
                         {business.description}
                       </p>
                     </div>

@@ -4,9 +4,8 @@ import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * Pure-CSS atmosphere shown while WebGL loads or when it is unavailable.
- * A single right-side opening, drifting haze and a blurred lamp silhouette —
- * no four-pane grid and no literal icon geometry.
+ * Pure-CSS shallow water shown while WebGL loads or when it is unavailable.
+ * Aggregate and the faint finish names sit below a rippling dark surface.
  */
 export function SceneFallback({ className }: { className?: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -15,6 +14,9 @@ export function SceneFallback({ className }: { className?: string }) {
     const element = root.current;
     if (!element) return;
     element.style.setProperty('--fallback-wind', '0.08');
+    element.style.setProperty('--fallback-pointer-x', '0');
+    element.style.setProperty('--fallback-pointer-y', '0.3');
+    element.style.setProperty('--fallback-scroll', '0');
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -22,6 +24,14 @@ export function SceneFallback({ className }: { className?: string }) {
     let lastY = window.scrollY;
     let lastTime = performance.now();
     let frame = 0;
+
+    const onPointerMove = (event: PointerEvent) => {
+      const x = (event.clientX / window.innerWidth) * 2 - 1;
+      const y = -((event.clientY / window.innerHeight) * 2 - 1);
+      element.style.setProperty('--fallback-pointer-x', x.toFixed(3));
+      element.style.setProperty('--fallback-pointer-y', y.toFixed(3));
+      velocity = Math.min(1, velocity + 0.09);
+    };
 
     const onScroll = () => {
       const now = performance.now();
@@ -36,13 +46,16 @@ export function SceneFallback({ className }: { className?: string }) {
     const tick = () => {
       velocity *= 0.94;
       element.style.setProperty('--fallback-wind', (0.08 + velocity * 0.92).toFixed(3));
+      element.style.setProperty('--fallback-scroll', velocity.toFixed(3));
       frame = window.requestAnimationFrame(tick);
     };
 
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     frame = window.requestAnimationFrame(tick);
 
     return () => {
+      window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('scroll', onScroll);
       window.cancelAnimationFrame(frame);
     };
@@ -54,27 +67,12 @@ export function SceneFallback({ className }: { className?: string }) {
       className={cn('scene-root fixed inset-0 z-0 overflow-hidden bg-[#050607]', className)}
       aria-hidden="true"
     >
-      <div className="fallback-smoke fallback-smoke-a" />
-      <div className="fallback-smoke fallback-smoke-b" />
-
-      <div className="fallback-window">
-        <div className="fallback-glass" />
-        <div className="fallback-fog" />
-        <div className="fallback-curtain" />
-        <div className="fallback-window-frame" />
-      </div>
-
-      <div className="fallback-lamp">
-        <span className="fallback-lamp-shade" />
-        <span className="fallback-lamp-stem" />
-        <span className="fallback-lamp-base" />
-      </div>
+      <div className="fallback-water" />
+      <div className="fallback-ripple fallback-ripple-a" />
+      <div className="fallback-ripple fallback-ripple-b" />
 
       <div className="atmosphere-layer">
         <div className="atmosphere-haze" />
-        <div className="atmosphere-ray atmosphere-ray-a" />
-        <div className="atmosphere-ray atmosphere-ray-b" />
-        <div className="atmosphere-ray atmosphere-ray-c" />
         <div className="atmosphere-vignette" />
       </div>
 

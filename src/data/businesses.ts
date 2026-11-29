@@ -8,7 +8,6 @@ export const businesses: Business[] = [
     description: 'Creative agency for web design, development, SEO and digital growth.',
     visual: 'studio',
     accent: '#D4AF37',
-    feature: true,
   },
   {
     id: 'webirox',

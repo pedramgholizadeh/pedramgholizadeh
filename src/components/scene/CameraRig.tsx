@@ -10,28 +10,27 @@ import type { SectionId } from '@/types';
 type Shot = { position: [number, number, number]; lookAt: [number, number, number] };
 
 /**
- * One physical vantage point per section, all looking into the same right-side
- * window. Movement is deliberately small so the room never jumps or becomes a
- * separate background per section.
+ * One vantage point per section, always looking down into the same wet surface.
+ * Movement stays small: the water reacts to input, the camera only settles.
  */
 const desktopShots: Record<SectionId, Shot> = {
-  hero: { position: [0, 1.65, 6.2], lookAt: [1.95, 2.55, -4.8] },
-  about: { position: [-0.12, 1.52, 5.85], lookAt: [1.85, 2.45, -4.8] },
-  experience: { position: [-0.3, 1.7, 5.5], lookAt: [1.75, 2.6, -4.8] },
-  businesses: { position: [0.22, 1.58, 5.65], lookAt: [2.05, 2.4, -4.8] },
-  collaborations: { position: [-0.18, 1.62, 6], lookAt: [1.8, 2.5, -4.8] },
-  github: { position: [0, 1.72, 5.9], lookAt: [1.9, 2.5, -4.8] },
-  contact: { position: [0, 1.68, 6.5], lookAt: [1.95, 2.55, -4.8] },
+  hero: { position: [0, 6.4, 5.6], lookAt: [0, 0, 0] },
+  about: { position: [-0.18, 6.25, 5.45], lookAt: [0.12, 0, 0.05] },
+  experience: { position: [0.16, 6.5, 5.35], lookAt: [-0.08, 0, -0.1] },
+  businesses: { position: [-0.12, 6.3, 5.6], lookAt: [0.14, 0, 0.02] },
+  collaborations: { position: [0.14, 6.45, 5.45], lookAt: [-0.12, 0, -0.05] },
+  github: { position: [-0.06, 6.55, 5.3], lookAt: [0.08, 0, -0.08] },
+  contact: { position: [0.04, 6.35, 5.75], lookAt: [-0.04, 0, 0.06] },
 };
 
 const mobileShots: Record<SectionId, Shot> = {
-  hero: { position: [0, 1.68, 6.3], lookAt: [0.72, 2.5, -4.8] },
-  about: { position: [-0.06, 1.56, 6.05], lookAt: [0.66, 2.45, -4.8] },
-  experience: { position: [-0.12, 1.72, 5.85], lookAt: [0.62, 2.58, -4.8] },
-  businesses: { position: [0.08, 1.6, 5.95], lookAt: [0.78, 2.42, -4.8] },
-  collaborations: { position: [-0.08, 1.64, 6.15], lookAt: [0.68, 2.5, -4.8] },
-  github: { position: [0, 1.74, 6.05], lookAt: [0.7, 2.5, -4.8] },
-  contact: { position: [0, 1.7, 6.55], lookAt: [0.72, 2.55, -4.8] },
+  hero: { position: [0, 6.8, 5.2], lookAt: [0, 0, 0] },
+  about: { position: [-0.08, 6.65, 5.1], lookAt: [0.06, 0, 0.02] },
+  experience: { position: [0.08, 6.9, 5], lookAt: [-0.05, 0, -0.04] },
+  businesses: { position: [-0.06, 6.7, 5.25], lookAt: [0.07, 0, 0.01] },
+  collaborations: { position: [0.07, 6.85, 5.1], lookAt: [-0.06, 0, -0.03] },
+  github: { position: [-0.03, 6.95, 4.95], lookAt: [0.04, 0, -0.04] },
+  contact: { position: [0.02, 6.75, 5.35], lookAt: [-0.02, 0, 0.03] },
 };
 
 interface CameraRigProps {
@@ -58,10 +57,10 @@ export function CameraRig({ reducedMotion, finePointer, mobile }: CameraRigProps
     }
 
     const dt = Math.min(delta, 0.05);
-    const parallaxX = finePointer && sceneState.engaged ? sceneState.pointerX * 0.075 : 0;
-    const parallaxY = finePointer && sceneState.engaged ? sceneState.pointerY * 0.045 : 0;
-    const driftX = Math.sin(state.clock.elapsedTime * 0.1) * 0.018;
-    const driftY = Math.cos(state.clock.elapsedTime * 0.08) * 0.012;
+    const parallaxX = finePointer && sceneState.engaged ? sceneState.pointerX * 0.06 : 0;
+    const parallaxY = finePointer && sceneState.engaged ? sceneState.pointerY * 0.035 : 0;
+    const driftX = Math.sin(state.clock.elapsedTime * 0.09) * 0.015;
+    const driftY = Math.cos(state.clock.elapsedTime * 0.07) * 0.01;
 
     desired.current.set(
       shot.position[0] + parallaxX + driftX,
@@ -69,8 +68,8 @@ export function CameraRig({ reducedMotion, finePointer, mobile }: CameraRigProps
       shot.position[2],
     );
     desiredLook.current.set(
-      shot.lookAt[0] + parallaxX * 0.3 + sceneState.pointerVX * 0.01,
-      shot.lookAt[1] + parallaxY * 0.26,
+      shot.lookAt[0] + parallaxX * 0.28 + sceneState.pointerVX * 0.008,
+      shot.lookAt[1] + parallaxY * 0.22,
       shot.lookAt[2],
     );
 

@@ -8,7 +8,8 @@ import { useWebGLSupport } from '@/hooks/useWebGLSupport';
 import { useSceneInput } from '@/hooks/useSceneInput';
 import { SceneFallback } from './SceneFallback';
 import { CameraRig } from './CameraRig';
-import { Room } from './Room';
+import { SmokeVeil } from './SmokeVeil';
+import { WetGround } from './WetGround';
 import { SceneDynamics } from './SceneDynamics';
 
 export default function WorkspaceCanvas() {
@@ -46,28 +47,26 @@ export default function WorkspaceCanvas() {
         frameloop={reducedMotion || !tabVisible ? 'demand' : 'always'}
         dpr={1}
         shadows={false}
-        camera={{ position: [0, 1.65, 6.2], fov: 45, near: 0.1, far: 60 }}
+        camera={{ position: [0, 6.4, 5.6], fov: 48, near: 0.1, far: 60 }}
         gl={{ antialias: false, powerPreference: 'high-performance', alpha: false }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 0.72;
+          gl.toneMappingExposure = 0.86;
         }}
       >
         <color attach="background" args={['#050607']} />
-        <fog attach="fog" args={['#050607', 10, 28]} />
+        <fog attach="fog" args={['#050607', 16, 34]} />
         <Suspense fallback={null}>
           <SceneDynamics reducedMotion={reducedMotion} />
           <FrameBudget mobile={mobile} onDegrade={onDegrade} />
           <CameraRig reducedMotion={reducedMotion} finePointer={finePointer} mobile={mobile} />
-          <Room mobile={mobile} reducedMotion={reducedMotion} />
+          <WetGround mobile={mobile} reducedMotion={reducedMotion} />
+          <SmokeVeil reducedMotion={reducedMotion} />
         </Suspense>
       </Canvas>
 
       <div className="atmosphere-layer" aria-hidden="true">
         <div className="atmosphere-haze" />
-        <div className="atmosphere-ray atmosphere-ray-a" />
-        <div className="atmosphere-ray atmosphere-ray-b" />
-        <div className="atmosphere-ray atmosphere-ray-c" />
         <div className="atmosphere-vignette" />
       </div>
 
