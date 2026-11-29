@@ -90,7 +90,7 @@ export function Hero() {
 
           <aside
             data-reveal
-            className="hidden shrink-0 border-l border-ivory/15 pl-8 lg:block"
+            className="hidden shrink-0 border-s border-ivory/15 ps-8 lg:block"
             aria-label={t.hero.atAGlance}
           >
             <p className="label-mono">{t.hero.coordinates}</p>

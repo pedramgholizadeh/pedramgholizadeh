@@ -12,7 +12,6 @@ export const navigation: NavItem[] = [
   { id: 'experience', label: 'Journey', index: '03' },
   { id: 'businesses', label: 'Built', index: '04' },
   { id: 'collaborations', label: 'Together', index: '05' },
-  { id: 'experiments', label: 'Beyond', index: '06' },
-  { id: 'github', label: 'Open Source', index: '07' },
-  { id: 'contact', label: 'Contact', index: '08' },
+  { id: 'github', label: 'Open Source', index: '06' },
+  { id: 'contact', label: 'Contact', index: '07' },
 ];

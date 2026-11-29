@@ -1,9 +1,8 @@
 import type { Repository } from '@/types';
 
 /**
- * Snapshot from the existing website (generated 2026-11-19).
- * Keep this file as the single source of truth for the GitHub section.
- * Refresh manually or with a small script hitting the GitHub API.
+ * Curated open-source repositories. This file is the single source of truth
+ * for the Open Source section; refresh manually when the list changes.
  */
 export const githubProfileUrl = 'https://github.com/pedramgholizadeh';
 
@@ -12,42 +11,10 @@ export const repositories: Repository[] = [
     name: 'curated-skills',
     url: 'https://github.com/pedramgholizadeh/curated-skills',
     description:
-      'A curated collection of AI agent skills, tools, and workflows I personally use and recommend. Open source, practical, and continuously evolving.',
+      'A curated collection of AI agent skills, tools, and workflows I personally use and recommend.',
     language: 'Python',
     stars: 34,
     updated: '2026-11-03',
-  },
-  {
-    name: 'PersianNationalCodeGenerator',
-    url: 'https://github.com/pedramgholizadeh/PersianNationalCodeGenerator',
-    description: 'Check Persian national codes and generate test national codes.',
-    language: 'HTML',
-    stars: 14,
-    updated: '2023-07-01',
-  },
-  {
-    name: 'ToshiMoshi-Bot',
-    url: 'https://github.com/pedramgholizadeh/ToshiMoshi-Bot',
-    description: 'A simple Telegram bot inspired by tap-to-earn games.',
-    language: 'PHP',
-    stars: 7,
-    updated: '2024-07-07',
-  },
-  {
-    name: 'chat-deepseek-rtl-fixer-chrome',
-    url: 'https://github.com/pedramgholizadeh/chat-deepseek-rtl-fixer-chrome',
-    description: 'Chrome extension: RTL Fixer.',
-    language: 'JavaScript',
-    stars: 1,
-    updated: '2025-01-27',
-  },
-  {
-    name: 'WordPress-AutoLogin-Service',
-    url: 'https://github.com/pedramgholizadeh/WordPress-AutoLogin-Service',
-    description: 'Entry point that logs a user in automatically.',
-    language: 'PHP',
-    stars: 1,
-    updated: '2024-06-12',
   },
   {
     name: 'borogame-macos',
@@ -59,14 +26,6 @@ export const repositories: Repository[] = [
     updated: '2026-11-19',
   },
   {
-    name: 'shabdiz-app',
-    url: 'https://github.com/pedramgholizadeh/shabdiz-app',
-    description: 'Flutter application for the Shabdiz service.',
-    language: 'HTML',
-    stars: 0,
-    updated: '2026-11-11',
-  },
-  {
     name: 'ai-agentic-video-studio',
     url: 'https://github.com/pedramgholizadeh/ai-agentic-video-studio',
     description:
@@ -74,6 +33,22 @@ export const repositories: Repository[] = [
     language: 'JavaScript',
     stars: 0,
     updated: '2026-11-09',
+  },
+  {
+    name: 'build123d',
+    url: 'https://github.com/pedramgholizadeh/build123d',
+    description: 'Parametric CAD scripting and modeling experiments with build123d.',
+    language: 'Python',
+    stars: 0,
+    updated: '2026-11-30',
+  },
+  {
+    name: 'vibefarsiui-plus',
+    url: 'https://github.com/pedramgholizadeh/vibefarsiui-plus',
+    description: 'Persian-first UI components and tooling for faster interfaces.',
+    language: 'TypeScript',
+    stars: 0,
+    updated: '2026-11-30',
   },
   {
     name: 'himym-rewatch',
@@ -86,7 +61,7 @@ export const repositories: Repository[] = [
   {
     name: 'PayViro',
     url: 'https://github.com/pedramgholizadeh/PayViro',
-    description: 'Gateway Service for Payments.',
+    description: 'Gateway service for payments.',
     language: 'PHP',
     stars: 0,
     updated: '2026-10-27',
@@ -100,12 +75,12 @@ export const repositories: Repository[] = [
     updated: '2026-10-25',
   },
   {
-    name: 'webiro-laravel',
-    url: 'https://github.com/pedramgholizadeh/webiro-laravel',
-    description: 'Webiro services built on Laravel.',
-    language: 'PHP',
+    name: 'cf-tunnel-wizard-script',
+    url: 'https://github.com/pedramgholizadeh/cf-tunnel-wizard-script',
+    description: 'Wizard script for setting up Cloudflare tunnels.',
+    language: 'Shell',
     stars: 0,
-    updated: '2026-08-14',
+    updated: '2026-11-30',
   },
 ];
 
@@ -117,4 +92,5 @@ export const languageColors: Record<string, string> = {
   JavaScript: '#F1E05A',
   Java: '#B07219',
   TypeScript: '#3178C6',
+  Shell: '#89E051',
 };

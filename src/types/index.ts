@@ -4,7 +4,6 @@ export type SectionId =
   | 'experience'
   | 'businesses'
   | 'collaborations'
-  | 'experiments'
   | 'github'
   | 'contact';
 
@@ -17,11 +16,16 @@ export interface ExperienceEntry {
   location?: string;
 }
 
+export interface Skill {
+  name: string;
+  url: string;
+}
+
 export interface SkillGroup {
   id: string;
   title: string;
   description: string;
-  skills: string[];
+  skills: Skill[];
 }
 
 export type ProductVisual =
@@ -43,6 +47,8 @@ export interface Business {
   description: string;
   visual: ProductVisual;
   accent: string;
+  /** 1:1 logo slot fed from assets/images/logos at build time. */
+  logo?: string;
   /** Grid emphasis on large screens. */
   feature?: boolean;
 }
@@ -55,17 +61,7 @@ export interface Collaboration {
   technologies: string[];
   url: string;
   thumbnail?: string;
-  /** TRUE = clearly marked editable placeholder, not a claimed real project. */
   placeholder: boolean;
-}
-
-export interface Experiment {
-  id: string;
-  name: string;
-  url: string;
-  description: string;
-  year?: string;
-  accent: string;
 }
 
 export interface Repository {

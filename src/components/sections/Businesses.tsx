@@ -12,13 +12,16 @@ type MotifProps = {
   visual: Business['visual'];
   accent: string;
   featured: boolean;
+  className?: string;
 };
 
-/** A distinct, hand-drawn motif for every product — no imagery, no gradients. */
-function ProductMotif({ visual, accent, featured }: MotifProps) {
-  const dimensions = featured
-    ? 'h-[clamp(104px,17vw,180px)] w-[clamp(104px,17vw,180px)]'
-    : 'h-[clamp(64px,8vw,96px)] w-[clamp(64px,8vw,96px)]';
+/** A distinct, hand-drawn motif for every product — used until a logo is added. */
+function ProductMotif({ visual, accent, featured, className }: MotifProps) {
+  const dimensions =
+    className ??
+    (featured
+      ? 'h-[clamp(104px,17vw,180px)] w-[clamp(104px,17vw,180px)]'
+      : 'h-[clamp(64px,8vw,96px)] w-[clamp(64px,8vw,96px)]');
 
   return (
     <svg
@@ -124,18 +127,12 @@ function ProductMotif({ visual, accent, featured }: MotifProps) {
   );
 }
 
-/** Column rhythm: 7+5 / 4+3+5 / 5+4+3 / 4+5 — the last row intentionally breathes. */
+/** Four products: 7+5 / 5+7 on large screens, 3+3 on tablets. */
 const columnSpans = [
-  'sm:col-span-2 md:col-span-6 lg:col-span-7',
+  'sm:col-span-2 md:col-span-3 lg:col-span-7',
   'sm:col-span-1 md:col-span-3 lg:col-span-5',
-  'sm:col-span-1 md:col-span-3 lg:col-span-4',
-  'sm:col-span-1 md:col-span-3 lg:col-span-3',
   'sm:col-span-1 md:col-span-3 lg:col-span-5',
-  'sm:col-span-1 md:col-span-2 lg:col-span-5',
-  'sm:col-span-1 md:col-span-2 lg:col-span-4',
-  'sm:col-span-1 md:col-span-2 lg:col-span-3',
-  'sm:col-span-1 md:col-span-3 lg:col-span-4',
-  'sm:col-span-1 md:col-span-3 lg:col-span-5',
+  'sm:col-span-2 md:col-span-3 lg:col-span-7',
 ];
 
 export function Businesses() {
@@ -207,10 +204,32 @@ export function Businesses() {
                       aria-hidden="true"
                       className={cn(
                         'pointer-events-none absolute',
-                        featured ? 'right-5 top-6 md:right-10 md:top-8' : 'right-4 top-8 md:right-5',
+                        featured ? 'end-5 top-6 md:end-10 md:top-8' : 'end-4 top-8 md:end-5',
                       )}
                     >
-                      <ProductMotif visual={business.visual} accent={business.accent} featured={featured} />
+                      <div
+                        className={cn(
+                          'flex aspect-square items-center justify-center overflow-hidden border border-ivory/10 bg-ivory/[0.015] p-3',
+                          featured ? 'w-[clamp(88px,13vw,140px)]' : 'w-[clamp(72px,10vw,104px)]',
+                        )}
+                      >
+                        {business.logo ? (
+                          <img
+                            src={business.logo}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-contain"
+                          />
+                        ) : (
+                          <ProductMotif
+                            visual={business.visual}
+                            accent={business.accent}
+                            featured={featured}
+                            className="h-full w-full"
+                          />
+                        )}
+                      </div>
                     </div>
 
                     <div className={cn('relative z-10', featured ? 'mt-16 max-w-full md:mt-24 md:max-w-[56%]' : 'mt-12 pr-12')}>

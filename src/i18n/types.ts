@@ -3,7 +3,6 @@ import type {
   Business,
   Collaboration,
   ExperienceEntry,
-  Experiment,
   Repository,
   SkillGroup,
   SocialLink,
@@ -29,7 +28,6 @@ export interface Copy {
     journey: string;
     built: string;
     together: string;
-    beyond: string;
     openSource: string;
     contact: string;
   };
@@ -83,20 +81,9 @@ export interface Copy {
     eyebrow: string;
     title: string;
     description: string;
-    placeholderBadge: string;
     role: string;
     technologies: string;
     viewProject: string;
-    replacementNote: string;
-    linkDisabled: string;
-  };
-  experiments: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    experimentLabel: string;
-    visit: string;
-    curiosity: string;
   };
   github: {
     eyebrow: string;
@@ -141,7 +128,6 @@ export interface LocalizedData {
   skillGroups: SkillGroup[];
   businesses: Business[];
   collaborations: Collaboration[];
-  experiments: Experiment[];
   repositories: Repository[];
   social: SocialLink[];
 }

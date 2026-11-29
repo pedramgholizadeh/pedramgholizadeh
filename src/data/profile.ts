@@ -1,3 +1,6 @@
+const experienceStartYear = 2015;
+const experienceYears = Math.max(0, new Date().getUTCFullYear() - experienceStartYear);
+
 export const profile = {
   name: 'Pedram Gholizadeh',
   nameFa: 'پدرام قلیزاده',
@@ -13,8 +16,12 @@ export const profile = {
     "I'm a big believer in open source, dedicated to internet freedom, and committed to free expression.",
   ],
   stats: [
-    { value: '10+', label: 'Years of experience', note: 'Portfolio claim' },
-    { value: '50+', label: 'Clients worldwide', note: 'Portfolio claim' },
+    {
+      value: String(experienceYears),
+      label: 'Years of experience',
+      note: `Calculated from ${experienceStartYear}`,
+    },
+    { value: '84', label: 'Projects worldwide', note: 'As of 30 November 2026' },
   ],
   philosophy: {
     title: 'Engineering with imagination.',
@@ -33,7 +40,6 @@ export const sectionIds = [
   'experience',
   'businesses',
   'collaborations',
-  'experiments',
   'github',
   'contact',
 ] as const;

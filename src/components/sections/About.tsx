@@ -2,6 +2,7 @@
 
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { PortraitSlots } from '@/components/sections/PortraitSlots';
+import { ProfilePortrait } from '@/components/sections/ProfilePortrait';
 import { useI18n } from '@/i18n/LanguageProvider';
 
 export function About() {
@@ -34,6 +35,7 @@ export function About() {
                 <span key={role}>{role}</span>
               ))}
             </div>
+            <ProfilePortrait />
           </div>
 
           <div className="space-y-8 pt-2">
@@ -89,11 +91,15 @@ export function About() {
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-ivory/50">{group.description}</p>
                 <ul className="mt-8 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="group border border-ivory/10 bg-ivory/[0.015] px-3 py-2 text-[11px] tracking-[0.03em] text-ivory/60 transition-all duration-300 hover:border-gold/40 hover:bg-gold/[0.06] hover:text-ivory"
-                    >
-                      {skill}
+                    <li key={skill.name}>
+                      <a
+                        href={skill.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group block border border-ivory/10 bg-ivory/[0.015] px-3 py-2 text-[11px] tracking-[0.03em] text-ivory/60 transition-all duration-300 hover:border-gold/40 hover:bg-gold/[0.06] hover:text-ivory focus-visible:border-gold/70 focus-visible:text-ivory focus-visible:outline-none"
+                      >
+                        {skill.name}
+                      </a>
                     </li>
                   ))}
                 </ul>

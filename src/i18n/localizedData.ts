@@ -1,7 +1,7 @@
 import { businesses } from '@/data/businesses';
+import { businessLogos } from '@/data/logos.generated';
 import { collaborations } from '@/data/collaborations';
 import { experience } from '@/data/experience';
-import { experiments } from '@/data/experiments';
 import { navigation, type NavItem } from '@/data/navigation';
 import { profile } from '@/data/profile';
 import { repositories } from '@/data/repositories';
@@ -32,7 +32,6 @@ type NavLabelKey =
   | 'journey'
   | 'built'
   | 'together'
-  | 'beyond'
   | 'openSource'
   | 'contact';
 
@@ -42,7 +41,6 @@ const navLabelKeys: Record<NavItem['id'], NavLabelKey> = {
   experience: 'journey',
   businesses: 'built',
   collaborations: 'together',
-  experiments: 'beyond',
   github: 'openSource',
   contact: 'contact',
 };
@@ -75,7 +73,7 @@ const profileTexts: Record<
       title: 'مهندسی با تخیل.',
       body: 'بهترین کارها جایی شکل می‌گیرند که تفکر دقیق سیستمی با آزادی آزمایش روبهرو می‌شود. برای معماریای که دوام داشته باشد، رابط‌های کاملاً سنجیده و فناوری‌ایی که باز بماند، اهمیت قائلم.',
     },
-    statLabels: ['سال سابقه کار', 'مشتری در سراسر جهان'],
+    statLabels: ['سال سابقه کار', 'پروژه در سراسر جهان'],
     location: 'ایران',
     birthMonth: 'دسامبر',
   },
@@ -94,7 +92,7 @@ const profileTexts: Record<
       title: 'هندسةٌ بخيالٍ.',
       body: 'أفضل الأعمال تولد حيث يلتقي التفكير النظمي الصارم بحرية التجريب. أهتم ببنية تدوم، وواجهات مصمّمة بعناية، وتقنيات تبقى مفتوحة.',
     },
-    statLabels: ['سنة خبرة', 'عميل حول العالم'],
+    statLabels: ['سنة خبرة', 'مشروع حول العالم'],
     location: 'إيران',
     birthMonth: 'ديسمبر',
   },
@@ -114,7 +112,7 @@ const profileTexts: Record<
       title: 'Hayal gücüyle mühendislik.',
       body: 'En iyi işler, titiz sistem düşüncesinin deney özgürlüğüyle buluştuğu yerde ortaya çıkar. Kalıcı mimari, özenle tasarlanmış arayüzler ve açık kalan teknolojiler benim için önemli.',
     },
-    statLabels: ['yıllık deneyim', 'dünya çapında müşteri'],
+    statLabels: ['yıllık deneyim', 'dünya çapında proje'],
     location: 'İran',
     birthMonth: 'Aralık',
   },
@@ -284,40 +282,22 @@ const skillTexts: Record<
 
 const businessDescriptions: Record<TranslatedLocale, Record<string, string>> = {
   fa: {
-    webiro: 'استودیوی طراحی، توسعه و بازاریابی دیجیتال.',
-    webirox: 'دستیار هوشمند برای کسب‌وکار شما.',
-    hamkar: 'افزونه Chrome برای مدیریت تیم‌ها، پروژه‌ها و گفت‌وگوها.',
-    shabdiz: 'سکوی پخش آنلاین فیلم و سریال.',
-    jarvis: 'دستیار هوش مصنوعی صوتی.',
-    tisa: 'سکوی رژیم غذایی و تغذیه.',
-    mizban: 'سکوی مدیریت کافه، رستوران و رزرو.',
-    tabib: 'سکوی تخصصی پزشکان و متخصصان.',
-    varizup: 'سکوی هوشمند انتقال کارت به کارت.',
-    payviro: 'درگاه پرداخت.',
+    webiro: 'آژانس خلاق طراحی سایت، توسعه، سئو و رشد دیجیتال.',
+    webirox: 'اکستند وبیرو: دستیار هوش مصنوعی برای کسب‌وکارها.',
+    'webiro-cms': 'فراتر از وردپرس؛ نصب ساده و لایسنس مقرون به صرفه.',
+    lahze: 'شبکه اجتماعی برای اشتراک لحظات شیرین زندگی و ماندگار کردن آن‌ها.',
   },
   ar: {
-    webiro: 'استوديو تصميم وتطوير وتسويق رقمي.',
-    webirox: 'مساعد ذكي لعملك.',
-    hamkar: 'إضافة Chrome لإدارة الفرق والمشاريع والمحادثات.',
-    shabdiz: 'منصة بثّ الأفلام والمسلسلات عبر الإنترنت.',
-    jarvis: 'مساعد ذكاء اصطناعي صوتي.',
-    tisa: 'منصة الحمية والتغذية.',
-    mizban: 'منصة إدارة المقاهي والمطاعم والحجوزات.',
-    tabib: 'منصة مخصّصة للأطباء والأخصائيين.',
-    varizup: 'منصة ذكية للتحويل من بطاقة إلى بطاقة.',
-    payviro: 'بوابة دفع.',
+    webiro: 'وكالة إبداعية لتصميم المواقع والتطوير وتحسين محركات البحث والنمو الرقمي.',
+    webirox: 'امتداد Webiro: مساعد ذكاء اصطناعي للشركات.',
+    'webiro-cms': 'ما وراء WordPress: تثبيت بسيط وترخيص مناسب التكلفة.',
+    lahze: 'شبكة اجتماعية لمشاركة اللحظات الجميلة من الحياة وحفظها إلى الأبد.',
   },
   tr: {
-    webiro: 'Tasarım, geliştirme ve dijital pazarlama stüdyosu.',
-    webirox: 'İşiniz için akıllı asistan.',
-    hamkar: 'Ekipleri, projeleri ve sohbetleri yönetmek için Chrome uzantısı.',
-    shabdiz: 'Film ve dizi izleme platformu.',
-    jarvis: 'Ses tabanlı yapay zekâ asistanı.',
-    tisa: 'Diyet ve beslenme platformu.',
-    mizban: 'Kafe, restoran ve rezervasyon yönetim platformu.',
-    tabib: 'Doktorlar ve uzmanlar için özel platform.',
-    varizup: 'Akıllı karttan karta transfer platformu.',
-    payviro: 'Ödeme geçidi.',
+    webiro: 'Web tasarım, geliştirme, SEO ve dijital büyüme için yaratıcı ajans.',
+    webirox: 'Webiro uzantısı: işletmeler için yapay zekâ asistanı.',
+    'webiro-cms': 'WordPress ötesi: kolay kurulum ve uygun lisans.',
+    lahze: 'Hayatın tatlı anlarını paylaşmak ve sonsuza dek saklamak için sosyal ağ.',
   },
 };
 
@@ -325,136 +305,109 @@ const collaborationTexts: Record<
   TranslatedLocale,
   {
     names: Record<string, string>;
-    description: string;
+    descriptions: Record<string, string>;
     roles: Record<string, string>;
     technologies: Record<string, string>;
   }
 > = {
   fa: {
-    names: {
-      'placeholder-one': 'پروژه اول',
-      'placeholder-two': 'پروژه دوم',
-      'placeholder-three': 'پروژه سوم',
+    names: { varizup: 'VarizUp', altabir: 'Altabir' },
+    descriptions: {
+      varizup: 'حل مشکل پرداخت کارت به کارت در varizup.ir.',
+      altabir: 'سرویس تعبیر خواب با هوش مصنوعی.',
     },
-    description: 'توضیح کوتاهی از پروژه، کارکرد آن و مشکلی که حل می‌کند.',
     roles: {
-      'Development / Technical contribution': 'توسعه / مشارکت فنی',
-      'Technical lead / Architecture': 'سرپرست فنی / معماری',
-      'Collaborator / Developer': 'همکار / توسعهدهنده',
+      'Android app development, backend development and mentoring.':
+        'توسعه اپلیکیشن اندروید، بکاند و منتورینگ.',
+      'Android app development.': 'توسعه اپلیکیشن اندروید.',
     },
     technologies: {
-      Technology: 'فناوری',
-      Framework: 'چارچوب',
-      Database: 'پایگاه داده',
+      Android: 'اندروید',
+      Backend: 'بکاند',
+      Mentoring: 'منتورینگ',
+      AI: 'هوش مصنوعی',
     },
   },
   ar: {
-    names: {
-      'placeholder-one': 'المشروع الأول',
-      'placeholder-two': 'المشروع الثاني',
-      'placeholder-three': 'المشروع الثالث',
+    names: { varizup: 'VarizUp', altabir: 'Altabir' },
+    descriptions: {
+      varizup: 'حل مشكلة الدفع من بطاقة إلى بطاقة على varizup.ir.',
+      altabir: 'خدمة تفسير الأحلام بالذكاء الاصطناعي.',
     },
-    description: 'وصف مختصر للمشروع، وما يفعله، والمشكلة التي يحلّها.',
     roles: {
-      'Development / Technical contribution': 'التطوير / مساهمة تقنية',
-      'Technical lead / Architecture': 'قائد تقني / معمارية',
-      'Collaborator / Developer': 'متعاون / مطوّر',
+      'Android app development, backend development and mentoring.':
+        'تطوير تطبيق أندرويد، تطوير الواجهة الخلفية والإرشاد.',
+      'Android app development.': 'تطوير تطبيق أندرويد.',
     },
     technologies: {
-      Technology: 'تقنية',
-      Framework: 'إطار عمل',
-      Database: 'قاعدة بيانات',
+      Android: 'أندرويد',
+      Backend: 'الواجهة الخلفية',
+      Mentoring: 'الإرشاد',
+      AI: 'الذكاء الاصطناعي',
     },
   },
   tr: {
-    names: {
-      'placeholder-one': 'Birinci Proje',
-      'placeholder-two': 'İkinci Proje',
-      'placeholder-three': 'Üçüncü Proje',
+    names: { varizup: 'VarizUp', altabir: 'Altabir' },
+    descriptions: {
+      varizup: 'varizup.ir üzerinde karttan karta ödeme çözümü.',
+      altabir: 'Yapay zekâ destekli rüya yorumlama servisi.',
     },
-    description: 'Projenin kısa bir açıklaması, ne yaptığı ve hangi sorunu çözdüğü.',
     roles: {
-      'Development / Technical contribution': 'Geliştirme / Teknik katkı',
-      'Technical lead / Architecture': 'Teknik lider / Mimari',
-      'Collaborator / Developer': 'İş ortağı / Geliştirici',
+      'Android app development, backend development and mentoring.':
+        'Android uygulama geliştirme, arka uç geliştirme ve mentorluk.',
+      'Android app development.': 'Android uygulama geliştirme.',
     },
     technologies: {
-      Technology: 'Teknoloji',
-      Framework: 'Framework',
-      Database: 'Veritabanı',
+      Android: 'Android',
+      Backend: 'Arka uç',
+      Mentoring: 'Mentorluk',
+      AI: 'Yapay zekâ',
     },
-  },
-};
-
-const experimentDescriptions: Record<TranslatedLocale, Record<string, string>> = {
-  fa: {
-    lahze: 'سکویی برای ذخیره شیرین‌ترین خاطرات‌تان.',
-    nava: 'انتشار و شنیدن پادکست‌های فارسی.',
-    altabir: 'سرویس تعبیر خواب.',
-  },
-  ar: {
-    lahze: 'منصة لحفظ أجمل ذكرياتك.',
-    nava: 'انشر واسمع بودكاستات بالفارسية.',
-    altabir: 'خدمة تفسير الأحلام.',
-  },
-  tr: {
-    lahze: 'En tatlı anılarınızı kaydetmek için bir platform.',
-    nava: 'Farsça podcast’leri yayınlayın ve dinleyin.',
-    altabir: 'Rüya yorumlama servisi.',
   },
 };
 
 const repositoryDescriptions: Record<TranslatedLocale, Record<string, string>> = {
   fa: {
     'curated-skills':
-      'مجموعه‌ای گزیده از مهارت‌ها، ابزارها و گردشکارهای عامل هوش مصنوعی که شخصاً استفاده و توصیه می‌کنم. متن باز، کاربردی و دائماً در حال تکامل.',
-    PersianNationalCodeGenerator: 'کد‌های ملی ایرانی را بررسی و کد‌های ملی آزمایشی تولید کنید.',
-    'ToshiMoshi-Bot': 'ربات ساده Telegram با الهام از بازی‌های tap-to-earn.',
-    'chat-deepseek-rtl-fixer-chrome': 'افزونه Chrome: RTL Fixer.',
-    'WordPress-AutoLogin-Service': 'نقطه ورودی که کاربر را بهطور خودکار وارد سیستم می‌کند.',
+      'مجموعه‌ای گزیده از مهارت‌ها، ابزارها و گردش کارهای عامل هوش مصنوعی که شخصاً استفاده و توصیه میکنم.',
     'borogame-macos':
-      'کلاینت macOS بومی Apple Silicon برای سرویس پخش بازی Borogame، ساخته‌شده بر پایه Moonlight.',
-    'shabdiz-app': 'برنامه Flutter برای سرویس Shabdiz.',
+      'کلاینت macOS بومی Apple Silicon برای سرویس پخش بازی Borogame، ساختهشده بر پایه Moonlight.',
     'ai-agentic-video-studio':
-      'استودیوی ویرایش ویدیوی هوش مصنوعی محلی که سبک یک ویدیوی مرجع را یاد می‌گیرد، با زیرنویس‌های فارسی کلمه به کلمه.',
-    'himym-rewatch': 'راهنمای قسمت‌ها برای تماشای دوباره How I Met Your Mother.',
-    PayViro: 'سرویس درگاه برای پرداخت‌ها.',
+      'استودیوی ویرایش ویدیوی هوش مصنوعی محلی که سبک یک ویدیوی مرجع را یاد میگیرد، با زیرنویسهای فارسی کلمه به کلمه.',
+    build123d: 'آزمایشهای مدلسازی و اسکریپتنویسی CAD پارامتریک با build123d.',
+    'vibefarsiui-plus': 'اجزا و ابزارهای رابط کاربری فارسی محور برای ساخت سریعتر رابطها.',
+    'himym-rewatch': 'راهنمای قسمتها برای تماشای دوباره How I Met Your Mother.',
+    PayViro: 'سرویس درگاه برای پرداختها.',
     'hamkar-chrome': 'افزونه Chrome: دستیار Hamkar.',
-    'webiro-laravel': 'سرویس‌های Webiro ساخته‌شده بر پایه Laravel.',
+    'cf-tunnel-wizard-script': 'اسکریپت راهنما برای تنظیم تونلهای Cloudflare.',
   },
   ar: {
     'curated-skills':
-      'مجموعة مختارة من مهارات وكلاء الذكاء الاصطناعي والأدوات وسير العمل التي أستخدمها وأنصح بها شخصيًا. مفتوحة المصدر وعملية ومتطوّرة باستمرار.',
-    PersianNationalCodeGenerator: 'تحقّق من الأكواد الوطنية الفارسية وتوليد أكواد وطنية للاختبار.',
-    'ToshiMoshi-Bot': 'بوت Telegram بسيط مستوحى من ألعاب tap-to-earn.',
-    'chat-deepseek-rtl-fixer-chrome': 'إضافة Chrome: RTL Fixer.',
-    'WordPress-AutoLogin-Service': 'نقطة دخول تسجّل المستخدم تلقائيًا.',
+      'مجموعة مختارة من مهارات وكلاء الذكاء الاصطناعي والأدوات وسير العمل التي أستخدمها وأنصح بها شخصيًا.',
     'borogame-macos':
       'عميل macOS أصلي لجهاز Apple Silicon لخدمة بثّ الألعاب Borogame، مبني على Moonlight.',
-    'shabdiz-app': 'تطبيق Flutter لخدمة Shabdiz.',
     'ai-agentic-video-studio':
       'استوديو تحرير فيديو بالذكاء الاصطناعي يعمل محليًا ويتعلّم أسلوب فيديو مرجعي، مع ترجمة فارسية كلمة بكلمة.',
+    build123d: 'تجارب النمذجة والسكربتة البارامترية CAD باستخدام build123d.',
+    'vibefarsiui-plus': 'مكوّنات وأدوات واجهات مستخدم باللغة الفارسية لبناء واجهات أسرع.',
     'himym-rewatch': 'دليل الحلقات لإعادة مشاهدة How I Met Your Mother.',
     PayViro: 'خدمة بوابة للمدفوعات.',
     'hamkar-chrome': 'إضافة Chrome: مساعد Hamkar.',
-    'webiro-laravel': 'خدمات Webiro مبنية على Laravel.',
+    'cf-tunnel-wizard-script': 'سكربت معالج لإعداد أنفاق Cloudflare.',
   },
   tr: {
     'curated-skills':
-      'Kişisel olarak kullandığım ve önerdiğim AI ajan becerileri, araçları ve iş akışlarından oluşan seçilmiş bir koleksiyon. Açık kaynak, pratik ve sürekli gelişiyor.',
-    PersianNationalCodeGenerator: 'Fars ulusal kimlik kodlarını kontrol edin ve test kodları üretin.',
-    'ToshiMoshi-Bot': 'tap-to-earn oyunlarından ilham alan basit bir Telegram botu.',
-    'chat-deepseek-rtl-fixer-chrome': 'Chrome uzantısı: RTL Fixer.',
-    'WordPress-AutoLogin-Service': 'Kullanıcıyı otomatik olarak giriş yapan giriş noktası.',
+      'Kişisel olarak kullandığım ve önerdiğim AI ajan becerileri, araçları ve iş akışlarından oluşan seçilmiş koleksiyon.',
     'borogame-macos':
       'Borogame oyun yayın hizmeti için Apple Silicon üzerinde yerel macOS istemcisi, Moonlight ile geliştirildi.',
-    'shabdiz-app': 'Shabdiz servisi için Flutter uygulaması.',
     'ai-agentic-video-studio':
       'Referans bir videonun stilini öğrenen yerel yapay zekâ video düzenleme stüdyosu; kelime kelime Farsça altyazılarla.',
+    build123d: 'build123d ile parametrik CAD modelleme ve betik yazma denemeleri.',
+    'vibefarsiui-plus': 'Daha hızlı arayüzler için Farsça öncelikli UI bileşenleri ve araçları.',
     'himym-rewatch': 'How I Met Your Mother’ı yeniden izlemek için bölüm rehberi.',
     PayViro: 'Ödemeler için geçit hizmeti.',
     'hamkar-chrome': 'Chrome uzantısı: Hamkar asistanı.',
-    'webiro-laravel': 'Laravel üzerine geliştirilen Webiro servisleri.',
+    'cf-tunnel-wizard-script': 'Cloudflare tünellerini kurmak için sihirbaz betiği.',
   },
 };
 
@@ -494,28 +447,29 @@ function buildLocalizedData(locale: TranslatedLocale): LocalizedData {
       ...group,
       title: skillTexts[locale].titles[group.title] ?? group.title,
       description: skillTexts[locale].descriptions[group.description] ?? group.description,
-      skills: group.skills.map((skill) => skillTexts[locale].skills[skill] ?? skill),
+      skills: group.skills.map((skill) => ({
+        ...skill,
+        name: skillTexts[locale].skills[skill.name] ?? skill.name,
+      })),
     })),
     businesses: businesses.map((business) => ({
       ...business,
       description: businessDescriptions[locale][business.id] ?? business.description,
+      logo:
+        businessLogos[business.id] ?? businessLogos[business.id.replace(/-/g, '')] ?? business.logo,
     })),
     collaborations: collaborations.map((item) => {
       const translated = collaborationTexts[locale];
       return {
         ...item,
         name: translated.names[item.id] ?? item.name,
-        description: translated.description,
+        description: translated.descriptions[item.id] ?? item.description,
         role: translated.roles[item.role] ?? item.role,
         technologies: item.technologies.map(
           (technology) => translated.technologies[technology] ?? technology,
         ),
       };
     }),
-    experiments: experiments.map((item) => ({
-      ...item,
-      description: experimentDescriptions[locale][item.id] ?? item.description,
-    })),
     repositories: repositories.map((item) => ({
       ...item,
       description: repositoryDescriptions[locale][item.name] ?? item.description,
@@ -540,9 +494,12 @@ export const localizedData: Record<Locale, LocalizedData> = {
     },
     experience,
     skillGroups,
-    businesses,
+    businesses: businesses.map((business) => ({
+      ...business,
+      logo:
+        businessLogos[business.id] ?? businessLogos[business.id.replace(/-/g, '')] ?? business.logo,
+    })),
     collaborations,
-    experiments,
     repositories,
     social: socialLinks,
   },

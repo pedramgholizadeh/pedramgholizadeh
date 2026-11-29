@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, PenLine } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useI18n } from '@/i18n/LanguageProvider';
@@ -50,11 +50,6 @@ export function Collaborations() {
                         {collaboration.name}
                       </h3>
 
-                      <span className="mt-4 inline-block max-w-full break-words border border-gold/25 bg-gold/[0.045] px-3 py-2 font-mono text-[clamp(0.55rem,2.3vw,0.6875rem)] uppercase leading-relaxed tracking-[0.13em] text-gold/85">
-                        <PenLine aria-hidden="true" className="mr-2 inline-block h-3 w-3 align-[-2px]" />
-                        {t.collaborations.placeholderBadge}
-                      </span>
-
                       <p className="mt-5 max-w-xl text-sm leading-relaxed text-ivory/55 md:text-base">
                         {collaboration.description}
                       </p>
@@ -78,19 +73,15 @@ export function Collaborations() {
                     </div>
 
                     <div className="md:col-span-2 md:pt-9">
-                      <span className="inline-flex cursor-not-allowed" title={t.collaborations.linkDisabled}>
-                        <a
-                          href={collaboration.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-disabled="true"
-                          tabIndex={-1}
-                          className="pointer-events-none inline-flex items-center gap-2 border-b border-[rgba(234,231,223,0.1)] pb-1.5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-ivory/35"
-                        >
-                          {t.collaborations.viewProject}
-                          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                        </a>
-                      </span>
+                      <a
+                        href={collaboration.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 border-b border-gold/30 pb-1.5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-ivory/65 transition-colors duration-300 hover:border-gold hover:text-gold"
+                      >
+                        {t.collaborations.viewProject}
+                        <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -100,13 +91,6 @@ export function Collaborations() {
 
           <div aria-hidden="true" className="h-px w-full bg-[rgba(234,231,223,0.1)]" />
         </div>
-
-        <Reveal delay={0.12}>
-          <p className="mt-10 flex items-start gap-3 text-sm leading-relaxed text-ivory/45">
-            <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-gold/70" />
-            {t.collaborations.replacementNote}
-          </p>
-        </Reveal>
       </div>
     </section>
   );

@@ -34,16 +34,16 @@ export function Experience() {
 
         <ol className="relative mt-20 md:mt-24">
           {/* Timeline spine */}
-          <span className="timeline-spine absolute left-[5px] top-2 hidden h-[calc(100%-1rem)] w-px bg-gradient-to-b from-gold/60 via-ivory/10 to-transparent md:block" aria-hidden="true" />
+          <span className="timeline-spine absolute start-[5px] top-2 hidden h-[calc(100%-1rem)] w-px bg-gradient-to-b from-gold/60 via-ivory/10 to-transparent md:block" aria-hidden="true" />
 
           {data.experience.map((entry, index) => (
             <li
               key={entry.id}
               data-reveal
-              className="group relative grid gap-3 border-b border-ivory/[0.08] py-7 transition-colors duration-500 hover:border-gold/25 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-10 md:py-8 md:pl-10"
+              className="group relative grid gap-3 border-b border-ivory/[0.08] py-7 transition-colors duration-500 hover:border-gold/25 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-10 md:py-8 md:ps-10"
             >
               <span
-                className="timeline-dot absolute left-0 top-10 hidden h-[11px] w-[11px] rounded-full border border-gold/70 bg-ink-deep transition-all duration-500 group-hover:scale-150 group-hover:bg-gold md:block"
+                className="timeline-dot absolute start-0 top-10 hidden h-[11px] w-[11px] rounded-full border border-gold/70 bg-ink-deep transition-all duration-500 group-hover:scale-150 group-hover:bg-gold md:block"
                 aria-hidden="true"
               />
               <div className="flex items-start gap-5">

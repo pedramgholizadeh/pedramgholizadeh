@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 const fallbackLanguageColor = '#77736D';
 /** Wider cards break the grid into an editorial rhythm on large screens. */
-const featuredIndexes = [0, 5, 10];
+const featuredIndexes = [0, 5];
 
 export function GitHub() {
   const { t, data } = useI18n();

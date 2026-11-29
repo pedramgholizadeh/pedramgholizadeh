@@ -20,7 +20,6 @@ const desktopShots: Record<SectionId, Shot> = {
   experience: { position: [-0.3, 1.7, 5.5], lookAt: [1.75, 2.6, -4.8] },
   businesses: { position: [0.22, 1.58, 5.65], lookAt: [2.05, 2.4, -4.8] },
   collaborations: { position: [-0.18, 1.62, 6], lookAt: [1.8, 2.5, -4.8] },
-  experiments: { position: [0.12, 1.5, 5.4], lookAt: [1.95, 2.3, -4.8] },
   github: { position: [0, 1.72, 5.9], lookAt: [1.9, 2.5, -4.8] },
   contact: { position: [0, 1.68, 6.5], lookAt: [1.95, 2.55, -4.8] },
 };
@@ -31,7 +30,6 @@ const mobileShots: Record<SectionId, Shot> = {
   experience: { position: [-0.12, 1.72, 5.85], lookAt: [0.62, 2.58, -4.8] },
   businesses: { position: [0.08, 1.6, 5.95], lookAt: [0.78, 2.42, -4.8] },
   collaborations: { position: [-0.08, 1.64, 6.15], lookAt: [0.68, 2.5, -4.8] },
-  experiments: { position: [0.06, 1.55, 5.8], lookAt: [0.74, 2.36, -4.8] },
   github: { position: [0, 1.74, 6.05], lookAt: [0.7, 2.5, -4.8] },
   contact: { position: [0, 1.7, 6.55], lookAt: [0.72, 2.55, -4.8] },
 };
