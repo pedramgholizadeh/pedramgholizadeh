@@ -28,7 +28,7 @@ export function Collaborations() {
         <div className="mt-14">
           {data.collaborations.map((collaboration, index) => {
             const number = String(index + 1).padStart(2, '0');
-            const reversed = index % 2 === 1;
+            const reversed = false;
 
             return (
               <Reveal key={collaboration.id} delay={index * 0.07}>

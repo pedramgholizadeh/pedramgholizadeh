@@ -5,6 +5,7 @@ import { profile } from '@/data/profile';
 import { MagneticLink } from '@/components/interactions/MagneticLink';
 import { useI18n } from '@/i18n/LanguageProvider';
 import { cn } from '@/lib/utils';
+import { ProfilePortrait } from '@/components/sections/ProfilePortrait';
 
 export function Hero() {
   const { t, data, locale } = useI18n();
@@ -16,12 +17,13 @@ export function Hero() {
       className="relative flex min-h-[100svh] items-center overflow-hidden"
     >
       <div className="shell relative z-10 pb-28 pt-28 md:pb-24 md:pt-32">
-        <div className="grid items-end gap-14 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="min-w-0">
+            
             <div data-reveal className="eyebrow">
               {t.hero.eyebrow}
             </div>
-
+            
             <h1
               className={cn(
                 'display hero-name mt-8 text-[clamp(2.9rem,7.4vw,6.75rem)] uppercase',
@@ -94,6 +96,7 @@ export function Hero() {
             aria-label={t.hero.atAGlance}
           >
             {/* <p className="label-mono">{t.hero.coordinates}</p> */}
+            <ProfilePortrait />
             <dl className="mt-6 space-y-5 text-sm">
               <div>
                 <dt className="text-ivory/45">{t.hero.basedIn}</dt>
@@ -110,7 +113,7 @@ export function Hero() {
                 </div>
               ))}
             </dl>
-            <p className="mt-6 max-w-[190px] text-[10px] uppercase tracking-[0.14em] text-ash">
+            <p className="mt-6 mb-6 max-w-[190px] text-[10px] uppercase tracking-[0.14em] text-ash">
               {t.hero.figuresNote}
             </p>
           </aside>

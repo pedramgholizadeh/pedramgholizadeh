@@ -136,11 +136,10 @@ export function Businesses() {
           <SectionHeading
             eyebrow={t.businesses.eyebrow}
             title={t.businesses.title}
-            description={t.businesses.description}
           />
         </Reveal>
 
-        <Reveal delay={0.08}>
+        {/* <Reveal delay={0.08}>
           <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[rgba(234,231,223,0.1)] pt-5">
             <span className="label-mono !text-gold/80">
               {data.businesses.length}
@@ -149,7 +148,7 @@ export function Businesses() {
             <span aria-hidden="true" className="h-px min-w-8 flex-1 bg-[rgba(234,231,223,0.1)]" />
             <span className="label-mono">{t.businesses.shipped}</span>
           </div>
-        </Reveal>
+        </Reveal> */}
 
         <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {data.businesses.map((business, index) => {

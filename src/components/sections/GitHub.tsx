@@ -61,11 +61,9 @@ export function GitHub() {
               title={
                 <>
                   {t.github.titleOne}
-                  <br />
-                  {t.github.titleTwo}
                 </>
               }
-              description={t.github.description}
+              
             />
           </Reveal>
           <Reveal delay={0.08} className="shrink-0">
@@ -75,7 +73,7 @@ export function GitHub() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-3 md:mt-20 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-3 md:mt-16 md:grid-cols-2 xl:grid-cols-3">
           {data.repositories.map((repo, index) => (
             <Reveal
               key={repo.name}
@@ -161,9 +159,9 @@ export function GitHub() {
               className="h-4 w-4 shrink-0 transition-transform duration-500 ease-silk group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </MagneticLink>
-          <p className="max-w-sm font-mono text-[0.625rem] leading-relaxed tracking-[0.08em] text-ash md:text-end">
+          {/* <p className="max-w-sm font-mono text-[0.625rem] leading-relaxed tracking-[0.08em] text-ash md:text-end">
             {t.github.starNote}
-          </p>
+          </p> */}
         </Reveal>
       </div>
     </section>

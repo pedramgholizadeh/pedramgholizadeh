@@ -108,7 +108,6 @@ export function Contact() {
                 {t.contact.titleTwo}
               </>
             }
-            description={t.contact.description}
           />
         </Reveal>
 

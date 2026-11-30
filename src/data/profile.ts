@@ -3,10 +3,11 @@ const experienceYears = Math.max(0, new Date().getUTCFullYear() - experienceStar
 
 export const profile = {
   name: 'Pedram Gholizadeh',
-  nameFa: 'پدرام قلیزاده',
+  nameFa: 'پدرام قلی‌زاده',
+  email:'pedram@webiro.ir',
   birthDate: '4 December 1997',
   location: 'Iran',
-  siteUrl: 'https://pedramgholizadeh.ir',
+  siteUrl: 'https://webiro.ir',
   roles: ['Creative Developer', 'Backend Architect', 'Technical Lead'],
   headline: 'Creative developer. Backend architect.',
   introduction:
@@ -29,7 +30,7 @@ export const profile = {
   },
   githubUrl: 'https://github.com/pedramgholizadeh',
   /** Set via NEXT_PUBLIC_CONTACT_EMAIL. Never invent an address. */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || '',
+  
   phone: '+98 912 089 44 04',
   phoneHref: 'tel:+989120894404',
 } as const;

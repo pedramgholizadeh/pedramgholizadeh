@@ -16,20 +16,19 @@ export function Experience() {
       <div className="shell relative z-10">
         <div className="scrim pointer-events-none absolute -inset-x-8 -inset-y-10 -z-10 md:-inset-x-16" />
 
-        <div id="experience-heading" className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:items-end">
+        <div id="experience-heading" className="grid gap-10  lg:items-end">
           <SectionHeading
             eyebrow={t.experience.eyebrow}
             title={
               <>
                 {t.experience.titleOne}
-                <br />
-                {t.experience.titleTwo}
+                
               </>
             }
           />
-          <p data-reveal className="max-w-md text-sm leading-relaxed text-ivory/55 lg:pb-3 lg:text-end">
+          {/* <p data-reveal className="max-w-md text-sm leading-relaxed text-ivory/55 lg:pb-3 lg:text-end">
             {t.experience.note}
-          </p>
+          </p> */}
         </div>
 
         <ol className="relative mt-20 md:mt-24">
@@ -61,9 +60,9 @@ export function Experience() {
                 <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/45">
                   {entry.period}
                 </span>
-                <span className="hidden font-mono text-[10px] text-ash md:inline">
+                {/* <span className="hidden font-mono text-[10px] text-ash md:inline">
                   {String(index + 1).padStart(2, '0')}
-                </span>
+                </span> */}
               </div>
             </li>
           ))}

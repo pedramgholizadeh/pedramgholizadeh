@@ -19,7 +19,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'max-w-3xl',
+        '',
         align === 'right' && 'ml-auto text-right md:text-right',
         className,
       )}

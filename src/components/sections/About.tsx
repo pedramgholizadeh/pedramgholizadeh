@@ -20,25 +20,33 @@ export function About() {
 
         <div className="grid gap-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-24">
           <div id="about-heading">
+            
             <SectionHeading
               eyebrow={t.about.eyebrow}
               title={
                 <>
                   {t.about.titleOne}
                   <br />
+                  
                   {t.about.titleTwo}
                 </>
               }
             />
+            
+            
+            
             <div data-reveal className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-[11px] uppercase tracking-[0.16em] text-ash">
               {data.profile.roles.map((role) => (
                 <span key={role}>{role}</span>
               ))}
             </div>
-            <ProfilePortrait />
+
+            
+            
           </div>
 
           <div className="space-y-8 pt-2">
+            
             {data.profile.about.map((paragraph, index) => (
               <p
                 key={paragraph}

@@ -6,7 +6,7 @@ export function ProfilePortrait() {
   const { t } = useI18n();
 
   return (
-    <div data-reveal className="mt-12 w-full max-w-[220px] md:max-w-[260px]">
+    <div data-reveal className="mt-12 w-full max-w-[160px] md:max-w-[160px]">
       <div className="relative aspect-square overflow-hidden border border-ivory/10 bg-ivory/[0.015]">
         <img
           src="/images/pedram.jpg"

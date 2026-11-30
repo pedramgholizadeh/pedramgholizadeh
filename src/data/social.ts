@@ -1,13 +1,13 @@
 import type { SocialLink } from '@/types';
 
 export const socialLinks: SocialLink[] = [
-  {
-    id: 'website',
-    label: 'Website',
-    url: 'https://pedramgholizadeh.ir',
-    icon: 'globe',
-    note: 'pedramgholizadeh.ir',
-  },
+  // {
+  //   id: 'website',
+  //   label: 'Website',
+  //   url: 'https://pedramgholizadeh.ir',
+  //   icon: 'globe',
+  //   note: 'pedramgholizadeh.ir',
+  // },
   {
     id: 'telegram',
     label: 'Telegram',
