@@ -99,11 +99,17 @@ export function InFrameGallery() {
     [count],
   );
 
+  const stepRandom = useCallback(() => {
+    if (count <= 1) return;
+    const offset = 1 + Math.floor(Math.random() * (count - 1));
+    setActive((value) => ((value + offset) % count + count) % count);
+  }, [count]);
+
   useEffect(() => {
     if (count <= 1 || !playing || hovered || focused || reduced) return;
-    const timer = window.setInterval(() => step(1), 5500);
+    const timer = window.setInterval(stepRandom, 3000);
     return () => window.clearInterval(timer);
-  }, [count, focused, hovered, playing, reduced, step]);
+  }, [count, focused, hovered, playing, reduced, stepRandom]);
 
   const offsetFor = (index: number) => {
     if (count <= 2) return index - safeActive;
@@ -145,7 +151,7 @@ export function InFrameGallery() {
               dir="ltr"
               className="mt-2 border border-ivory/10 bg-ink-warm/70 px-3 py-1.5 font-mono text-[10px] text-gold-muted"
             >
-              public/images/frame/
+              public/projects/
             </code>
             <p className="mt-4 font-mono text-[9px] tracking-[0.08em] text-ivory/45">
               {copy.emptyHint}

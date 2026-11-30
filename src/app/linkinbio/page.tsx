@@ -123,10 +123,10 @@ export default function LinkinBio() {
             <div className="relative rounded-full border border-gold/30 p-1.5">
               <div className="absolute inset-[-7px] rounded-full border border-ivory/[0.06]" />
               <img
-                src="/images/pedram.webp"
+                src="/images/pedram.jpg"
                 alt={t.about.portraitAlt}
-                width={800}
-                height={800}
+                width={1600}
+                height={1600}
                 fetchPriority="high"
                 decoding="async"
                 className="aspect-square w-36 rounded-full object-cover sm:w-40"

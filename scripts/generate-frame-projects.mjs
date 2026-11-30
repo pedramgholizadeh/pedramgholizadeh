@@ -1,13 +1,13 @@
 import { readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const frameDir = path.join(process.cwd(), 'public', 'images', 'frame');
+const projectDir = path.join(process.cwd(), 'public', 'projects');
 const outputFile = path.join(process.cwd(), 'src', 'data', 'frameProjects.generated.ts');
 const allowed = new Set(['.webp', '.png', '.jpg', '.jpeg', '.avif', '.svg']);
 
 let files = [];
 try {
-  files = await readdir(frameDir, { withFileTypes: true });
+  files = await readdir(projectDir, { withFileTypes: true });
 } catch {
   files = [];
 }
@@ -34,7 +34,7 @@ const projects = files
 
     return {
       id: stem,
-      src: `/images/frame/${encodeURIComponent(entry.name)}`,
+      src: `/projects/${encodeURIComponent(entry.name)}`,
       title,
     };
   });
