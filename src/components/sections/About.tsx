@@ -1,7 +1,7 @@
 'use client';
 
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { PortraitSlots } from '@/components/sections/PortraitSlots';
+import { InFrameGallery } from '@/components/sections/InFrameGallery';
 import { ProfilePortrait } from '@/components/sections/ProfilePortrait';
 import { useI18n } from '@/i18n/LanguageProvider';
 
@@ -65,7 +65,7 @@ export function About() {
           </div>
         </div>
 
-        <PortraitSlots />
+        <InFrameGallery />
 
         {/* Technology ecosystem — groupings instead of artificial percentages. */}
         <div className="mt-28 md:mt-36">

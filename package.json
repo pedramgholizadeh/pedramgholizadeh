@@ -4,9 +4,10 @@
   "private": true,
   "description": "Immersive 3D creative developer portfolio for Pedram Gholizadeh",
   "scripts": {
-    "predev": "node scripts/generate-portraits.mjs",
+    "predev": "node scripts/generate-portraits.mjs && node scripts/generate-frame-projects.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/generate-portraits.mjs && node scripts/copy-cv.mjs",
+    "generate:frames": "node scripts/generate-frame-projects.mjs",
+    "prebuild": "node scripts/generate-portraits.mjs && node scripts/generate-frame-projects.mjs && node scripts/copy-cv.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit"
