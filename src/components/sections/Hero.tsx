@@ -51,12 +51,12 @@ export function Hero() {
                 className="font-display text-xl leading-snug tracking-tight text-ivory/90 md:text-2xl"
               >
                 {t.hero.roleOne}
-                <br />
+                 <span> , </span>  
                 {t.hero.roleTwo}
               </p>
-              <p data-reveal className="max-w-lg text-sm leading-relaxed text-ivory/55 md:text-base">
+              {/* <p data-reveal className="max-w-lg text-sm leading-relaxed text-ivory/55 md:text-base">
                 {data.profile.introduction}
-              </p>
+              </p> */}
             </div>
 
             <div data-reveal className="mt-10 flex flex-wrap items-center gap-3 md:mt-12">
@@ -93,7 +93,7 @@ export function Hero() {
             className="hidden shrink-0 border-s border-ivory/15 ps-8 lg:block"
             aria-label={t.hero.atAGlance}
           >
-            <p className="label-mono">{t.hero.coordinates}</p>
+            {/* <p className="label-mono">{t.hero.coordinates}</p> */}
             <dl className="mt-6 space-y-5 text-sm">
               <div>
                 <dt className="text-ivory/45">{t.hero.basedIn}</dt>
